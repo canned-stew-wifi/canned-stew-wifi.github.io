@@ -1,9 +1,8 @@
 # Amazon. Rules: link straight to the product page, never type in Amazon prices or stock by hand, mark partner links as ads.
 # EU links carry the German partner ID. German pages show only these.
-# US links are plain: nobody has confirmed that Amazon counts an amazon.com link with a German ID.
-# Got a US ID (ends in -20)? Put it into TAG_US and the US links become marked partner links too.
+# US links carry the American one: an ID only counts in the program of its own store.
 TAG_EU = 'dosenfleischw-21'
-TAG_US = ''
+TAG_US = 'cannedstewwif-20'
 EU = {'card': 'B0DJ6KGXKB', 'board': 'B0G6YWJGDR', 'deck': 'B0FBGXS7GL', 'solar': 'B0H45M25CP', 'ht': 'B07DYCXZM6',
       'cb': 'B08MKTDPJC', 'whip': 'B001UAUEAK', 'hdd': 'B06W55K9N6', 'bank': 'B0D4MDHB21'}
 # Not found as an exact product on amazon.com: Heltec V4 for 915 MHz, K40 with magnet mount, GL.iNet HaLowLink 2.
