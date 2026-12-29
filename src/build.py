@@ -1,7 +1,7 @@
 import sys,re,html,json,shutil,pathlib
 sys.path.insert(0,'src'); import en,de,kit
 from stories import S as ST
-from settings import AMAZON,AMAZON_HOST,AMAZON_NOTICE,AMAZON_LABEL,AMAZON_PRICE,ASIN
+from settings import links as amz,EU,US,NOTICE,PRICE,BANDS
 from art import SPRITE,CAN
 R=pathlib.Path('.');css=open('src/style.css').read();js=open('src/lab.js').read()+open('src/kit.js').read()
 E=html.escape
@@ -20,13 +20,16 @@ for k,v in ST.items():
 DC=dict(en='<div class="dclock"><div><span>In Paris, 1794</span><b></b></div><div><span>On your watch</span><b></b></div></div>',de='<div class="dclock"><div><span>In Paris, 1794</span><b></b></div><div><span>Auf deiner Uhr</span><b></b></div></div>')
 KP=dict(en=dict(title='Pack your can',desc='Four questions and you get an off-grid kit with prices, shops and an honest list of what it cannot do.'),de=dict(title='Pack deine Dose',desc='Vier Fragen, und du bekommst eine Ausrüstung mit Preisen, Shops und einer ehrlichen Liste, was sie nicht kann.'))
 for l in M: M[l].P['kit']=dict(KP[l],body='',src=[])
-amz=lambda l,i:f'https://{AMAZON_HOST[l]}/dp/{ASIN[l][i]}?tag={AMAZON[l]}'
-# in texts: AMZ(card) = link in a sentence, AMZLI(card) = list item, AMZNOTE = price note; all empty without an ID
+# in texts: AMZ(card) after a shop in a sentence, AMZB(card) in brackets, AMZP(card) in brackets as an example, AMZLI(card) as list items,
+# AMZNOTE = whose prices these are, AMZBANDS = the same plus "take the link for where you live"
 def ads(l,x):
-    a=lambda i:f'<a rel="sponsored nofollow" href="{amz(l,i)}">{AMAZON_LABEL[l]}</a>' if AMAZON[l] and i in ASIN[l] else ''
-    x=re.sub(r'AMZLI\((\w+)\)',lambda g:f'<li>{a(g[1])}</li>' if a(g[1]) else '',x)
-    x=re.sub(r'AMZ\((\w+)\)',lambda g:', '+a(g[1]) if a(g[1]) else '',x)
-    return x.replace('AMZNOTE',AMAZON_PRICE[l] if AMAZON[l] else '')
+    a=lambda i:[f'<a{" rel=\"sponsored nofollow\"" if ad else ""} href="{u}">{t}</a>' for t,u,ad in amz(l,i)]
+    eg=dict(en='like this one: ',de='zum Beispiel diese: ')[l]
+    x=re.sub(r'AMZLI\((\w+)\)',lambda g:''.join(f'<li>{y}</li>' for y in a(g[1])),x)
+    x=re.sub(r'AMZP\((\w+)\)',lambda g:f' ({eg}{", ".join(a(g[1]))})',x)
+    x=re.sub(r'AMZB\((\w+)\)',lambda g:f' ({", ".join(a(g[1]))})',x)
+    x=re.sub(r'AMZ\((\w+)\)',lambda g:''.join(', '+y for y in a(g[1])),x)
+    return x.replace('AMZBANDS',PRICE[l]+BANDS[l]).replace('AMZNOTE',PRICE[l])
 def card(m,k,link,h='h2'):
     l=m.N['lang'];p=m.P[k]
     return f'<a class="card" data-t="{TOPIC[k]}" href="{link(l,k)}"><img src="ASSETS/{p["img"]}-{l}.webp" alt="" loading="lazy"><{h}>{p["title"]}</{h}><p>{TEASE[l][k]}</p></a>'
@@ -40,7 +43,7 @@ def home(m,link):
     return f'<div class="top"><div class="wrap"><h1 class="tag">{N["h1"]}</h1><a class="lead" href="{link(l,k)}"><div><h2>{p["title"]}</h2><p>{TEASE[l][k]}</p><span class="btn">{N["read"]}</span></div><img src="ASSETS/{p["img"]}-{l}.webp" alt=""></a></div></div><div class="wrap home">{fl}<div class="feed">{"".join(cs[:6])}{band}{"".join(cs[6:])}</div></div>'+m.ASK
 def kitpage(m,link):
     N=m.N;l=N['lang'];T=kit.T[l];used={x for r in T['r'].values() for x in r[2]}
-    d=dict(lang=l,country='us' if l=='en' else 'de',t=T,items=kit.ITEMS,date=m.D,amz={dict(en='us',de='de')[l]:{i:amz(l,i) for i in ASIN[l]}} if AMAZON[l] else {},amzLabel=AMAZON_LABEL[l] if AMAZON[l] else '',notice=AMAZON_NOTICE[l] if AMAZON[l] else '',amzPrice=AMAZON_PRICE[l] if AMAZON[l] else '',links={x:[m.P[x]['title'],link(l,x)] for x in used})
+    d=dict(lang=l,country='us' if l=='en' else 'de',t=T,items=kit.ITEMS,date=m.D,amz={c:{i:amz(l,i) for i in {**EU,**US}} for c in(['us','de'] if l=='en' else ['de'])},notice=PRICE[l]+BANDS[l]+' '+NOTICE[l],links={x:[m.P[x]['title'],link(l,x)] for x in used})
     return f'<div class="top kit"><div class="wrap"><div class="kleft">{CAN}<div class="klabel" aria-hidden="true"><b></b><span></span></div></div><div class="kpanel" aria-live="polite"></div><script type="application/json">{json.dumps(d,ensure_ascii=False).replace("</","<\\/")}</script></div></div>'
 def page(m,k,link,A,docs):
     N,p=m.N,m.P[k];l=N['lang']
@@ -61,7 +64,7 @@ def page(m,k,link,A,docs):
             same=[x for x in FEED if TOPIC[x]==TOPIC[k]];i=same.index(k);o=[x for x in FEED if TOPIC[x]!=TOPIC[k]]
             nx=f'<section class="wrap more"><h2>{N["next"]}</h2><div class="feed">'+''.join(card(m,x,link,'h3') for x in[same[(i+1)%len(same)],same[(i+2)%len(same)],o[FEED.index(k)%len(o)]])+'</div></section>'
         b=f'<div class="top"><div class="wrap head"><div><h1>{p["title"]}</h1>{lead}</div>{im}</div></div><article class="wrap">{p["body"].replace("DCLOCK",DC[l])}{vid}{src}</article>'+(nx+m.ASK if k!='legal' else '<div style="height:50px"></div>')
-    foot=AMAZON_NOTICE[l] if AMAZON[l] else N['foot']
+    foot=NOTICE[l]
     f=f'<footer><div class="wrap"><p>{foot}</p><p><a href="{link(l,"legal")}">{N["legaltitle"]}</a> &nbsp; <a href="{N["channel"][1]}">{N["channel"][0]}</a></p><p>{N["rights"]}</p></div></footer>'
     x=top+'<main>'+b+'</main>'+f
     keys='|'.join(sorted(m.N['files'],key=len,reverse=True))

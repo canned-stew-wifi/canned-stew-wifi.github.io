@@ -11,7 +11,7 @@ for(const root of document.querySelectorAll('.kit')){
     if(t==='voice'){if(m==='s')return['ht',{ht:1}];
       if(w==='hike')return m==='m'?['ht_cards',{ht:1,card:2}]:['ht_sun',{ht:1,card:2,solar:1}];
       return m==='m'?['cb',{cb:1,whip:1}]:w==='play'?['cb_boards',{cb:1,whip:1,board:2}]:['cb2',{cb:2,whip:2}]}
-    return m==='s'?['old',{laptop:1,kiwix:1}]:m==='m'?['drive',{hdd:1,laptop:1}]:C==='us'?['halow',{halow:2,hdd:1}]:['drive_boards',{hdd:1,laptop:1,board:2}]};
+    return m==='s'?['old',{laptop:1,kiwix:1}]:m==='m'?['drive',{hdd:1,laptop:1}]:C==='us'?['halow',{halow:2}]:['drive_boards',{hdd:1,laptop:1,board:2}]};
   const NS='http://www.w3.org/2000/svg';let now='';
   const put=list=>{const k=list.join();if(k===now)return;const old=now.split(',');now=k;pile.textContent='';const n=list.length;
     list.forEach((id,i)=>{const g=document.createElementNS(NS,'g'),u=document.createElementNS(NS,'use'),x=n===1?200:200+(i-(n-1)/2)*Math.min(74,196/(n-1||1));
@@ -26,7 +26,7 @@ for(const root of document.querySelectorAll('.kit')){
       for(const v in o){const b=el('button');b.type='button';b.append(el('b','',fill(o[v][0])),el('span','',o[v][1]));b.onclick=()=>{A[k]=v;draw(true)};w.append(b)}
       panel.append(w);if(i){const b=el('button','kback',T.back);b.type='button';b.onclick=()=>{delete A[S[i-1]];draw(true)};panel.append(b)}
       if(focus)h.focus({preventScroll:true});return}
-    const [id,items]=recipe(),[why,nope,links,serves]=T.r[id];let sum=0;
+    const [id,items]=recipe(),[why,nope,links,serves]=T.r[id];let sum=0,ad=0;
     put([prop[A.why],...Object.keys(items)]);
     const L=el('div','klist'),h=el('h2','',T.name[A.why]);h.tabIndex=-1;L.append(h,el('p','kserve',`${T.serves}: ${serves}`));
     L.append(el('h3','',T.contains));const ul=el('ul','king');
@@ -34,7 +34,7 @@ for(const root of document.querySelectorAll('.kit')){
       l.append(el('b','',(n>1?n+' × ':'')+nm));
       if(d){sum+=d.p*n;const a=el('a','',d.s);a.href=d.u;l.append(el('br'),a);
         if(d.x)l.append(el('small','',' '+T.x[d.x]));
-        if(D.amz[C]&&D.amz[C][it]){const z=el('a','',D.amzLabel);z.href=D.amz[C][it];z.rel='sponsored nofollow';l.append(el('br'),z)}}
+        for(const[x,u,p]of(D.amz[C]||{})[it]||[]){const z=el('a','',x);z.href=u;if(p){z.rel='sponsored nofollow'}ad=1;l.append(el('br'),z)}}
       else if(it==='kiwix'){const a=el('a','','library.kiwix.org');a.href='https://library.kiwix.org';l.append(el('br'),a)}
       li.append(l,el('span','',d?money(Math.round(d.p*n*100)/100):T.free));ul.append(li)}
     L.append(ul);const tot=el('p','ktot');tot.append(el('b','',T.total),el('b','',sum?money(Math.round(sum*100)/100):T.free));L.append(tot);
@@ -42,7 +42,7 @@ for(const root of document.querySelectorAll('.kit')){
     L.append(el('h3','',T.why),el('p','',fill(why)),el('h3','',T.tip),el('p','',T.tip_[A.why][A.what==='files'?'files':A.what==='voice'||id==='ht_instead'?'voice':'mesh']),el('h3','',T.nope));
     const no=el('ul','knope');nope.forEach(x=>no.append(el('li','',fill(x))));L.append(no,el('h3','',T.read));
     const rd=el('ul','kread');links.forEach(k=>{const li=el('li'),a=el('a','',D.links[k][0]);a.href=D.links[k][1];li.append(a);rd.append(li)});L.append(rd);panel.append(L);
-    if(sum&&D.amz[C])L.append(el('p','note',D.amzPrice+' '+D.notice));
+    if(ad)L.append(el('p','note',D.notice));
     panel.append(el('p','kchg',T.change));const ch=el('div','kchips');
     S.forEach(k=>{const b=el('button','',fill(T.q[k][1][A[k]][0]));b.type='button';b.setAttribute('aria-label',T.q[k][0]+' '+b.textContent);b.onclick=()=>{delete A[k];draw(true)};ch.append(b)});
     const e=el('button','kback',T.again);e.type='button';e.onclick=()=>{for(const k in A)delete A[k];draw(true)};panel.append(ch,e);

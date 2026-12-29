@@ -122,7 +122,7 @@ en=('battery-21-hours-12-days.html','Same battery: 21 hours or 12 days',
 "A hobbyist handed identical batteries to two radio boards and waited. The Heltec V3, in power saving mode, lasted 21 hours. The RAK made it past 12 days.",'''
 <p>They do the same job and run the same Meshtastic. The difference is the brain. The Heltec has an ESP32, a cheap chip that can do Wi-Fi and eats like it. The RAK has an nRF52. It has never heard of Wi-Fi and hardly touches the battery, which is why the solar nodes on people's roofs are built around it.</p>
 <p>So the first question when you choose a board isn't range. They all use much the same radio. Ask yourself where it's going to live.</p>
-<p>On your desk, next to a socket, the hungry Heltec is great: a screen, a low price, every firmware there is. In a jacket you want the thrifty chip, and the T1000-E has it, in a case the size of a credit card. On a roof you want the thrifty chip and a solar panel. The <a href="https://www.robotshop.com/products/sensecap-solar-node-p1-pro-for-meshtastic-w-gps-battery">SenseCAP Solar Node P1-Pro</a> comes as one finished box for $94.78.</p>
+<p>On your desk, next to a socket, the hungry Heltec is great: a screen, a low price, every firmware there is. In a jacket you want the thrifty chip, and the T1000-E has it, in a case the size of a credit card. On a roof you want the thrifty chip and a solar panel. The <a href="https://www.robotshop.com/products/sensecap-solar-node-p1-pro-for-meshtastic-w-gps-battery">SenseCAP Solar Node P1-Pro</a> comes as one finished box for $94.78 (RobotShopAMZ(solar)).</p>
 <p>And if you want a keyboard and no phone, that's a T-Deck Plus, with an ESP32 and an appetite to match. In one test a T-Deck made it through 18 hours. Take a power bank.</p>
 <p>Prices and shops for all of them are <a href="@buy">here</a>. And get two of whatever you pick, because one radio has nobody to talk to.</p>'''),
 de=('akku-21-stunden-12-tage.html','Gleicher Akku: 21 Stunden oder 12 Tage',
@@ -145,7 +145,7 @@ en=('hard-drive.html','What to download while there\'s still an internet',
 <p>One Ranger regiment taught first aid to every soldier, not only the medics. Out of 419 casualties, not one died of something that could have been stopped before the hospital. They hadn't read about it that morning. They'd practiced. So the drive is the third thing on the shelf, after the fire extinguisher and the first aid kit you've actually opened.</p>
 <h2>Three ways to ruin it</h2>
 <p>Format the drive as FAT32 and Wikipedia won't fit, because that format stops at 4 GB per file. Use exFAT. Forget the Kiwix app itself, and you'll own 119 gigabytes you can't open, so put the installer on the drive too. And leave it lying there for ten years, and it may not start. At the archive company Iron Mountain, about a fifth of the drives sent in by media companies were dead. Plug yours in once a year and see.</p>
-<p>A 2 TB external drive runs about $130.</p>'''),
+<p>A 2 TB external drive costs $143.99 at <a href="https://www.bhphotovideo.com/c/product/1322074-REG/wd_wdbu6y0020bbk_wesn_2tb_elements_portable_hard.html">B&amp;H</a>AMZ(hdd). AMZNOTE</p>'''),
 de=('festplatte.html','Was du runterlädst, solange es das Internet noch gibt',
 "Die ganze deutsche Wikipedia hat 47 GB. Daneben auf der Platte: wie man ein Handy repariert, einen Laster und einen Menschen.",
 "Stell dir vor, das Internet ist morgen weg, für immer. Was liegt jetzt auf deinem Laptop? Ein paar Memes und drei offene Tabs. Und jetzt derselbe Abend, nur mit der ganzen deutschen Wikipedia in der Schublade, samt Bildern.",'''
@@ -415,11 +415,11 @@ en=('when-the-power-goes.html','And what if there\'s no electricity?',
 "Fair question. The little box needs less of it than you'd think, and the trouble starts somewhere else.",
 "You keep asking this under the videos about radio without a network. Fine, no towers. But the box runs on power too, so what have you won?",'''
 <p>Time, mostly. A cell tower needs its generator refueled. The box needs what's in your jacket. In one hobbyist's test a T1000-E ran for more than two days on a charge, and a board with the same thrifty kind of chip went 12 days on a small 2,000 mAh battery.</p>
-<p>The hungry Heltec V3 emptied that same battery in 21 hours. By our math, an ordinary 10,000 mAh power bank would carry it for about three days. Try that at home first, because some power banks decide nothing is plugged in and switch themselves off.</p>
+<p>The hungry Heltec V3 emptied that same battery in 21 hours. By our math, an ordinary 10,000 mAh power bankAMZP(bank) would carry it for about three days. Try that at home first, because some power banks decide nothing is plugged in and switch themselves off.</p>
 <h2>Your phone dies before the radio does</h2>
 <p>That's the part people forget. The T1000-E has no screen, so once the phone is empty you can't read a thing. Keep the power bank for the phone, turn on airplane mode, and switch only Bluetooth back on. Or take <a href="@buy">a radio with its own keyboard</a> and leave the phone out of it.</p>
 <h2>What's still up there on the roof</h2>
-<p>A node with a solar panel doesn't notice the outage. A node plugged into somebody's wall goes silent along with the fridge, unless there's a battery behind it. So on the second evening the network has fewer holes the more of its roofs run on sunlight. A finished box like that is the SenseCAP Solar Node, and in winter it wants a spot that really sees the sun.</p>
+<p>A node with a solar panel doesn't notice the outage. A node plugged into somebody's wall goes silent along with the fridge, unless there's a battery behind it. So on the second evening the network has fewer holes the more of its roofs run on sunlight. A finished box like that is the SenseCAP Solar NodeAMZB(solar), and in winter it wants a spot that really sees the sun.</p>
 <p>A hurricane can still take the antenna off the roof. Then the message looks for another way round, if there is one.</p>
 <h2>Won't it collapse if everybody starts writing?</h2>
 <p>It can. The whole neighborhood shares one narrow channel, and on the slow LongFast setting that's about a thousand bits per second for everyone together. In Wellington, New Zealand, a mesh of 150 nodes choked on it, and messages went missing until they all moved to a faster preset. So agree on something with your people beforehand: short messages, set times, and no “hello, anyone there?” every five minutes.</p>
@@ -430,7 +430,7 @@ de=('wenn-der-strom-weg-ist.html','Und wenn kein Strom da ist?',
 "Die häufigste Frage auf unserem Kanal. Das Kästchen braucht weniger, als du denkst, und der Ärger fängt woanders an.",
 "Keine Frage kommt unter unseren Videos so oft. Schön und gut, keine Masten nötig. Aber das Kästchen braucht doch auch Strom, was hast du also gewonnen?",'''
 <p>Vor allem Zeit. Das Kästchen lebt von dem, was in deiner Jacke steckt. Im Test eines Bastlers lief ein T1000-E mit einer Ladung über zwei Tage, und eine Platine mit einem ähnlich sparsamen Chip schaffte 12 Tage an einem kleinen Akku mit 2000 mAh.</p>
-<p>Der hungrige Heltec V3 hatte denselben Akku nach 21 Stunden leer. Nach unserer Rechnung hält ihn eine gewöhnliche Powerbank mit 10.000 mAh ungefähr drei Tage am Leben. Probier das vorher zu Hause aus, denn manche Powerbanks glauben, es hänge nichts dran, und schalten sich ab.</p>
+<p>Der hungrige Heltec V3 hatte denselben Akku nach 21 Stunden leer. Nach unserer Rechnung hält ihn eine gewöhnliche Powerbank mit 10.000 mAhAMZP(bank) ungefähr drei Tage am Leben. Probier das vorher zu Hause aus, denn manche Powerbanks glauben, es hänge nichts dran, und schalten sich ab.</p>
 <h2>Dein Handy stirbt vor dem Funkgerät</h2>
 <p>Das vergessen die meisten. Der T1000-E hat kein Display, und ist das Handy leer, kannst du nichts mehr lesen. Heb die Powerbank also fürs Handy auf, geh in den Flugmodus und schalte nur Bluetooth wieder ein. Oder du nimmst gleich <a href="@buy">ein Gerät mit eigener Tastatur</a> und lässt das Handy aus dem Spiel.</p>
 <h2>Was oben auf den Dächern weiterläuft</h2>
