@@ -7,7 +7,7 @@ R=pathlib.Path('.');css=open('src/style.css').read();js=open('src/lab.js').read(
 E=html.escape
 M={'en':en,'de':de}
 # feed order; buy, setup and cb live in en.py/de.py, the rest in stories.py
-FEED=['tdeck','gps','cb','hdd','week','mesh','orbit','rugged','clock','core','manet','cell','fido','ret','oct','battery','setup','buy']
+FEED=['tdeck','ask','gps','power','cb','hdd','week','law','mesh','orbit','rugged','clock','core','manet','cell','fido','ret','oct','battery','setup','buy']
 TOPIC=dict(cb='radio',setup='radio',buy='radio')
 TEASE=dict(en=dict(cb='A truck, a hill, a cabin and a city block each give a different answer.',setup='Antenna, firmware, region, preset. Miss the last one and your node sits in silence.',buy='One that works out of the packet, one for people who like to tinker, and one that needs no phone.'),
  de=dict(cb='Lkw, Hügel, Wochenendhaus und Häuserblock geben jeweils eine andere Antwort.',setup='Antenne, Firmware, Region, Preset. Vergisst du das Letzte, sitzt dein Knoten in der Stille.',buy='Eins, das sofort läuft, eins zum Basteln und eins, das gar kein Handy braucht.'))

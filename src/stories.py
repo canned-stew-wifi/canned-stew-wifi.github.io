@@ -337,3 +337,108 @@ de=('verlorene-tage.html','Am 4. ins Bett, am 15. aufgewacht',
 <h2>Und auch 365 bleibt nicht</h2>
 <p>Der Mond zieht die Gezeiten um die Erde und bremst sie dabei langsam, also werden die Tage länger. Der Paläontologe John Wells zählte an fast 400 Millionen Jahre alten Korallen die täglichen Wachstumslinien und kam auf rund 400 im Jahr. Damals gab es mehr Tage, und jeder dauerte etwa 22 Stunden.</p>'''),
 src=[('Adoption of the Gregorian calendar, Wikipedia','Einführung des gregorianischen Kalenders, Wikipedia (englisch)','https://en.wikipedia.org/wiki/Adoption_of_the_Gregorian_calendar'),('Errors in the Julian calendar, MacTutor','Fehler im julianischen Kalender, MacTutor (englisch)','https://mathshistory.st-andrews.ac.uk/Extras/JulianErrors/')])
+
+# Answers to what viewers of the English and German channels asked (comments collected December 29, 2026)
+add('ask','radio','ask',('',''),
+en=('your-questions.html','“How the heck do I do this with little to no knowledge of computers?”',
+"You asked under the videos, and we mostly kept quiet. Here are the answers, starting with the bill.",
+"Somebody wrote that under one of our videos, and seven people pressed like. We never answered. So here it is, along with everything else you've been asking.",'''
+<p>You do it by not buying a bare board. Get a radio that comes finished, like the T1000-E: it's a sealed card with Meshtastic already on it. You install the app, tap the card's name, choose your country, and you're done. No flashing, no soldering, no command line. <a href="@setup">The setup page</a> walks you through it.</p>
+<h2>“What do I need and how much would I have to pay for it?”</h2>
+<p>Someone in the comments guessed two or three hundred dollars. For a first try it's far less. Two of those cards come to about $80, and the phone you already have does the rest. There's no subscription, because there's no company in the middle to send you one. And no, it doesn't have to be Amazon: <a href="@buy">the shops are here</a>.</p>
+<p>Both of you need a radio, though. A normal phone can't hear this network, so a message to somebody without a box goes nowhere.</p>
+<h2>“Nothing near me”</h2>
+<p>Sixty-one people liked that comment. And it's the honest weak spot: with no other nodes around, there's nobody to carry your message across town. So don't start with the town. Start with one person you'd want to reach when the phones are out, and give them the second box. If your houses are too far apart, a third one goes up high, somewhere between you.</p>
+<p>Before you decide you're alone, put the node in your highest window for a day and check that it uses the same preset as <a href="https://meshtastic.org/docs/community/local-groups/">the group closest to you</a>. With the wrong preset a busy city looks just as empty as a desert.</p>
+<h2>Can you write to one person, and can the others read it?</h2>
+<p>There are no numbers. Everyone shows up in a list under the name they picked, and you tap the one you want. A direct message is locked with that person's own key, so the boxes in between pass it along without being able to open it.</p>
+<p>The public channel is another matter. Its key is printed in the manual, so treat it like talking on a bus. For your family, make a separate channel with its own key.</p>
+<h2>Meshtastic and MeshCore on one board?</h2>
+<p>One at a time. There's a single radio on the board, and the two networks talk in different ways. Tinkerers have built launchers that let you pick a firmware when the device starts, but while you're in one network you're deaf to the other. If you want both at once, it takes two boards, and people do put two in one case. <a href="@core">How to choose between them</a> is its own story.</p>
+<h2>And isn't this just an ESP32?</h2>
+<p>Partly. The ESP32 is the brain, and you'll find it in light bulbs. What makes the difference is the second chip next to it, the LoRa radio. The brain costs a few dollars and reaches as far as your Wi-Fi does. The radio is what gets a sentence across the valley.</p>
+<p>Two questions were too big to squeeze in here: <a href="@law">whether you're allowed to do this</a> and <a href="@power">what's left of it when the power goes out</a>.</p>'''),
+de=('eure-fragen.html','„Wozu braucht man es?“',
+"Ihr habt unter den Videos gefragt, und wir haben meistens geschwiegen. Hier kommen die Antworten.",
+"Das stand unter einem unserer Videos, und die Frage ist gut. Also holen wir die Antwort hier nach, zusammen mit allem anderen, was ihr wissen wolltet.",'''
+<p>Man braucht es für den Tag, an dem das Handy zwar noch leuchtet, aber oben kein Netz mehr steht. Oder für die Hütte, wo nie eins war. Dann schreibst du einem Menschen „Bin gut angekommen“, und der Satz geht von deinem Kästchen direkt zu seinem, ohne Mast, ohne Internet und ohne Anbieter. An allen anderen Tagen ist es ein ziemlich nettes Hobby.</p>
+<h2>„Woher bekommt man das?“</h2>
+<p>Wir haben damals nur „Amazon oder eBay“ geantwortet. Das geht besser: Es gibt Shops in Deutschland und den Niederlanden, die so etwas auf Lager haben, und <a href="@buy">hier stehen sie mit Preisen</a>. Für den Anfang reichen zwei T1000-E für zusammen rund 100 Euro. Das ist eine fertige Karte, auf der Meshtastic schon drauf ist. Du musst nichts löten und nichts aufspielen.</p>
+<p>Ein Abo gibt es nicht, denn in der Mitte sitzt niemand, der dir eine Rechnung schicken könnte. Nur brauchen beide so ein Kästchen. Ein normales Handy hört dieses Netz nicht.</p>
+<h2>Und wenn in der Nähe keiner ist?</h2>
+<p>Das ist die ehrliche Schwachstelle: Ohne andere Knoten trägt niemand deine Nachricht durch den Ort. Fang deshalb nicht mit dem Ort an. Fang mit dem einen Menschen an, den du erreichen willst, wenn die Telefone schweigen, und gib ihm das zweite Kästchen. Wohnt ihr zu weit auseinander, kommt ein drittes möglichst weit oben dazwischen.</p>
+<p>Bevor du dich für allein hältst, leg den Knoten einen Tag ins höchste Fenster und schau nach, welches Preset <a href="https://meshtastic.org/docs/community/local-groups/">die nächste Gruppe</a> benutzt. In Berlin ist es MediumFast, in Hessen ShortSlow. Mit dem falschen sieht eine volle Stadt genauso leer aus wie die Lüneburger Heide.</p>
+<h2>Kann man einem Einzelnen schreiben, und liest da jemand mit?</h2>
+<p>Nummern gibt es nicht. Alle stehen mit dem Namen in der Liste, den sie sich gegeben haben, und du tippst den richtigen an. Eine Direktnachricht ist mit dem Schlüssel dieses einen Menschen verschlossen. Die Kästchen dazwischen reichen sie weiter und können sie nicht öffnen.</p>
+<p>Im öffentlichen Kanal ist das anders. Dessen Schlüssel steht in der Anleitung, also rede dort wie in der Straßenbahn. Für die Familie legst du einen eigenen Kanal mit eigenem Schlüssel an.</p>
+<h2>Meshtastic und MeshCore auf einer Platine?</h2>
+<p>Nur nacheinander. Auf der Platine sitzt ein einziges Funkteil, und die beiden Netze sprechen verschieden. Bastler haben zwar Startmenüs gebaut, in denen du beim Einschalten die Firmware wählst, aber solange du im einen Netz bist, bist du für das andere taub. Wer beides gleichzeitig will, nimmt zwei Platinen, gern im selben Gehäuse. <a href="@core">Welches von beiden zu dir passt</a>, ist eine eigene Geschichte.</p>
+<h2>Kann ich damit die Kamera auf dem Acker anschauen?</h2>
+<p>Nein. Ein Video passt durch dieses Netz nicht durch, nicht einmal ein ruckeliges. Ein Messwert vom Wassertank passt wunderbar. Für Bilder gibt es <a href="@manet">etwas anderes</a>, mit eigenen Haken.</p>
+<p>Zwei Fragen waren zu groß für diese Seite: <a href="@law">ob man das überhaupt darf</a> und <a href="@power">was davon übrig bleibt, wenn der Strom weg ist</a>.</p>'''),
+src=[('Encryption, Meshtastic docs','Verschlüsselung, Meshtastic (englisch)','https://meshtastic.org/docs/overview/encryption'),('Local groups','Örtliche Gruppen (englisch)','https://meshtastic.org/docs/community/local-groups/'),('A launcher that picks the firmware at start, DualMeck','Startmenü für zwei Firmwares, DualMeck (englisch)','https://github.com/pelgraine/Meck-P4/discussions/14')])
+
+add('law','radio','law',('',''),
+en=('is-it-legal.html','Is this even legal?',
+"No license for the little box. But there's one rule about width that has split American meshes in two.",
+"You buy a small transmitter online, screw on an antenna and start sending encrypted messages to strangers. It feels like something you should have asked permission for.",'''
+<p>You didn't have to. The boxes from our videos work between 902 and 928 MHz, a strip that in the US is open to everybody. No license, no call sign, no fee, and encryption is fine. Meshtastic caps itself at one watt there, which is the limit for this kind of radio.</p>
+<h2>The argument about width</h2>
+<p>Then somebody read the rule again. For radios like these it says the signal has to be at least 500 kHz wide. Meshtastic's old default, LongFast, is 250. MeshCore's American default is 62.5.</p>
+<p>Whether the rule really hits these networks is something people have been arguing about since the fall of 2025. As of late 2026 the FCC hadn't said a word about it, and nobody was known to have been fined. Meshtastic didn't wait: since firmware 2.8 a new radio in the US starts on LongTurbo, which is 500 wide. MeshCore still recommends 62.5, and Philadelphia's group published its own 500 kHz version.</p>
+<p>So now there are streets where the old boxes and the new ones can't hear each other. We can't settle the legal side for you. If you want to be on the safe side of the rule, that's 500 kHz. If you want to be heard, it's whatever your neighbors run. Ask them which way they're going before you pick. <a href="@setup">Here's where that setting lives</a>.</p>
+<h2>Where encryption is off limits</h2>
+<p>A few of you caught us on this one under the Reticulum video, and you were right to. On ham frequencies you need a license, you give your call sign, and you're not allowed to hide what a message says. Reticulum hides everything by default. So the trick with the squealing walkie-talkie doesn't belong on the ham bands.</p>
+<h2>Could you send it over CB?</h2>
+<p>Not in the US. CB here is for voices, and the rules list only voice modes. In Germany eight CB channels are open for data, so if you saw a German do it, they weren't breaking anything.</p>
+<h2>Packing it for a trip</h2>
+<p>The American strip isn't free everywhere. In Europe these radios live around 868 MHz, with less power and a limit on how long you may transmit. Other countries have their own bands, and some don't want you to have such a thing at all. “Free jail time,” joked a viewer about India. Look it up before you fly, and change the region in the app when you land. If your radio only does 915, leave it at home.</p>
+<p class="note">We make videos, we're not lawyers. Checked December 29, 2026.</p>'''),
+de=('ist-das-erlaubt.html','Darf man das überhaupt?',
+"Zwei Zuschauer, zwei Zahlen: Der eine sagt, man darf sechs Minuten pro Stunde senden, der andere ein Hundertstel der Zeit. Beide haben recht.",
+"Unter einem Video schrieb jemand, man dürfe nur sechs Minuten pro Stunde senden. Unter einem anderen stand: ein Hundertstel der Zeit. Wir haben bei der Bundesnetzagentur nachgelesen, und das Schöne ist, beide haben recht.",'''
+<p>Es kommt darauf an, wo du funkst. Bei 868,0 bis 868,6 MHz ist es ein Prozent, das sind 36 Sekunden pro Stunde, mit höchstens 25 Milliwatt. Ein Stückchen weiter oben, zwischen 869,4 und 869,65 MHz, sind es zehn Prozent, also sechs Minuten, und dazu 500 Milliwatt. Genau in diesem Streifen sitzt Meshtastic, wenn du die Region EU_868 einstellst.</p>
+<p>Eine Zulassung brauchst du dafür nicht, ein Rufzeichen auch nicht, und verschlüsseln darfst du. Die Sendezeit zählt das Gerät selbst mit. Ist sie verbraucht, schweigt es, bis wieder etwas frei wird. In den Einstellungen gibt es einen Schalter, der diese Grenze abstellt. Lass ihn in Ruhe.</p>
+<h2>Reicht das für einen Sensor?</h2>
+<p>Jemand wollte alle fünf Minuten 80 Byte schicken. Wir haben es für die langsame Einstellung LongFast ausgerechnet: Eine solche Nachricht dauert ungefähr eine Sekunde. Das macht zwölf Sekunden pro Stunde, erlaubt sind 360. Das passt also locker, nur leitet dein Knoten nebenbei auch die Nachrichten der anderen weiter, und das zählt mit.</p>
+<h2>Wo Verschlüsseln verboten ist</h2>
+<p>Im Amateurfunk. Dort brauchst du eine Zulassung und ein Rufzeichen, darfst dafür mit viel mehr Leistung senden, aber jeder muss mithören können. So steht es in § 16 der Amateurfunkverordnung. Darauf habt ihr uns beim Reticulum-Video hingewiesen, zu Recht: Reticulum verschlüsselt von Haus aus alles, und auf Amateurfunkfrequenzen hat das nichts verloren.</p>
+<h2>Und Daten über CB-Funk?</h2>
+<p>Da haben wir in den Kommentaren nur „theoretisch ja“ geantwortet. Jetzt richtig: Ja, auf den Kanälen 6, 7, 24, 25, 52, 53, 76 und 77. In FM mit bis zu 4 Watt, und selbst eine Station, die allein vor sich hin arbeitet, ist für Daten erlaubt, solange du sie im Griff behältst. Dauersenden und Baken sind es nicht. In einigen Landkreisen nahe der Grenze sind feste Stationen auf den Kanälen ab 41 tabu, dort bleiben dir die ersten vier.</p>
+<h2>Die Karte aus Amerika</h2>
+<p>Einer fragte, was passiert, wenn man die HaLow-Karte aus den USA einfach trotzdem einschaltet. Sie funkt irgendwo zwischen 902 und 928 MHz, und dieser breite Streifen ist dafür bei uns nicht freigegeben. Ein Teil davon gehört den Handynetzen. Du störst dann womöglich jemanden, der gerade telefoniert, und das ist ein schlechter Weg, den Messwagen der Bundesnetzagentur kennenzulernen. Kauf die Version für Europa, auch wenn sie <a href="@manet">weniger kann</a>.</p>
+<p class="note">Wir machen Videos und sind keine Juristen. Gilt für Deutschland, nachgelesen am 29. Dezember 2026.</p>'''),
+src=[('The width rule, 47 CFR 15.247','Kurzstreckenfunk, Bundesnetzagentur, Vfg. 91/2025 (PDF)',{'en':'https://www.law.cornell.edu/cfr/text/47/15.247','de':'https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Frequenzen/Allgemeinzuteilungen/_DL/vfg91_2025.pdf?__blob=publicationFile&v=3'}),('The 500 kHz question, Mesh101','CB-Funk, Bundesnetzagentur, Vfg. 88/2026 (PDF)',{'en':'https://mesh101.com/news/post-35-the-500-khz-question/','de':'https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Frequenzen/Allgemeinzuteilungen/_DL/MobilfunkDectWlanCBFunk/vfg88_2026.pdf'}),('Philly Mesh on its 500 kHz switch','Amateurfunkverordnung § 16',{'en':'https://phillymesh.net/2026/09/02/fcc-regulations/','de':'https://www.gesetze-im-internet.de/afuv_2005/__16.html'}),('Ham rules on encryption, 47 CFR 97.113','Sendezeit und Regionen, Meshtastic (englisch)',{'en':'https://www.law.cornell.edu/cfr/text/47/97.113','de':'https://meshtastic.org/docs/configuration/radio/lora'}),('CB rules, 47 CFR Part 95 Subpart D','Verschlüsselung bei Reticulum (englisch)',{'en':'https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-95/subpart-D','de':'https://reticulum.network/manual/'})])
+
+add('power','ready','power',('',''),
+en=('when-the-power-goes.html','And what if there\'s no electricity?',
+"Fair question. The little box needs less of it than you'd think, and the trouble starts somewhere else.",
+"You keep asking this under the videos about radio without a network. Fine, no towers. But the box runs on power too, so what have you won?",'''
+<p>Time, mostly. A cell tower needs its generator refueled. The box needs what's in your jacket. In one hobbyist's test a T1000-E ran for more than two days on a charge, and a board with the same thrifty kind of chip went 12 days on a small 2,000 mAh battery.</p>
+<p>The hungry Heltec V3 emptied that same battery in 21 hours. By our math, an ordinary 10,000 mAh power bank would carry it for about three days. Try that at home first, because some power banks decide nothing is plugged in and switch themselves off.</p>
+<h2>Your phone dies before the radio does</h2>
+<p>That's the part people forget. The T1000-E has no screen, so once the phone is empty you can't read a thing. Keep the power bank for the phone, turn on airplane mode, and switch only Bluetooth back on. Or take <a href="@buy">a radio with its own keyboard</a> and leave the phone out of it.</p>
+<h2>What's still up there on the roof</h2>
+<p>A node with a solar panel doesn't notice the outage. A node plugged into somebody's wall goes silent along with the fridge, unless there's a battery behind it. So on the second evening the network has fewer holes the more of its roofs run on sunlight. A finished box like that is the SenseCAP Solar Node, and in winter it wants a spot that really sees the sun.</p>
+<p>A hurricane can still take the antenna off the roof. Then the message looks for another way round, if there is one.</p>
+<h2>Won't it collapse if everybody starts writing?</h2>
+<p>It can. The whole neighborhood shares one narrow channel, and on the slow LongFast setting that's about a thousand bits per second for everyone together. In Wellington, New Zealand, a mesh of 150 nodes choked on it, and messages went missing until they all moved to a faster preset. So agree on something with your people beforehand: short messages, set times, and no “hello, anyone there?” every five minutes.</p>
+<h2>What it won't do</h2>
+<p>Nobody at 911 is listening. The mesh won't warn you either, so keep a battery or crank radio in the drawer for the news. And don't plug it in for the first time on the night the lights go out. Both boxes charged, the same preset, one test message a month. That's all the preparing there is.</p>
+<p>Want to know what else goes into the drawer? <a href="@kit">Pack your can</a>.</p>'''),
+de=('wenn-der-strom-weg-ist.html','Und wenn kein Strom da ist?',
+"Die häufigste Frage auf unserem Kanal. Das Kästchen braucht weniger, als du denkst, und der Ärger fängt woanders an.",
+"Keine Frage kommt unter unseren Videos so oft. Schön und gut, keine Masten nötig. Aber das Kästchen braucht doch auch Strom, was hast du also gewonnen?",'''
+<p>Vor allem Zeit. Das Kästchen lebt von dem, was in deiner Jacke steckt. Im Test eines Bastlers lief ein T1000-E mit einer Ladung über zwei Tage, und eine Platine mit einem ähnlich sparsamen Chip schaffte 12 Tage an einem kleinen Akku mit 2000 mAh.</p>
+<p>Der hungrige Heltec V3 hatte denselben Akku nach 21 Stunden leer. Nach unserer Rechnung hält ihn eine gewöhnliche Powerbank mit 10.000 mAh ungefähr drei Tage am Leben. Probier das vorher zu Hause aus, denn manche Powerbanks glauben, es hänge nichts dran, und schalten sich ab.</p>
+<h2>Dein Handy stirbt vor dem Funkgerät</h2>
+<p>Das vergessen die meisten. Der T1000-E hat kein Display, und ist das Handy leer, kannst du nichts mehr lesen. Heb die Powerbank also fürs Handy auf, geh in den Flugmodus und schalte nur Bluetooth wieder ein. Oder du nimmst gleich <a href="@buy">ein Gerät mit eigener Tastatur</a> und lässt das Handy aus dem Spiel.</p>
+<h2>Was oben auf den Dächern weiterläuft</h2>
+<p>Ein Knoten mit Solarpanel merkt vom Stromausfall nichts. Ein Knoten an der Steckdose verstummt zusammen mit dem Kühlschrank, wenn kein Akku dahinter hängt. Je mehr Dächer von der Sonne leben, desto weniger Löcher hat das Netz also am zweiten Abend. Fertig zu kaufen gibt es so etwas als SenseCAP Solar Node (<a href="https://www.berrybase.de/es/seeed-solar-node-p1-pro-lora-outdoor-repeater-gps-akku-868-930mhz-xiao-nrf52840-5w-solar">BerryBase</a>AMZ(solar)). Im deutschen Winter braucht er einen Platz, der die Sonne auch wirklich sieht.</p>
+<p>Ein Orkan kann die Antenne trotzdem vom Dach holen. Dann sucht sich die Nachricht einen anderen Weg, falls es einen gibt.</p>
+<h2>Und wenn dann alle auf einmal schreiben?</h2>
+<p>Dann kann es eng werden. Die ganze Gegend teilt sich einen schmalen Kanal, und in der langsamen Einstellung LongFast sind das rund tausend Bit pro Sekunde für alle zusammen. In Wellington in Neuseeland verschluckte sich ein Netz mit 150 Knoten daran, Nachrichten gingen verloren, bis alle auf ein schnelleres Preset umzogen. Sprich dich mit deinen Leuten also vorher ab: kurze Nachrichten, feste Zeiten und kein „Hallo, hört mich jemand?“ alle fünf Minuten.</p>
+<h2>Was es nicht kann</h2>
+<p>Die 112 hört hier nicht mit. Warnen wird dich das Netz auch nicht, dafür gehört ein Radio mit Batterie oder Kurbel in die Schublade. Und pack das Kästchen nicht an dem Abend zum ersten Mal aus, an dem das Licht ausgeht. Beide geladen, gleiches Preset, einmal im Monat eine Testnachricht. Mehr Vorbereitung ist es gar nicht.</p>
+<p>Was sonst noch in die Schublade gehört? <a href="@kit">Pack deine Dose</a>.</p>'''),
+src=[('Battery tests by a hobbyist','Akkutests eines Bastlers (englisch)','https://harukitoreda.github.io/Meshtastic-Experiments/Battery-Runtime-Tests'),('Speeds and the Wellington mesh, Meshtastic','Tempo und das Netz in Wellington, Meshtastic (englisch)','https://meshtastic.org/blog/why-your-mesh-should-switch-from-longfast/'),('SenseCAP Solar Node review, NodakMesh','Test des SenseCAP Solar Node, NodakMesh (englisch)','https://nodakmesh.org/blog/seeed-sensecap-solar-node-p1-pro-review')])
