@@ -1,8 +1,8 @@
 D="December 29, 2026"
 N=dict(name="Canned Stew & Wi-Fi",lang="en",other="de",othername="Deutsch",
- files=dict(home='index.html',buy='buy.html',setup='setup.html',cb='cb-or-mesh.html',kit='pack-your-can.html',legal='privacy.html'),
+ files=dict(home='index.html',buy='buy.html',setup='setup.html',cb='cb-or-mesh.html',kit='pack-your-can.html',legal='contact.html'),
  nav=dict(home='Articles',kit='Pack your can',buy='What to buy',setup='Setup'),
- legaltitle="Privacy",
+ legaltitle="Contact and privacy",
  foot="No paid placements and no affiliate links here right now. If that changes, it will say so next to the link.",
  rights="Fonts: Russo One and Golos Text, SIL Open Font License.",
  channel=("YouTube","https://www.youtube.com/channel/UCsFHKSCe8_Hw2DI-HvwRMfQ"),
@@ -77,4 +77,4 @@ lead="CB is shouting into the dark: anybody out there? Mesh is slipping a note t
 <p>No license and no fee. You get 40 channels, up to 4 watts on AM or FM and 12 watts on SSB. Amplifiers are off limits. Channel 9 is only for emergencies and helping travelers.</p>
 <p>The short version of all this is <a href="https://www.youtube.com/watch?v=nsl851jIYT0">in the video</a>. And if you've settled on mesh, here's <a href="@buy">what to buy</a>.</p>''',
 src=[("CB rules, 47 CFR Part 95 Subpart D","https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-95/subpart-D"),("CB radio, FCC","https://www.fcc.gov/node/25325"),("How to check SWR, Cobra","https://support.cobra.com/support/solutions/articles/47001184302-cb-swr"),("Hill and forest figures: our calculation with ITU-R P.526 and P.833","https://www.itu.int")])
-P['legal']=dict(title="Privacy",desc="What this site stores about you.",body='''<p>This site belongs to the YouTube channel Canned Stew &amp; Wi-Fi. It sets no cookies, has no analytics and loads its fonts and pictures from its own address.</p><p>The pages are hosted on GitHub Pages. When you open one, GitHub logs your IP address for security. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a> says what happens to it.</p><p>Answers you give in “Pack your can” stay in your browser. Links to shops, YouTube and other sites lead away from here, and their own rules apply there.</p>''',src=[])
+P['legal']=dict(title="Contact and privacy",desc="How to reach us and what this site stores about you.",body='''<h2>Contact</h2><p><a href="mailto:popolam5050@gmail.com">popolam5050@gmail.com</a></p><h2>Privacy</h2><p>This site belongs to the YouTube channel Canned Stew &amp; Wi-Fi. It sets no cookies, has no analytics and loads its fonts and pictures from its own address.</p><p>The pages are hosted on GitHub Pages. When you open one, GitHub logs your IP address for security. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a> says what happens to it.</p><p>Answers you give in “Pack your can” stay in your browser. Links to shops, YouTube and other sites lead away from here, and their own rules apply there.</p>''',src=[])
