@@ -101,9 +101,9 @@ en=('openmanet.html','Live video in the woods, and no tower for miles',
 <h2>How far, honestly</h2>
 <p>The author put a node on a cliff and drove around measuring. At 2,000 feet he got 2.8 megabits, enough for video. At about a mile it was 0.37, which is voice, a map and the odd photo. So it's a camp, a farm or a search area. The next town is a job for <a href="@mesh">Meshtastic</a>.</p>
 <h2>What it costs to try</h2>
-<p>You can skip the soldering. The <a href="https://store-us.gl-inet.com/products/halowlink2">HaLowLink 2</a> is a finished router for $129.90, and OpenMANET lists it as tested. You need two. The cheaper Heltec dongle, $81.95, only passes the network along: no camera and no walkie-talkie.</p>
+<p>You can skip the soldering. The HaLowLink 2 is a finished router, and OpenMANET supports it (AMZ(halow)<a href="https://store-us.gl-inet.com/products/halowlink2">GL.iNet</a> for $129.90). You need two. Amazon sells it as an add-on for people who already own one, so ask the seller whether it takes other firmware before you order a pair there. The cheaper Heltec dongle, $81.95, only passes the network along: no camera and no walkie-talkie.</p>
 <p>And be glad you're in the US for this one. Here HaLow has a wide strip, 902 to 928 MHz. Europe got five megahertz and a limit on airtime, so by the chip maker's math a European channel is left with around 70 kilobits. That's a photo. Video won't fit.</p>
-<p class="note">Prices checked December 29, 2026.</p>'''),
+<p class="note">Prices checked December 29, 2026. AMZNOTE</p>'''),
 de=('openmanet.html','Live-Video im Wald, und kein Mast weit und breit',
 "Wi-Fi HaLow trägt ein Kamerabild 600 Meter weit durch die Bäume. In Amerika. Bei uns wird es enger.",
 "Jemand hat sich im Wald verlaufen, und zwanzig Leute suchen. Alle paar Minuten ein Text reicht da nicht. Sie brauchen eine Karte, auf der alle zu sehen sind, eine Stimme und ein Bild von der Kamera hinter dem Hügel.",'''
