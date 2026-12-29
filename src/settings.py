@@ -19,7 +19,7 @@ def links(l, k):
         return [('Amazon (Anzeige)', f'https://www.amazon.de/dp/{a}?tag={t}', 1) for a, t in eu]
     o = [(f'Amazon Europe{NOTE_EU.get(k, "")} (ad)', f'https://www.amazon.de/dp/{a}?tag={t}', 1) for a, t in eu]
     if k in US:
-        o.append((f'Amazon US{NOTE_US.get(k, "")}' + (' (ad)' if TAG_US else ''), f'https://www.amazon.com/dp/{US[k]}' + (f'?tag={TAG_US}' if TAG_US else ''), 1 if TAG_US else 0))
+        o.insert(0, (f'Amazon US{NOTE_US.get(k, "")}' + (' (ad)' if TAG_US else ''), f'https://www.amazon.com/dp/{US[k]}' + (f'?tag={TAG_US}' if TAG_US else ''), 1 if TAG_US else 0))
     return o
 
 NOTICE = {

@@ -20,7 +20,7 @@ for k,v in ST.items():
 DC=dict(en='<div class="dclock"><div><span>In Paris, 1794</span><b></b></div><div><span>On your watch</span><b></b></div></div>',de='<div class="dclock"><div><span>In Paris, 1794</span><b></b></div><div><span>Auf deiner Uhr</span><b></b></div></div>')
 KP=dict(en=dict(title='Pack your can',desc='Four questions and you get an off-grid kit with prices, shops and an honest list of what it cannot do.'),de=dict(title='Pack deine Dose',desc='Vier Fragen, und du bekommst eine Ausrüstung mit Preisen, Shops und einer ehrlichen Liste, was sie nicht kann.'))
 for l in M: M[l].P['kit']=dict(KP[l],body='',src=[])
-# in texts: AMZ(card) after a shop in a sentence, AMZB(card) in brackets, AMZP(card) in brackets as an example, AMZLI(card) as list items,
+# in texts: AMZ(card) right before another shop's link, because Amazon always comes first, AMZB(card) in brackets, AMZP(card) in brackets as an example, AMZLI(card) as list items,
 # AMZNOTE = whose prices these are, AMZBANDS = the same plus "take the link for where you live"
 def ads(l,x):
     a=lambda i:[f'<a{" rel=\"sponsored nofollow\"" if ad else ""} href="{u}">{t}</a>' for t,u,ad in amz(l,i)]
@@ -28,7 +28,7 @@ def ads(l,x):
     x=re.sub(r'AMZLI\((\w+)\)',lambda g:''.join(f'<li>{y}</li>' for y in a(g[1])),x)
     x=re.sub(r'AMZP\((\w+)\)',lambda g:f' ({eg}{", ".join(a(g[1]))})',x)
     x=re.sub(r'AMZB\((\w+)\)',lambda g:f' ({", ".join(a(g[1]))})',x)
-    x=re.sub(r'AMZ\((\w+)\)',lambda g:''.join(', '+y for y in a(g[1])),x)
+    x=re.sub(r'AMZ\((\w+)\)',lambda g:''.join(y+', ' for y in a(g[1])),x)
     return x.replace('AMZBANDS',PRICE[l]+BANDS[l]).replace('AMZNOTE',PRICE[l])
 def card(m,k,link,h='h2'):
     l=m.N['lang'];p=m.P[k]
