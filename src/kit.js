@@ -32,9 +32,11 @@ for(const root of document.querySelectorAll('.kit')){
     L.append(el('h3','',T.contains));const ul=el('ul','king');
     for(const it in items){const n=items[it],d=D.items[C][it],li=el('li'),l=el('div'),nm=(C==='de'&&T.itemde[it])||T.item[it]||d.n;
       l.append(el('b','',(n>1?n+' × ':'')+nm));
-      if(d){sum+=d.p*n;const a=el('a','',d.s),z=(D.amz[C]||{})[it]||[];
+      if(d){sum+=d.p*n;const a=el('a','',d.s),z=(D.amz[C]||{})[it]||[];a.href=d.u;
+        const shop=()=>{l.append(el('br'),a,', '+money(d.p));if(d.x)l.append(el('small','',' '+T.x[d.x]));if(d.alt){const b=el('a','',d.alt[0]);b.href=d.alt[1];l.append(el('br'),b,', '+money(d.alt[2]))}};
+        if(d.first)shop();
         for(const[x,u,p]of z){const y=el('a','',x);y.href=u;if(p)y.rel='sponsored nofollow';ad=1;l.append(el('br'),y)}
-        a.href=d.u;l.append(el('br'),a,', '+money(d.p));if(d.x)l.append(el('small','',' '+T.x[d.x]))}
+        if(!d.first)shop()}
       else if(it==='kiwix'){const a=el('a','','library.kiwix.org');a.href='https://library.kiwix.org';l.append(el('br'),a)}
       li.append(l,el('span','',d?money(Math.round(d.p*n*100)/100):T.free));ul.append(li)}
     L.append(ul);const tot=el('p','ktot');tot.append(el('b','',T.total),el('b','',sum?money(Math.round(sum*100)/100):T.free));L.append(tot);

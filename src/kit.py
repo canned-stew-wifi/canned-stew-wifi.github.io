@@ -10,7 +10,7 @@ ITEMS = {
   'cb': dict(p=79.99, n='Uniden Pro 510 XL', u='https://www.rightchannelradios.com/products/uniden-bearcat-pro-510xl-cb-radio', s='Right Channel Radios'),
   'whip': dict(p=119.95, n='K40 magnet-mount antenna', u='https://rightchannelradios.com/products/k40-cb-antenna-58-magnet-mount', s='Right Channel Radios'),
   'hdd': dict(p=143.99, n='2 TB external drive', u='https://www.bhphotovideo.com/c/product/1322074-REG/wd_wdbu6y0020bbk_wesn_2tb_elements_portable_hard.html', s='B&H'),
-  'halow': dict(p=129.90, n='GL.iNet HaLowLink 2', u='https://store-us.gl-inet.com/products/halowlink2', s='GL.iNet'),
+  'halow': dict(p=129, n='HaLowLink 2', u='https://www.mouser.com/ProductDetail/Morse-Micro/MM-HL2-EXT-A-US?qs=6avfeC6zeS5LQxMKRgqmDQ%3D%3D', s='Mouser', first=1, alt=['ameriDroid: Heltec HaLow Dongle V2', 'https://ameridroid.com/products/wi-fi-halow-dongle-v2-802-11ah-long-range-wireless-network-bridge', 81.95]),
  },
  'de': {
   'board': dict(p=30.90, n='Heltec V4', u='https://hexaspot.com/products/heltec-wifi-lora-32-v4', s='Hexaspot'),
@@ -51,7 +51,7 @@ T['en'] = dict(
   cb_boards=['A CB for shouting at strangers and two mesh boards for whispering to friends. By the end of the weekend you\'ll have an opinion about which one is better, and you can fight it out in the comments.', ['Sleep','A case for the boards'], ['cb','buy','setup'], 2],
   old=['You don\'t have to buy anything. Put Linux and BinktermPHP on that old laptop and the house gets its own mail, forum and files over the router. Add Wikipedia for offline while the internet is still there.', ['Reach beyond your Wi-Fi','Space for everything: Wikipedia alone takes {wiki}'], ['fido','hdd'], 4],
   drive=['A drive with everything worth keeping, and an old laptop to serve it to the house. To reach the next village, put the drive in a backpack. A terabyte by bicycle is still the fastest network around.', ['A radio','A second copy. Buy another drive when you can'], ['hdd','fido'], 4],
-  halow=['Two HaLow routers that take OpenMANET. They carry a camera picture about 2,000 feet through the open and hand it to your phones as ordinary Wi-Fi. The Heltec set on Amazon is the simpler choice: it passes the network along, but a camera needs the HaLowLink.', ['Batteries. These eat far more than a mesh board','A camera','Distance: at a mile it\'s down to voice and maps'], ['manet','hdd'], 4],
+  halow=['Two HaLow routers that take OpenMANET. They carry a camera picture about 2,000 feet through the open and hand it to your phones as ordinary Wi-Fi. The Heltec is the cheaper choice: it passes the network along, but a camera needs the HaLowLink.', ['Batteries. These eat far more than a mesh board','A camera','Distance: at a mile it\'s down to voice and maps'], ['manet','hdd'], 4],
   drive_boards=['A drive and an old laptop for the heavy stuff, and two mesh boards to tell the neighbors that it\'s ready. We\'d love to put live video in here, but Europe left too little airtime for it.', ['Live video, and here\'s why','A case for the boards'], ['manet','hdd','fido','setup'], 4]),
  tip_=dict(
   home=dict(mesh='Put one in the highest window you have and give the other to the person you\'d call first.', voice='Agree on a channel and a time now. In the dark nobody remembers it.', files='Download it this weekend. Afterwards there\'s nowhere to download it from.'),

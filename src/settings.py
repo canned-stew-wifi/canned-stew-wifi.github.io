@@ -4,16 +4,18 @@
 TAG_EU = 'dosenfleischw-21'
 TAG_US = 'cannedstewwif-20'
 EU = {'card': 'B0DJ6KGXKB', 'board': 'B0G6YWJGDR', 'deck': 'B0FBGXS7GL', 'solar': 'B0H45M25CP', 'ht': 'B07DYCXZM6',
-      'cb': 'B08MKTDPJC', 'whip': 'B001UAUEAK', 'hdd': 'B06W55K9N6', 'bank': 'B0D4MDHB21'}
+      'cb': 'B08MKTDPJC', 'whip': 'B001UAUEAK', 'hdd': 'B06W55K9N6', 'bank': 'B0D4MDHB21', 'bridge': 'B0CX85WC61'}
 # Stand-ins, because the exact product was not on amazon.com: board = Heltec V3, whip = Wilson Little Wil, halow = a pair of Heltec dongles V2
 # (OpenMANET supports the V2 only; flashing a V1 can kill it).
+# bridge: the US kit works at 5.8 GHz, which is not for home use in Germany, so Europe gets a 5 GHz kit made for the EU.
+# halow is the exception to Amazon first: the shops that have it in stock come first ('first' in kit.py).
 # The label must always name what the link really opens.
 US = {'card': 'B0DJ6KGXKB', 'deck': 'B0FBGX1VP5', 'solar': 'B0FMDHBWX8', 'ht': 'B00KDZHLNG',
       'board': 'B0DHGZKCL1', 'whip': 'B001AAT94W', 'halow': 'B0FBRLQW4H',
-      'cb': 'B00004VXNF', 'bill': 'B0F333H66F', 'hdd': 'B06W55K9N6', 'bank': 'B0D4MDHB21'}
+      'cb': 'B00004VXNF', 'bill': 'B0F333H66F', 'bridge': 'B0DHG2Z8YG', 'hdd': 'B06W55K9N6', 'bank': 'B0D4MDHB21'}
 # What the English pages say after "Amazon Europe" and "Amazon US": the band, or the model where it differs
-NOTE_EU = {'card': ', both bands', 'board': ', 868 MHz', 'deck': ', 868 MHz', 'solar': ', 868 MHz', 'ht': ': Motorola T42', 'cb': ': Albrecht AE 6110', 'whip': ': Albrecht ML-145'}
-NOTE_US = {'board': ': Heltec V3 with case, 915 MHz', 'whip': ': Wilson Little Wil', 'halow': ': Heltec HaLow Dongle V2, set of two', 'card': ', both bands', 'deck': ', 915 MHz', 'ht': ': Retevis RT22', 'cb': ': Uniden Pro 510 XL'}
+NOTE_EU = {'bridge': ': TP-Link EAP211-Bridge Kit', 'card': ', both bands', 'board': ', 868 MHz', 'deck': ', 868 MHz', 'solar': ', 868 MHz', 'ht': ': Motorola T42', 'cb': ': Albrecht AE 6110', 'whip': ': Albrecht ML-145'}
+NOTE_US = {'bridge': ': UeeVii CPE450 with a router', 'board': ': Heltec V3 with case, 915 MHz', 'whip': ': Wilson Little Wil', 'halow': ': Heltec HaLow Dongle V2, set of two', 'card': ', both bands', 'deck': ', 915 MHz', 'ht': ': Retevis RT22', 'cb': ': Uniden Pro 510 XL'}
 
 def links(l, k):
     """[(label, address, is it a partner link)] for item k on the pages in language l"""
