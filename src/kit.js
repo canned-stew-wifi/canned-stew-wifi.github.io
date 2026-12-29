@@ -19,13 +19,19 @@ for(const root of document.querySelectorAll('.kit')){
   const text=(a,b)=>{label.children[0].textContent=a;label.children[1].textContent=b};
   const flags=()=>{const f=el('p','kflag',T.where+' ');for(const c of['us','de']){const b=el('button','',T[c]);b.type='button';b.setAttribute('aria-pressed',c===C);b.onclick=()=>{C=c;draw()};f.append(b)}return f};
   const prop={home:'lamp',hike:'tree',road:'wheel',town:'house',play:'tool'},hint={text:'board',voice:'ht',files:'hdd'};
-  const draw=focus=>{const S=steps(),i=S.findIndex(k=>!A[k]);panel.textContent='';panel.append(flags());
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,base=()=>location.hash.split('~')[0]||'#';
+  // answers live in the address: the phone's back button takes one answer back, and a packed can can be shared
+  const keep=()=>{const v=steps().map(k=>A[k]).filter(Boolean),h=v.length?base()+'~'+v.join('-'):location.pathname+location.search+(base().length>1?base():'');try{history.pushState(null,'',h)}catch(e){}};
+  const shake=()=>{const c=root.querySelector('.kcan');if(!calm&&c.animate)c.animate([{transform:'rotate(0)'},{transform:'rotate(-4deg)'},{transform:'rotate(3deg)'},{transform:'rotate(0)'}],{duration:420,delay:330})};
+  const count=(e,to)=>{if(calm||!to){e.textContent=to?money(to):T.free;return}const t0=performance.now(),f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/700)),v=to*(1-(1-k)**3);e.textContent=money(k<1?Math.round(v):to);if(k<1)requestAnimationFrame(f)};e.textContent=money(to);requestAnimationFrame(f)};
+  const top=()=>{if(root.getBoundingClientRect().top<0)scrollTo({top:root.getBoundingClientRect().top+scrollY})};
+  const draw=focus=>{const S=steps(),i=S.findIndex(k=>!A[k]);if(focus){keep();shake()}root.classList.toggle('packed',i<0);panel.textContent='';panel.append(flags());
     if(i>=0){const k=S[i],[q,o]=T.q[k];
       put([...(A.why?[prop[A.why]]:[]),...(A.what?[hint[A.what]]:[])]);text(A.why?T.name[A.why]:'?',T.step.replace('{a}',i+1).replace('{b}',A.what?S.length:4));
-      const h=el('h2','',q);h.tabIndex=-1;panel.append(h);const w=el('div','kopts');
+      const bar=el('div','kbar');for(let n=0;n<(A.what?S.length:4);n++)bar.append(el('i',n<=i?'on':''));panel.append(bar);const h=el('h2','',q);h.tabIndex=-1;panel.append(h);const w=el('div','kopts');
       for(const v in o){const b=el('button');b.type='button';b.append(el('b','',fill(o[v][0])),el('span','',o[v][1]));b.onclick=()=>{A[k]=v;draw(true)};w.append(b)}
       panel.append(w);if(i){const b=el('button','kback',T.back);b.type='button';b.onclick=()=>{delete A[S[i-1]];draw(true)};panel.append(b)}
-      if(focus)h.focus({preventScroll:true});return}
+      if(focus){h.focus({preventScroll:true});top()}return}
     const [id,items]=recipe(),[why,nope,links,serves]=T.r[id];let sum=0,ad=0;
     put([prop[A.why],...Object.keys(items)]);
     const L=el('div','klist'),h=el('h2','',T.name[A.why]);h.tabIndex=-1;L.append(h,el('p','kserve',`${T.serves}: ${serves}`));
@@ -33,13 +39,14 @@ for(const root of document.querySelectorAll('.kit')){
     for(const it in items){const n=items[it],d=D.items[C][it],li=el('li'),l=el('div'),nm=(C==='de'&&T.itemde[it])||T.item[it]||d.n;
       l.append(el('b','',(n>1?n+' × ':'')+nm));
       if(d){sum+=d.p*n;const a=el('a','',d.s),z=(D.amz[C]||{})[it]||[];a.href=d.u;
-        const shop=()=>{l.append(el('br'),a,', '+money(d.p));if(d.x)l.append(el('small','',' '+T.x[d.x]));if(d.alt){const b=el('a','',d.alt[0]);b.href=d.alt[1];l.append(el('br'),b,', '+money(d.alt[2]))}};
+        const box=el('div','shops'),row=(e,t,p)=>{e.textContent='';e.append(el('span','',t));if(p)e.append(el('b','',money(p)));box.append(e)};
+        const shop=()=>{row(a,d.s,d.p);if(d.x)box.append(el('small','',T.x[d.x]));if(d.alt){const b=el('a');b.href=d.alt[1];row(b,d.alt[0],d.alt[2])}};
         if(d.first)shop();
-        for(const[x,u,p]of z){const y=el('a','',x);y.href=u;if(p)y.rel='sponsored nofollow';ad=1;l.append(el('br'),y)}
-        if(!d.first)shop()}
-      else if(it==='kiwix'){const a=el('a','','library.kiwix.org');a.href='https://library.kiwix.org';l.append(el('br'),a)}
-      li.append(l,el('span','',d?money(Math.round(d.p*n*100)/100):T.free));ul.append(li)}
-    L.append(ul);const tot=el('p','ktot');tot.append(el('b','',T.total),el('b','',sum?money(Math.round(sum*100)/100):T.free));L.append(tot);
+        for(const[x,u,p]of z){const y=el('a','az');y.href=u;if(p)y.rel='sponsored nofollow';ad=1;row(y,x)}
+        if(!d.first)shop();li.box=box}
+      else if(it==='kiwix'){const a=el('a','','library.kiwix.org');a.href='https://library.kiwix.org';const s=el('div','shops');a.textContent='';a.append(el('span','','library.kiwix.org'),el('b','',T.free));s.append(a);li.box=s}
+      li.append(l,el('span','',d?money(Math.round(d.p*n*100)/100):T.free));if(li.box)li.append(li.box);ul.append(li)}
+    L.append(ul);const tot=el('p','ktot');const tb=el('b');tot.append(el('b','',T.total),tb);if(focus)count(tb,Math.round(sum*100)/100);else tb.textContent=sum?money(Math.round(sum*100)/100):T.free;L.append(tot);
     if(sum)L.append(el('p','note',T.ship+', '+D.date));
     L.append(el('h3','',T.why),el('p','',fill(why)),el('h3','',T.tip),el('p','',T.tip_[A.why][A.what==='files'?'files':A.what==='voice'||id==='ht_instead'?'voice':'mesh']),el('h3','',T.nope));
     const no=el('ul','knope');nope.forEach(x=>no.append(el('li','',fill(x))));L.append(no,el('h3','',T.read));
@@ -47,12 +54,12 @@ for(const root of document.querySelectorAll('.kit')){
     if(ad)L.append(el('p','note',D.notice));
     panel.append(el('p','kchg',T.change));const ch=el('div','kchips');
     S.forEach(k=>{const b=el('button','',fill(T.q[k][1][A[k]][0]));b.type='button';b.setAttribute('aria-label',T.q[k][0]+' '+b.textContent);b.onclick=()=>{delete A[k];draw(true)};ch.append(b)});
-    const e=el('button','kback',T.again);e.type='button';e.onclick=()=>{for(const k in A)delete A[k];draw(true)};panel.append(ch,e);
-    text(T.name[A.why],sum?money(Math.round(sum)):T.free);if(focus)h.focus({preventScroll:true});
-    if(focus&&panel.getBoundingClientRect().top<0)panel.scrollIntoView({block:'start'})};
-  const start=()=>{const m=location.hash.match(/~(\w+)$/);if(m&&T.q.why[1][m[1]]){for(const k in A)delete A[k];A.why=m[1]}draw()};
-  addEventListener('hashchange',start);start();
+    const sh=el('button','btn kshare',T.share);sh.type='button';sh.onclick=async()=>{const u=location.href;try{if(navigator.share)await navigator.share({title:T.name[A.why],url:u});else{await navigator.clipboard.writeText(u);sh.textContent=T.copied}}catch(e){if(e.name!=='AbortError')sh.textContent=u}};
+    const e=el('button','kback',T.again);e.type='button';e.onclick=()=>{for(const k in A)delete A[k];draw(true)};panel.append(ch,sh,e);
+    text(T.name[A.why],sum?money(Math.round(sum)):T.free);if(focus){h.focus({preventScroll:true});top()}};
+  const start=()=>{const v=(location.hash.match(/~([\w-]+)$/)||['',''])[1].split('-');for(const k in A)delete A[k];for(const x of v){const k=steps().find(s=>!A[s]);if(k&&Object.hasOwn(T.q[k][1],x))A[k]=x;else break}draw()};
+  addEventListener('popstate',start);addEventListener('hashchange',start);start();
 }
 for(const c of document.querySelectorAll('.dclock')){const [d,n]=c.querySelectorAll('b'),p=x=>String(x).padStart(2,'0');
   const f=()=>{const t=new Date(),s=(t.getHours()*3600+t.getMinutes()*60+t.getSeconds()+t.getMilliseconds()/1000)/.864|0;d.textContent=`${s/1e4|0}:${p((s/100|0)%100)}:${p(s%100)}`;n.textContent=`${p(t.getHours())}:${p(t.getMinutes())}`};f();setInterval(f,216)}
-for(const f of document.querySelectorAll('.filters'))f.onclick=e=>{const b=e.target.closest('button');if(!b)return;f.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));f.parentNode.querySelectorAll('.card').forEach(c=>c.hidden=!!b.value&&c.dataset.t!==b.value)};
+

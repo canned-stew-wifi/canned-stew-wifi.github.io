@@ -24,7 +24,7 @@ ITEMS = {
  }}
 T = {}
 T['en'] = dict(
- step='Question {a} of {b}', back='Take it out again', again='Empty the can', where='Shops in', us='USA', de='Germany', each='each', free='free', total='Total', ship='before shipping', change='Poured too much in? Change an answer:', serves='Serves', contains='Ingredients', nope='Does not contain', why='Why this', tip='How to serve', read='Read the label closer', done='Your can is packed',
+ step='Question {a} of {b}', back='Take it out again', again='Empty the can', share='Send this can to a friend', copied='Link copied', where='Shops in', us='USA', de='Germany', each='each', free='free', total='Total', ship='before shipping', change='Poured too much in? Change an answer:', serves='Serves', contains='Ingredients', nope='Does not contain', why='Why this', tip='How to serve', read='Read the label closer', done='Your can is packed',
  item=dict(laptop='an old laptop you already have, with BinktermPHP', kiwix='Kiwix and an offline Wikipedia', hdd='2 TB external drive', whip='K40 magnet-mount antenna'),
  itemde=dict(whip='Albrecht ML-145 magnet-mount antenna', ht='Motorola T42 walkie-talkies'),
  x=dict(out='sold out when we checked', pre='pre-order when we checked', pack4='pack of four, approximate price', pack2='pair, lowest price', about='typical price', dec13='price from December 13'),
@@ -60,7 +60,7 @@ T['en'] = dict(
   town=dict(mesh='Ask who has the highest roof and is easy to talk into things.', voice='Agree on one evening a week. A network that nobody uses is gone when you need it.', files='Start with the house next door and a cable. The fancy links can wait.'),
   play=dict(mesh='Look up your local group first. Somebody nearby has already made all the mistakes.', voice='Listen for an evening before you press the button.', files='Give yourself more than one evening. You\'ll want it.')))
 T['de'] = dict(
- step='Frage {a} von {b}', back='Wieder rausnehmen', again='Dose ausleeren', where='Shops in', us='USA', de='Deutschland', each='je', free='kostenlos', total='Zusammen', ship='ohne Versand', change='Doch anders? Ändere eine Antwort:', serves='Portionen', contains='Zutaten', nope='Nicht enthalten', why='Warum genau das', tip='Zubereitung', read='Etikett genauer lesen', done='Deine Dose ist gepackt',
+ step='Frage {a} von {b}', back='Wieder rausnehmen', again='Dose ausleeren', share='Dose an Freunde schicken', copied='Link kopiert', where='Shops in', us='USA', de='Deutschland', each='je', free='kostenlos', total='Zusammen', ship='ohne Versand', change='Doch anders? Ändere eine Antwort:', serves='Portionen', contains='Zutaten', nope='Nicht enthalten', why='Warum genau das', tip='Zubereitung', read='Etikett genauer lesen', done='Deine Dose ist gepackt',
  item=dict(laptop='ein alter Laptop, den du schon hast, mit BinktermPHP', kiwix='Kiwix und eine Wikipedia zum Mitnehmen', hdd='Externe Festplatte, 2 TB', whip='K40-Magnetfußantenne'),
  itemde=dict(whip='Magnetfußantenne Albrecht ML-145', ht='Funkgeräte Motorola T42'),
  x=dict(out='war ausverkauft, als wir nachsahen', pre='zuletzt nur Vorbestellung', pack4='Viererpack, ungefährer Preis', pack2='Zweierset, günstigster Preis', about='üblicher Preis', dec13='Preis vom 13. Dezember'),

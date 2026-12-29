@@ -7,3 +7,5 @@ Two-language article website (English at the root, German in `de/`) for GitHub P
 - `src/settings.py` Amazon links: German pages link to amazon.de, English pages to amazon.de and amazon.com, partner links are marked as ads
 - `python3 src/build.py` rebuilds `docs/` and a one-page `preview/` (not committed)
 
+- `src/ui.js` search window and filters; the index is `assets/find-en.js` / `find-de.js`, its extra words are `WORDS` in `src/build.py`
+- `docs/404.html` guesses the page from a mistyped address (`AL` in `src/build.py` holds the short names). File names never change: they are in pinned comments

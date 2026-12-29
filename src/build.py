@@ -2,11 +2,14 @@ import sys,re,html,json,shutil,pathlib
 sys.path.insert(0,'src'); import en,de,kit
 from stories import S as ST
 from settings import links as amz,EU,US,NOTICE,PRICE,BANDS
-from art import SPRITE,CAN
-R=pathlib.Path('.');css=open('src/style.css').read();js=open('src/lab.js').read()+open('src/kit.js').read()
+from art import SPRITE,CAN,SYM
+from PIL import Image
+R=pathlib.Path('.');css=open('src/style.css').read();js=open('src/lab.js').read()+open('src/ui.js').read()+open('src/kit.js').read()
 E=html.escape
 M={'en':en,'de':de}
 # feed order; buy, setup and cb live in en.py/de.py, the rest in stories.py
+# the videos people are coming from right now, first in line under the search field
+RECENT=['manet','cb','cell','tdeck','rugged']
 FEED=['tdeck','ask','gps','power','cb','hdd','week','law','mesh','orbit','rugged','clock','core','manet','cell','fido','ret','oct','battery','setup','buy']
 TOPIC=dict(cb='radio',setup='radio',buy='radio')
 TEASE=dict(en=dict(cb='A truck, a hill, a cabin and a city block each give a different answer.',setup='Antenna, firmware, region, preset. Miss the last one and your node sits in silence.',buy='One that works out of the packet, one for people who like to tinker, and one that needs no phone.'),
@@ -30,18 +33,57 @@ def ads(l,x):
     x=re.sub(r'AMZL\((\w+)\)',lambda g:', '.join(a(g[1])),x)
     x=re.sub(r'AMZB\((\w+)\)',lambda g:f' ({", ".join(a(g[1]))})',x)
     x=re.sub(r'AMZ\((\w+)\)',lambda g:''.join(y+', ' for y in a(g[1])),x)
+    x=re.sub(r'(?s)(<ul class="shops">)(.*?)</ul>',lambda g:g[1]+re.sub(r'(?s)<li>(<a [^>]*>)(.*?)</a>(.*?)</li>',shop,g[2])+'</ul>',x)
     return x.replace('AMZBANDS',PRICE[l]+BANDS[l]).replace('AMZNOTE',PRICE[l])
+# a shop list item becomes a row: name, price, and what's left as a small line under it
+def shop(g):
+    a,n,t=g.groups()
+    if '<span>' in n: return g[0]
+    p=re.search(r'(?:ab )?(?:\$[\d.,]*\d|\d[\d,]*(?: bis \d[\d,]*)? €)',t)
+    o='. '.join(y[0].upper()+y[1:] for y in (z.strip(' ,.') for z in ([t[:p.start()],t[p.end():]] if p else [t])) if y)
+    return f'<li>{a.replace("<a ","<a class=az ") if "amazon." in a else a}<span>{n}</span>{f"<b>{p[0]}</b>" if p else ""}</a>{f"<small>{o}</small>" if o else ""}</li>'
+# gear box under an article, from the same shops and prices as the kit
+GEAR=dict(tdeck=['deck'],mesh=['card','board'],core=['board'],ret=['board'],manet=['halow'],battery=['card','solar'],hdd=['hdd'],cb=['cb','whip'],ask=['card'],power=['card','solar','bank'],setup=['card','board'],fido=['bridge'])
+GN=dict(bank=dict(en='Power bank',de='Powerbank'),bridge=dict(en='Wi-Fi bridge, two boxes',de='WLAN-Brücke, zwei Kästen'),ht={},hdd=dict(en='2 TB external drive',de='Externe Festplatte, 2 TB'))
+def gear(m,k):
+    N=m.N;l=N['lang'];T=kit.T[l];c='us' if l=='en' else 'de';o=''
+    pr=lambda p:f'${p:,.2f}'.replace('.00','') if c=='us' else (f'{p:.2f}'.replace('.',',')+' €').replace(',00','')
+    for i in GEAR.get(k,[]):
+        d=kit.ITEMS[c].get(i);z=amz(l,i)
+        if not d and (not z or i=='halow'): continue
+        row=lambda t,u,p='',cl='':f'<li><a{cl} href="{E(u)}"><span>{t}</span>{f"<b>{pr(p)}</b>" if p else ""}</a>'
+        s=''
+        if d:
+            s=row(E(d['s']),d['u'],d['p'])+(f'<small>{T["x"][d["x"]]}</small>' if 'x' in d else '')+'</li>'
+            if 'alt' in d: s+=row(*d['alt'])+'</li>'
+        az=''.join(row(t,u,'',' class="az"'+(' rel="sponsored nofollow"' if ad else ''))+'</li>' for t,u,ad in z)
+        n=GN.get(i,{}).get(l) or T['item'].get(i) if not(c=='de' and i in T['itemde']) else T['itemde'][i]
+        o+=f'<div><h3>{n or d["n"]}</h3><ul class="shops">{s+az if d and d.get("first") else az+s}</ul></div>'
+    return o and f'<section class="gear" id="~shop"><h2>{N["gear"]}</h2><div class="gl">{o}</div><p class="note">{f'{T["ship"][0].upper()+T["ship"][1:]}, {m.D}. {PRICE[l]}' if '<b>' in o else ''}{BANDS[l]}</p></section>'
+DIM=lambda i:Image.open(f'src/assets/{i}.webp').size
+def pic(i,l,sizes,x='loading="lazy"'):
+    w,h=DIM(f'{i}-{l}');return f'<img src="ASSETS/{i}-{l}.webp" srcset="ASSETS/{i}-{l}-s.webp 480w, ASSETS/{i}-{l}.webp {w}w" sizes="{sizes}" width="{w}" height="{h}" alt="" {x}>'
+def finder(m,link):
+    N=m.N;l=N['lang']
+    pop=''.join(f'<a href="{link(l,k)}"><img src="ASSETS/{m.P[k].get("img","can")}-{l}-s.webp" alt="" loading="lazy"><span><b>{N["short"][k]}</b><small>{TEASE[l].get(k) or m.P[k]["desc"]}</small></span></a>' for k in['buy','setup','kit','tdeck','cb'])
+    return f'<dialog class="find" data-l="{l}" data-a="ASSETS" data-none="{E(N["none"])}" data-err="{E(N["err"])}" aria-label="{N["tabs"]["find"]}"><form><label>{N["find"]}<input type="search" id="q-{l}" placeholder="{N["hint"]}" autocomplete="off" enterkeyhint="search"></label><button type="button" class="x">{N["close"]}</button></form><div class="hits" aria-live="polite"><p>{N["popular"]}</p>{pop}</div></dialog>'
+WAVES='<svg class="waves" viewBox="0 0 758 920" aria-hidden="true">'+''.join(f'<g transform="translate({x} {y})">'+''.join(f'<circle r="{q}" style="animation-delay:{n*.55+d}s"/>' for n,q in enumerate((70,130,190)))+'</g>' for x,y,d in((40,40,0),(716,55,1.6)))+'</svg>'
+IC=dict(home='<path d="M4 5h16v5H4zM4 14h16M4 19h10"/>',buy='<path d="M3 4h3l2.5 11h9L20 8H7"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="16.5" cy="19.5" r="1.3"/>',find='<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',kit='<path d="M5 7v11c0 1.7 3 3 7 3s7-1.3 7-3V7"/><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M12 7V1.5"/>',setup='<path d="M12 21v-9M7.5 7.500a6 6 0 0 1 9 0M4.500 4.500a10.500 10.500 0 0 1 15 0"/><circle cx="12" cy="11" r="1.500"/>')
+ic=lambda k:f'<svg viewBox="0 0 24 24" aria-hidden="true">{IC[k]}</svg>'
+def tabs(m,k,link):
+    N=m.N;l=N['lang']
+    return f'<nav class="tabs" aria-label="{N["name"].replace("&","&amp;")}">'+''.join(f'<button type="button" data-find>{ic(i)}{t}</button>' if i=='find' else f'<a href="{link(l,i)}"{" aria-current=page" if i==k else ""}>{ic(i)}{t}</a>' for i,t in N['tabs'].items())+'</nav>'
 def card(m,k,link,h='h2'):
     l=m.N['lang'];p=m.P[k]
-    return f'<a class="card" data-t="{TOPIC[k]}" href="{link(l,k)}"><img src="ASSETS/{p["img"]}-{l}.webp" alt="" loading="lazy"><{h}>{p["title"]}</{h}><p>{TEASE[l][k]}</p></a>'
+    return f'<a class="card" data-t="{TOPIC[k]}" href="{link(l,k)}">{pic(p["img"],l,"(max-width:560px) 116px, (max-width:900px) 46vw, 360px").replace("<img ",f'<img style="view-transition-name:p-{k}" ',1)}<div><{h}>{p["title"]}</{h}><p>{TEASE[l][k]}</p></div></a>'
 def home(m,link):
     N=m.N;l=N['lang'];k=FEED[0];p=m.P[k]
     w=kit.T[l]['q']['why'][1]
     chips=''.join(f'<a href="@kit~{i}">{v[0]}</a>' for i,v in w.items())
-    band=f'<section class="band"><img src="ASSETS/can-{l}.webp" width="758" height="920" alt=""><div><h2>{N["kit"][0]}</h2><p>{N["kit"][1]}</p><p class="bq">{kit.T[l]["q"]["why"][0]}</p><div class="chips">{chips}</div></div></section>'
+    band=f'<section class="band"><div class="bits" aria-hidden="true">{''.join(f'<svg viewBox="-20 -70 160 300">{SYM[i]}</svg>' for i in('board','ht','deck','solar','hdd'))}</div><div><h2>{N["kit"][0]}</h2><p>{N["kit"][1]}</p><p class="bq">{kit.T[l]["q"]["why"][0]}</p><div class="chips">{chips}</div></div></section>'
     cs=[card(m,x,link) for x in FEED[1:]]
     fl=f'<div class="filters"><button type="button" value="" aria-pressed="true">{N["all"]}</button>'+''.join(f'<button type="button" value="{a}" aria-pressed="false">{b}</button>' for a,b in N['topics'].items())+'</div>'
-    return f'<div class="top"><div class="wrap"><h1 class="tag">{N["h1"]}</h1><a class="lead" href="{link(l,k)}"><div><h2>{p["title"]}</h2><p>{TEASE[l][k]}</p><span class="btn">{N["read"]}</span></div><img src="ASSETS/{p["img"]}-{l}.webp" alt=""></a></div></div><div class="wrap home">{fl}<div class="feed">{"".join(cs[:6])}{band}{"".join(cs[6:])}</div></div>'+m.ASK
+    return f'<div class="top"><div class="wrap hero"><div><h1>{N["h1"]}</h1><button type="button" class="seek" data-find>{ic("find")}<span>{N["find"]}</span></button><p class="rec">{N["recent"]}</p><div class="chips">{"".join(f'<a href="{link(l,i)}">{N["short"][i]}</a>' for i in RECENT)}</div></div><div class="cann">{WAVES}{pic("can",l,"(max-width:700px) 150px, 400px",'fetchpriority="high"')}</div></div></div><div class="wrap home"><a class="lead" href="{link(l,k)}">{pic(p["img"],l,"(max-width:700px) 92vw, 640px","").replace("<img ",f'<img style="view-transition-name:p-{k}" ',1)}<div><h2>{p["title"]}</h2><p>{TEASE[l][k]}</p><span class="btn">{N["read"]}</span></div></a>{fl}<div class="feed">{"".join(cs[:6])}{band}{"".join(cs[6:])}</div></div>'+m.ASK
 def kitpage(m,link):
     N=m.N;l=N['lang'];T=kit.T[l];used={x for r in T['r'].values() for x in r[2]}
     d=dict(lang=l,country='us' if l=='en' else 'de',t=T,items=kit.ITEMS,date=m.D,amz={c:{i:amz(l,i) for i in {**EU,**US}} for c in(['us','de'] if l=='en' else ['de'])},notice=PRICE[l]+BANDS[l]+' '+NOTICE[l],links={x:[m.P[x]['title'],link(l,x)] for x in used})
@@ -51,23 +93,32 @@ def page(m,k,link,A,docs):
     nav=''.join(f'<a class="p" href="{link(l,i)}"{" aria-current=page" if i==k else ""}>{t}</a>' for i,t in N['nav'].items())
     sw='<span class="sw">'+''.join(f'<b lang="{x}">{x.upper()}</b>' if x==l else f'<a href="{link(x,k)}" hreflang="{x}" lang="{x}" aria-label="{M[x].N["name"]}, {"English" if x=="en" else "Deutsch"}">{x.upper()}</a>' for x in M)+'</span>'
     yt=f'<a class="yt" href="{N["channel"][1]}"><svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#1a1720"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>{N["channel"][0]}</a>'
-    top=f'<div class="top"><nav class="wrap"><a class="logo" href="{link(l,"home")}">{E(N["name"])}</a>{nav}{yt}{sw}</nav></div>'
+    top=f'<div class="top"><nav class="wrap"><a class="logo" href="{link(l,"home")}">{E(N["name"])}</a>{nav}<button type="button" class="mag" data-find aria-label="{N["tabs"]["find"]}">{ic("find")}</button>{yt}{sw}</nav></div>'
     if k=='home': b=home(m,link)
     elif k=='kit': b=kitpage(m,link)
     else:
-        im=f'<img src="ASSETS/{p["img"]}-{l}.webp" alt="{p["alt"]}">' if 'img' in p else ''
+        im=pic(p['img'],l,'(max-width:820px) 92vw, 480px','fetchpriority="high"').replace('alt=""',f'alt="{p["alt"]}"').replace('<img ',f'<img style="view-transition-name:p-{k}" ',1) if 'img' in p else ''
+        gr=gear(m,k) if k!='cb' else ''
         lead=f'<p>{p["lead"]}</p>' if 'lead' in p else ''
         v=VID.get(k,('',''))[list(M).index(l)]
         vid=f'<p><a class="btn" href="https://www.youtube.com/watch?v={v}">{N["watch"]}</a></p>' if v and k in ST else ''
+        J=[(i,t) for i,t in re.findall(r'id="(~\w+)"[^>]*><h3>(.*?)</h3>',p['body'])]
+        if k=='buy': J+=[('~bridge',GN['bridge'][l].split(',')[0])]
+        here=lambda i:f'#{i}' if docs else f'#{l}-{k}{i}'
+        go=''.join(f'<a href="{here(i)}">{t}</a>' for i,t in J)
+        if gr or k=='cb': go+=f'<a href="{here("~shop")}">{N["tobuy"]}</a>'
+        if v: go+=f'<a href="https://www.youtube.com/watch?v={v}">{N["watch"]}</a>'
+        mn=max(1,round(len(re.sub(r'<[^>]+>','',p['body']).split())/210))
+        lead+=f'<div class="chips">{go}<span>{N["mins"].format(mn)}</span></div>' if k in FEED else ''
         src=f'<div class="src"><h2>{N["src"]}</h2><ul>'+''.join(f'<li><a href="{E(u)}">{t}</a></li>' for t,u in p['src'])+'</ul></div>' if p['src'] else ''
         nx=''
         if k in FEED:
             same=[x for x in FEED if TOPIC[x]==TOPIC[k]];i=same.index(k);o=[x for x in FEED if TOPIC[x]!=TOPIC[k]]
             nx=f'<section class="wrap more"><h2>{N["next"]}</h2><div class="feed">'+''.join(card(m,x,link,'h3') for x in[same[(i+1)%len(same)],same[(i+2)%len(same)],o[FEED.index(k)%len(o)]])+'</div></section>'
-        b=f'<div class="top"><div class="wrap head"><div><h1>{p["title"]}</h1>{lead}</div>{im}</div></div><article class="wrap">{p["body"].replace("DCLOCK",DC[l])}{vid}{src}</article>'+(nx+m.ASK if k!='legal' else '<div style="height:50px"></div>')
+        b=f'<div class="top"><div class="wrap head"><div><h1>{p["title"]}</h1>{lead}</div>{im}</div></div><article class="wrap">{p["body"].replace("DCLOCK",DC[l])}{vid}{gr}{src}</article>'+(nx+m.ASK if k!='legal' else '<div style="height:50px"></div>')
     foot=NOTICE[l]
     f=f'<footer><div class="wrap"><p>{foot}</p><p><a href="{link(l,"legal")}">{N["legaltitle"]}</a> &nbsp; <a href="{N["channel"][1]}">{N["channel"][0]}</a></p><p>{N["rights"]}</p></div></footer>'
-    x=top+'<main>'+b+'</main>'+f
+    x=top+'<main>'+b+'</main>'+f+tabs(m,k,link)+finder(m,link)
     keys='|'.join(sorted(m.N['files'],key=len,reverse=True))
     x=re.sub(rf'@({keys})(~\w+)?(?=")',lambda g:link(l,g[1])+(('#' if docs and g[2] else '')+(g[2] or '')),x)
     x=ads(l,x)
@@ -76,17 +127,48 @@ def page(m,k,link,A,docs):
 SITE='https://canned-stew-wifi.github.io/'
 url=lambda l,k:SITE+('de/' if l=='de' else '')+('' if k=='home' else M[l].N['files'][k])
 S=R/'docs';shutil.rmtree(S,ignore_errors=True);shutil.copytree('src/assets',S/'assets');(S/'de').mkdir()
+# small copies for phones and lists, and a favicon that isn't 100 KB
+def small(D):
+    for f in D.glob('*.webp'):
+        i=Image.open(f);i.thumbnail((480,640));i.save(f.with_name(f.stem+'-s.webp'),quality=74,method=6)
+        if f.stem=='can-en': i.thumbnail((96,96));i.save(D/'icon.png')
+# search index: one script per language, loaded when the search window is first used
+WORDS=dict(tdeck='lilygo t-deck max plus blackberry pager epaper e-ink meck tastatur keyboard',ask='questions beginner cost price fragen anfänger kosten',gps='yacht spoofing jamming navigation störung',power='blackout outage power bank solar stromausfall akku battery',cb='cb radio trucker channel 19 uniden president antenna funkgerät walkie talkie antenne lkw',hdd='kiwix wikipedia hard drive festplatte download offline maps',week='days week wochentage',law='legal fcc license 915 868 amateur ham erlaubt lizenz bundesnetzagentur',mesh='meshtastic lora heltec node knoten',orbit='iss satellite space debris satellit weltraum',rugged='rugged phone smartphone handy outdoor blackview doogee ulefone',clock='decimal time uhr dezimalzeit',core='meshcore meshtastic',manet='openmanet halow wifi wi-fi camera video raspberry drone kamera wlan',cell='wifi wi-fi tower cell phone wlan funkmast router',fido='fidonet bbs mailbox modem binkterm',ret='reticulum nomadnet rnode sideband lxmf',oct='calendar gregorian kalender',battery='battery akku nrf52 esp32 heltec t1000-e',setup='setup flash firmware region preset longfast install einrichten',buy='buy shop price amazon heltec t1000-e t-deck kaufen shop preis',kit='kit configurator builder can dose konfigurator ausrüstung')
+def index(l,href):
+    m=M[l];o=[dict(t=p['title'],z=TEASE[l].get(k) or p['desc'],x=WORDS.get(k,''),u=href(k),i=f'{p.get("img","can")}-{l}',b=html.unescape(re.sub(r'\s+',' ',re.sub(r'AMZ\w*(\(\w+\))?|<script.*?</script>|<[^>]+>',' ',p.get('lead','')+' '+p['body'],flags=re.S)))) for k,p in m.P.items() if k not in('home','legal')]
+    b=GN['bridge'][l];h=re.search(r'id="~bridge">(.*?)<',m.P['buy']['body'])[1]
+    o.append(dict(t=h,z=b,x='bridge directional antenna ueevii tp-link barn neighbor brücke richtfunk richtantenne scheune nachbar internet house haus',u=href('buy')+('#' if '#' not in href('buy') else '')+'~bridge',i=f'long-{l}',b=''))
+    return f'self.FIND_{l}={json.dumps(o,ensure_ascii=False)}'
+small(S/'assets')
+for l in M:(S/f'assets/find-{l}.js').write_text(index(l,lambda k,l=l:M[l].N['files'][k]))
 (S/'.nojekyll').write_text('');(S/'assets/style.css').write_text(css.replace('ASSETS/',''));(S/'assets/site.js').write_text('{'+js+'}')
 for l,m in M.items():
     up='' if l=='en' else '../'
     def link(L,k,l=l,up=up): return (up if L=='en' else ('de/' if l=='en' else ''))+M[L].N['files'][k]
     for k,p in m.P.items():
         t=p['title'] if k=='home' else p['title']+' | '+m.N['name']
-        d=f'<!DOCTYPE html><html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(t)}</title><meta name="description" content="{E(p["desc"])}"><link rel="canonical" href="{url(l,k)}"><link rel="alternate" hreflang="en" href="{url("en",k)}"><link rel="alternate" hreflang="de" href="{url("de",k)}"><meta property="og:title" content="{E(p["title"])}"><meta property="og:description" content="{E(p["desc"])}"><meta property="og:image" content="{SITE}assets/{p.get("img","can")}-{l}.webp"><link rel="icon" href="{up}assets/can-{l}.webp"><link rel="stylesheet" href="{up}assets/style.css"></head><body>{SPRITE if k=="kit" else ""}{page(m,k,link,up+"assets",True)}<script src="{up}assets/site.js"></script></body></html>'
+        d=f'<!DOCTYPE html><html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(t)}</title><meta name="description" content="{E(p["desc"])}"><link rel="canonical" href="{url(l,k)}"><link rel="alternate" hreflang="en" href="{url("en",k)}"><link rel="alternate" hreflang="de" href="{url("de",k)}"><meta property="og:title" content="{E(p["title"])}"><meta property="og:description" content="{E(p["desc"])}"><meta property="og:image" content="{SITE}assets/{p.get("img","can")}-{l}.webp"><link rel="icon" href="{up}assets/icon.png"><meta name="theme-color" content="#ff5000"><link rel="stylesheet" href="{up}assets/style.css"></head><body>{SPRITE if k=="kit" else ""}{page(m,k,link,up+"assets",True)}<script src="{up}assets/site.js"></script></body></html>'
         ((S/'de' if l=='de' else S)/m.N['files'][k]).write_text(d)
 # preview: one page, views by hash (#en-kit~home = kit with the first answer given)
-V=R/'preview';shutil.rmtree(V,ignore_errors=True);shutil.copytree('src/assets',V/'assets')
+V=R/'preview';shutil.rmtree(V,ignore_errors=True);shutil.copytree(S/'assets',V/'assets')
+for l in M:(V/f'assets/find-{l}.js').write_text(index(l,lambda k,l=l:f'#{l}-{k}'))
 hl=lambda L,k:f'#{L}-{k}'
 v=''.join(f'<div class="view" id="v-{l}-{k}" lang="{l}"{"" if (l,k)==("en","home") else " hidden"}>{page(m,k,hl,"assets",False)}</div>' for l,m in M.items() for k in m.P)
-nav="const show=()=>{const e=document.getElementById('v-'+location.hash.slice(1).split('~')[0])||document.getElementById('v-en-home');document.querySelectorAll('.view').forEach(x=>x.hidden=x!==e);document.documentElement.lang=e.lang;scrollTo(0,0)};addEventListener('hashchange',show);show();"
-(V/'index.html').write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canned Stew &amp; Wi-Fi</title><meta name="claude:search" content="Draft of a two-language article website, English and German, for a YouTube channel about off-grid radio, being prepared and odd true stories. Orange front page with a feed of articles, plus an interactive kit builder where a stew can fills up as you answer four questions."><style>{css.replace("ASSETS","assets")}</style></head><body>{SPRITE}{v}<script>{{{js}{nav}}}</script></body></html>')
+nav="const show=()=>{const e=document.getElementById('v-'+location.hash.slice(1).split('~')[0])||document.getElementById('v-en-home');document.querySelectorAll('.view').forEach(x=>x.hidden=x!==e);document.documentElement.lang=e.lang;const w=location.hash.split('~')[1],t=w&&[...e.querySelectorAll('[id]')].find(x=>x.id==='~'+w);if(t)t.scrollIntoView();else scrollTo(0,0)};addEventListener('hashchange',show);show();"
+(V/'index.html').write_text(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canned Stew &amp; Wi-Fi</title><meta name="claude:search" content="Draft of a two-language article website, English and German, for a YouTube channel about off-grid radio, being prepared and odd true stories. Orange front page with a stew can, a search window and a feed of articles, shop buttons under each radio, plus an interactive kit builder where a stew can fills up as you answer four questions."><style>{css.replace("ASSETS","assets")}</style></head><body>{SPRITE}{v}<script>{{{js}{nav}}}</script></body></html>')
+
+# 404: people type addresses from a video by hand, so guess what they meant before giving up
+AL=dict(kit='kit can pack builder dose konfigurator',buy='shop shops store amazon heltec kaufen',tdeck='tdeck lilygo tdeckplus lilygotdeck',cb='cb cbradio cbfunk cbvsmesh',manet='manet halow openmanet',mesh='mesh lora',core='meshcore',fido='fido',ret='rns nomadnet',hdd='harddrive kiwix wikipedia festplatte',battery='battery akku',setup='start install',rugged='rugged phone handy smartphone',cell='wifi wlan tower',gps='gps spoofing yacht',law='law legal fcc erlaubt',power='power blackout stromausfall',ask='faq questions fragen',legal='impressum privacy datenschutz contact kontakt')
+sq=lambda s:re.sub('[^a-z0-9]','',s.lower())
+G={}
+for l in('de','en'):
+    for k,f in M[l].N['files'].items():
+        if k!='home': G.setdefault(sq(f[:-5]),{})[l]=url(l,k)[len(SITE)-1:]
+for k,v in AL.items():
+    for w in v.split(): G.setdefault(w,{l:url(l,k)[len(SITE)-1:] for l in M})
+T4=dict(en=('Somebody ate this page','The address is off by a letter or two, or the page never existed. Tell us what the video was about and we will find it.'),de=('Diese Seite hat jemand aufgegessen','In der Adresse stimmt ein Buchstabe nicht, oder es gab die Seite nie. Sag uns, worum es im Video ging, dann finden wir sie.'))
+def lost(l):
+    m=M[l];N=m.N;ab=lambda L,k:url(L,k)[len(SITE)-1:]
+    x=f'<div id="l-{l}" lang="{l}"{" hidden" if l=="de" else ""}><div class="top"><nav class="wrap"><a class="logo" href="{ab(l,"home")}">{E(N["name"])}</a></nav><div class="wrap hero"><div><h1>{T4[l][0]}</h1><p>{T4[l][1]}</p><button type="button" class="seek" data-find>{ic("find")}<span>{N["find"]}</span></button><div class="chips">'+''.join(f'<a href="{ab(l,i)}">{N["short"][i]}</a>' for i in['buy','setup','kit']+RECENT)+f'</div></div><div class="cann">{WAVES}{pic("can",l,"210px","")}</div></div></div>{tabs(m,"",ab)}{finder(m,ab)}</div>'
+    return x.replace('ASSETS','/assets')
+(S/'404.html').write_text('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Canned Stew &amp; Wi-Fi</title><script>{const G='+json.dumps(G)+',p=location.pathname.toLowerCase(),de=/^\\/de(\\/|$)/.test(p),w=p.replace(/^\\/de(?=\\/|$)/,"").replace(/\\.html?$|index/g,"").replace(/[^a-z0-9]/g,"");let k=G[w]?w:w.length>3&&(Object.keys(G).find(x=>x.startsWith(w))||Object.keys(G).filter(x=>x.length>3&&w.startsWith(x)).sort((a,b)=>b.length-a.length)[0]);const g=G[k];if(!w&&p!=="/")location.replace(de?"/de/":"/");else if(g)location.replace((de&&g.de||g.en||g.de)+location.hash);self.DE=de}</script><link rel="icon" href="/assets/icon.png"><link rel="stylesheet" href="/assets/style.css"></head><body>'+lost('en')+lost('de')+'<script>if(DE){document.getElementById("l-en").hidden=true;document.getElementById("l-de").hidden=false;document.documentElement.lang="de"}</script><script src="/assets/site.js"></script></body></html>')
