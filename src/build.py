@@ -27,6 +27,7 @@ def ads(l,x):
     eg=dict(en='like this one: ',de='zum Beispiel diese: ')[l]
     x=re.sub(r'AMZLI\((\w+)\)',lambda g:''.join(f'<li>{y}</li>' for y in a(g[1])),x)
     x=re.sub(r'AMZP\((\w+)\)',lambda g:f' ({eg}{", ".join(a(g[1]))})',x)
+    x=re.sub(r'AMZL\((\w+)\)',lambda g:', '.join(a(g[1])),x)
     x=re.sub(r'AMZB\((\w+)\)',lambda g:f' ({", ".join(a(g[1]))})',x)
     x=re.sub(r'AMZ\((\w+)\)',lambda g:''.join(y+', ' for y in a(g[1])),x)
     return x.replace('AMZBANDS',PRICE[l]+BANDS[l]).replace('AMZNOTE',PRICE[l])
