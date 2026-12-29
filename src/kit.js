@@ -33,8 +33,8 @@ for(const root of document.querySelectorAll('.kit')){
     for(const it in items){const n=items[it],d=D.items[C][it],li=el('li'),l=el('div'),nm=(C==='de'&&T.itemde[it])||T.item[it]||d.n;
       l.append(el('b','',(n>1?n+' × ':'')+nm));
       if(d){sum+=d.p*n;const a=el('a','',d.s);a.href=d.u;l.append(el('br'),a);
-        if(D.tag[C]&&d.amz){const z=el('a','',T.amazon);z.href=`https://${D.host[C]}/s?k=${encodeURIComponent(d.amz)}&tag=${encodeURIComponent(D.tag[C])}`;z.rel='sponsored nofollow';l.append(', ',z)}
-        if(d.x)l.append(el('small','',' '+T.x[d.x]))}
+        if(d.x)l.append(el('small','',' '+T.x[d.x]));
+        if(D.amz[C]&&D.amz[C][it]){const z=el('a','',D.amzLabel);z.href=D.amz[C][it];z.rel='sponsored nofollow';l.append(el('br'),z)}}
       else if(it==='kiwix'){const a=el('a','','library.kiwix.org');a.href='https://library.kiwix.org';l.append(el('br'),a)}
       li.append(l,el('span','',d?money(Math.round(d.p*n*100)/100):T.free));ul.append(li)}
     L.append(ul);const tot=el('p','ktot');tot.append(el('b','',T.total),el('b','',sum?money(Math.round(sum*100)/100):T.free));L.append(tot);
@@ -42,7 +42,7 @@ for(const root of document.querySelectorAll('.kit')){
     L.append(el('h3','',T.why),el('p','',fill(why)),el('h3','',T.tip),el('p','',T.tip_[A.why][A.what==='files'?'files':A.what==='voice'||id==='ht_instead'?'voice':'mesh']),el('h3','',T.nope));
     const no=el('ul','knope');nope.forEach(x=>no.append(el('li','',fill(x))));L.append(no,el('h3','',T.read));
     const rd=el('ul','kread');links.forEach(k=>{const li=el('li'),a=el('a','',D.links[k][0]);a.href=D.links[k][1];li.append(a);rd.append(li)});L.append(rd);panel.append(L);
-    if(sum&&D.tag[C])L.append(el('p','note',D.notice));
+    if(sum&&D.amz[C])L.append(el('p','note',D.amzPrice+' '+D.notice));
     panel.append(el('p','kchg',T.change));const ch=el('div','kchips');
     S.forEach(k=>{const b=el('button','',fill(T.q[k][1][A[k]][0]));b.type='button';b.setAttribute('aria-label',T.q[k][0]+' '+b.textContent);b.onclick=()=>{delete A[k];draw(true)};ch.append(b)});
     const e=el('button','kback',T.again);e.type='button';e.onclick=()=>{for(const k in A)delete A[k];draw(true)};panel.append(ch,e);

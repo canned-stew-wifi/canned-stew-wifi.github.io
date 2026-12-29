@@ -1,30 +1,30 @@
 # "Pack your can": items, prices, texts. Rules live in kit.js. Prices checked 29.12.2026.
-# amz = search words for Amazon; the link only appears when settings.AMAZON has an ID for that country.
+# Amazon links come from settings.py.
 ITEMS = {
  'us': {
-  'board': dict(p=25.95, n='Heltec V4', u='https://ameridroid.com/products/heltec-wifi-lora-32-v4-3-esp32-s3-sx1262-lora-node-oled-915-mhz', s='ameriDroid', amz='Heltec V4 LoRa 915MHz'),
-  'card': dict(p=39.90, n='SenseCAP T1000-E', u='https://www.seeedstudio.com/SenseCAP-Card-Tracker-T1000-E-for-Meshtastic-p-5913.html', s='Seeed Studio', amz='SenseCAP T1000-E Meshtastic'),
-  'deck': dict(p=77.16, n='LilyGO T-Deck Plus, 915 MHz', u='https://lilygo.cc/en-us/products/t-deck-plus-meshtastic', s='LilyGO', x='out', amz='LilyGO T-Deck Plus 915MHz'),
-  'solar': dict(p=94.78, n='SenseCAP Solar Node P1-Pro', u='https://www.robotshop.com/products/sensecap-solar-node-p1-pro-for-meshtastic-w-gps-battery', s='RobotShop', amz='SenseCAP Solar Node P1-Pro'),
-  'ht': dict(p=60, n='Retevis RT22', u='https://poweroutage.us/storm-prep/best-walkie-talkies-emergency', s='PowerOutage.us', x='pack4', amz='Retevis RT22 FRS 4 pack'),
-  'cb': dict(p=79.99, n='Uniden Pro 510 XL', u='https://www.rightchannelradios.com/products/uniden-bearcat-pro-510xl-cb-radio', s='Right Channel Radios', amz='Uniden PRO510XL CB radio'),
-  'whip': dict(p=119.95, n='K40 magnet-mount antenna', u='https://rightchannelradios.com/products/k40-cb-antenna-58-magnet-mount', s='Right Channel Radios', amz='K40 CB antenna magnet mount'),
-  'hdd': dict(p=130, n='2 TB external drive', u='https://gamersextra.com/news/seagate-s-2tb-expansion-portable-drive-drops-to-130-at-amazon/', s='Gamers Extra', x='about', amz='2TB portable external hard drive'),
-  'halow': dict(p=129.90, n='GL.iNet HaLowLink 2', u='https://store-us.gl-inet.com/products/halowlink2', s='GL.iNet', amz='HaLowLink 2'),
+  'board': dict(p=25.95, n='Heltec V4', u='https://ameridroid.com/products/heltec-wifi-lora-32-v4-3-esp32-s3-sx1262-lora-node-oled-915-mhz', s='ameriDroid'),
+  'card': dict(p=39.90, n='SenseCAP T1000-E', u='https://www.seeedstudio.com/SenseCAP-Card-Tracker-T1000-E-for-Meshtastic-p-5913.html', s='Seeed Studio'),
+  'deck': dict(p=77.16, n='LilyGO T-Deck Plus, 915 MHz', u='https://lilygo.cc/en-us/products/t-deck-plus-meshtastic', s='LilyGO', x='out'),
+  'solar': dict(p=94.78, n='SenseCAP Solar Node P1-Pro', u='https://www.robotshop.com/products/sensecap-solar-node-p1-pro-for-meshtastic-w-gps-battery', s='RobotShop'),
+  'ht': dict(p=60, n='Retevis RT22', u='https://poweroutage.us/storm-prep/best-walkie-talkies-emergency', s='PowerOutage.us', x='pack4'),
+  'cb': dict(p=79.99, n='Uniden Pro 510 XL', u='https://www.rightchannelradios.com/products/uniden-bearcat-pro-510xl-cb-radio', s='Right Channel Radios'),
+  'whip': dict(p=119.95, n='K40 magnet-mount antenna', u='https://rightchannelradios.com/products/k40-cb-antenna-58-magnet-mount', s='Right Channel Radios'),
+  'hdd': dict(p=130, n='2 TB external drive', u='https://gamersextra.com/news/seagate-s-2tb-expansion-portable-drive-drops-to-130-at-amazon/', s='Gamers Extra', x='about'),
+  'halow': dict(p=129.90, n='GL.iNet HaLowLink 2', u='https://store-us.gl-inet.com/products/halowlink2', s='GL.iNet'),
  },
  'de': {
-  'board': dict(p=30.90, n='Heltec V4', u='https://hexaspot.com/products/heltec-wifi-lora-32-v4', s='Hexaspot', amz='Heltec V4 LoRa 868MHz'),
-  'card': dict(p=49.90, n='SenseCAP T1000-E', u='https://www.berrybase.de/seeed-sensecap-card-tracker-t1000-e-fuer-meshtastic-lora-863-928-mhz-bluetooth-v5.1-ip65-700-mah', s='BerryBase', amz='SenseCAP T1000-E Meshtastic'),
-  'deck': dict(p=98.95, n='LilyGO T-Deck Plus, 868 MHz', u='https://openelab.de/products/lilygo-t-deck-plus', s='OpenELAB', x='pre', amz='LilyGO T-Deck Plus 868MHz'),
-  'solar': dict(p=129.90, n='SenseCAP Solar Node P1-Pro', u='https://preisvergleich.heise.de/seeed-technology-sensecap-solar-node-p1-pro-for-meshtastic-a3584689.html', s='BerryBase, heise', x='dec13', amz='SenseCAP Solar Node P1-Pro'),
-  'ht': dict(p=28.99, n='Motorola T42', u='https://preisvergleich.check24.de/ul/pmr-funkgeraete/', s='check24', x='pack2', amz='Motorola T42 PMR Funkgerät 2er Set'),
-  'cb': dict(p=59.90, n='Albrecht AE 6110', u='https://geizhals.de/albrecht-ae6110-a1377085.html', s='Geizhals', amz='Albrecht AE 6110 CB Funk'),
-  'whip': dict(p=46.99, n='Albrecht ML-145', u='https://geizhals.de/albrecht-ml-145-mit-magnetfuss-6305-a1975686.html', s='Geizhals', amz='Albrecht ML-145 Magnetfuß Antenne'),
-  'hdd': dict(p=129, n='2 TB', u='https://www.ebay.de/p/22033848358', s='eBay', x='about', amz='externe Festplatte 2TB'),
+  'board': dict(p=30.90, n='Heltec V4', u='https://hexaspot.com/products/heltec-wifi-lora-32-v4', s='Hexaspot'),
+  'card': dict(p=49.90, n='SenseCAP T1000-E', u='https://www.berrybase.de/seeed-sensecap-card-tracker-t1000-e-fuer-meshtastic-lora-863-928-mhz-bluetooth-v5.1-ip65-700-mah', s='BerryBase'),
+  'deck': dict(p=98.95, n='LilyGO T-Deck Plus, 868 MHz', u='https://openelab.de/products/lilygo-t-deck-plus', s='OpenELAB', x='pre'),
+  'solar': dict(p=129.90, n='SenseCAP Solar Node P1-Pro', u='https://preisvergleich.heise.de/seeed-technology-sensecap-solar-node-p1-pro-for-meshtastic-a3584689.html', s='BerryBase, heise', x='dec13'),
+  'ht': dict(p=28.99, n='Motorola T42', u='https://preisvergleich.check24.de/ul/pmr-funkgeraete/', s='check24', x='pack2'),
+  'cb': dict(p=59.90, n='Albrecht AE 6110', u='https://geizhals.de/albrecht-ae6110-a1377085.html', s='Geizhals'),
+  'whip': dict(p=46.99, n='Albrecht ML-145', u='https://geizhals.de/albrecht-ml-145-mit-magnetfuss-6305-a1975686.html', s='Geizhals'),
+  'hdd': dict(p=129, n='2 TB', u='https://www.ebay.de/p/22033848358', s='eBay', x='about'),
  }}
 T = {}
 T['en'] = dict(
- step='Question {a} of {b}', back='Take it out again', again='Empty the can', where='Shops in', us='USA', de='Germany', each='each', free='free', total='Total', ship='before shipping', change='Poured too much in? Change an answer:', serves='Serves', contains='Ingredients', nope='Does not contain', why='Why this', tip='How to serve', read='Read the label closer', amazon='Amazon', done='Your can is packed',
+ step='Question {a} of {b}', back='Take it out again', again='Empty the can', where='Shops in', us='USA', de='Germany', each='each', free='free', total='Total', ship='before shipping', change='Poured too much in? Change an answer:', serves='Serves', contains='Ingredients', nope='Does not contain', why='Why this', tip='How to serve', read='Read the label closer', done='Your can is packed',
  item=dict(laptop='an old laptop you already have, with BinktermPHP', kiwix='Kiwix and an offline Wikipedia', hdd='2 TB external drive', whip='K40 magnet-mount antenna'),
  itemde=dict(whip='Albrecht ML-145 magnet-mount antenna', ht='Motorola T42 walkie-talkies'),
  x=dict(out='sold out when we checked', pre='pre-order when we checked', pack4='pack of four, approximate price', pack2='pair, lowest price', about='typical price', dec13='price from December 13'),
@@ -60,7 +60,7 @@ T['en'] = dict(
   town=dict(mesh='Ask who has the highest roof and is easy to talk into things.', voice='Agree on one evening a week. A network that nobody uses is gone when you need it.', files='Start with the house next door and a cable. The fancy links can wait.'),
   play=dict(mesh='Look up your local group first. Somebody nearby has already made all the mistakes.', voice='Listen for an evening before you press the button.', files='Give yourself more than one evening. You\'ll want it.')))
 T['de'] = dict(
- step='Frage {a} von {b}', back='Wieder rausnehmen', again='Dose ausleeren', where='Shops in', us='USA', de='Deutschland', each='je', free='kostenlos', total='Zusammen', ship='ohne Versand', change='Doch anders? Ändere eine Antwort:', serves='Portionen', contains='Zutaten', nope='Nicht enthalten', why='Warum genau das', tip='Zubereitung', read='Etikett genauer lesen', amazon='Amazon', done='Deine Dose ist gepackt',
+ step='Frage {a} von {b}', back='Wieder rausnehmen', again='Dose ausleeren', where='Shops in', us='USA', de='Deutschland', each='je', free='kostenlos', total='Zusammen', ship='ohne Versand', change='Doch anders? Ändere eine Antwort:', serves='Portionen', contains='Zutaten', nope='Nicht enthalten', why='Warum genau das', tip='Zubereitung', read='Etikett genauer lesen', done='Deine Dose ist gepackt',
  item=dict(laptop='ein alter Laptop, den du schon hast, mit BinktermPHP', kiwix='Kiwix und eine Wikipedia zum Mitnehmen', hdd='Externe Festplatte, 2 TB', whip='K40-Magnetfußantenne'),
  itemde=dict(whip='Magnetfußantenne Albrecht ML-145', ht='Funkgeräte Motorola T42'),
  x=dict(out='war ausverkauft, als wir nachsahen', pre='zuletzt nur Vorbestellung', pack4='Viererpack, ungefährer Preis', pack2='Zweierset, günstigster Preis', about='üblicher Preis', dec13='Preis vom 13. Dezember'),
