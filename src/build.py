@@ -43,8 +43,8 @@ def shop(g):
     o='. '.join(y[0].upper()+y[1:] for y in (z.strip(' ,.') for z in ([t[:p.start()],t[p.end():]] if p else [t])) if y)
     return f'<li>{a.replace("<a ","<a class=az ") if "amazon." in a else a}<span>{n}</span>{f"<b>{p[0]}</b>" if p else ""}</a>{f"<small>{o}</small>" if o else ""}</li>'
 # gear box under an article, from the same shops and prices as the kit
-GEAR=dict(tdeck=['deck'],mesh=['card','board'],core=['board'],ret=['board'],manet=['halow'],battery=['card','solar'],hdd=['hdd'],cb=['cb','whip'],ask=['card'],power=['card','solar','bank'],setup=['card','board'],fido=['bridge'])
-GN=dict(bank=dict(en='Power bank',de='Powerbank'),bridge=dict(en='Wi-Fi bridge, two boxes',de='WLAN-Brücke, zwei Kästen'),ht={},hdd=dict(en='2 TB external drive',de='Externe Festplatte, 2 TB'))
+GEAR=dict(tdeck=['deck'],mesh=['card','board'],core=['board'],ret=['board'],manet=['halow'],battery=['card','solar'],hdd=['rug','hdd'],cb=['cb','whip'],ask=['card'],power=['card','solar','bank'],setup=['card','board'],fido=['bridge'])
+GN=dict(bank=dict(en='Power bank',de='Powerbank'),bridge=dict(en='Wi-Fi bridge, two boxes',de='WLAN-Brücke, zwei Kästen'),ht={},hdd=dict(en='2 TB external drive',de='Externe Festplatte, 2 TB'),rug=dict(en='Rugged: ADATA HD710 Pro, 2 TB',de='Robust: ADATA HD710 Pro, 2 TB'))
 def gear(m,k):
     N=m.N;l=N['lang'];T=kit.T[l];c='us' if l=='en' else 'de';o=''
     pr=lambda p:f'${p:,.2f}'.replace('.00','') if c=='us' else (f'{p:.2f}'.replace('.',',')+' €').replace(',00','')
@@ -59,7 +59,7 @@ def gear(m,k):
         az=''.join(row(t,u,'',' class="az"'+(' rel="sponsored nofollow"' if ad else ''))+'</li>' for t,u,ad in z)
         n=GN.get(i,{}).get(l) or T['item'].get(i) if not(c=='de' and i in T['itemde']) else T['itemde'][i]
         o+=f'<div><h3>{n or d["n"]}</h3><ul class="shops">{s+az if d and d.get("first") else az+s}</ul></div>'
-    return o and f'<section class="gear" id="~shop"><h2>{N["gear"]}</h2><div class="gl">{o}</div><p class="note">{f'{T["ship"][0].upper()+T["ship"][1:]}, {m.D}. {PRICE[l]}' if '<b>' in o else ''}{BANDS[l]}</p></section>'
+    return o and f'<section class="gear" id="~shop"><h2>{N["gear"]}</h2><div class="gl">{o}</div><p class="note">{f'{T["ship"][0].upper()+T["ship"][1:]}, {m.D}. {PRICE[l]}' if '<b>' in o else ''}{BANDS[l] if set(GEAR[k])-{'rug','hdd','bank'} else ''}</p></section>'
 DIM=lambda i:Image.open(f'src/assets/{i}.webp').size
 def pic(i,l,sizes,x='loading="lazy"'):
     w,h=DIM(f'{i}-{l}');return f'<img src="ASSETS/{i}-{l}.webp" srcset="ASSETS/{i}-{l}-s.webp 480w, ASSETS/{i}-{l}.webp {w}w" sizes="{sizes}" width="{w}" height="{h}" alt="" {x}>'
@@ -103,7 +103,7 @@ def page(m,k,link,A,docs):
         v=VID.get(k,('',''))[list(M).index(l)]
         vid=f'<p><a class="btn" href="https://www.youtube.com/watch?v={v}">{N["watch"]}</a></p>' if v and k in ST else ''
         J=[(i,t) for i,t in re.findall(r'id="(~\w+)"[^>]*><h3>(.*?)</h3>',p['body'])]
-        if k=='buy': J+=[('~bridge',GN['bridge'][l].split(',')[0])]
+        if k=='buy': J+=[('~bridge',GN['bridge'][l].split(',')[0]),('~drive',dict(en='Rugged drive',de='Robuste Festplatte')[l])]
         here=lambda i:f'#{i}' if docs else f'#{l}-{k}{i}'
         go=''.join(f'<a href="{here(i)}">{t}</a>' for i,t in J)
         if gr or k=='cb': go+=f'<a href="{here("~shop")}">{N["tobuy"]}</a>'
@@ -133,11 +133,13 @@ def small(D):
         i=Image.open(f);i.thumbnail((480,640));i.save(f.with_name(f.stem+'-s.webp'),quality=74,method=6)
         if f.stem=='can-en': i.thumbnail((96,96));i.save(D/'icon.png')
 # search index: one script per language, loaded when the search window is first used
-WORDS=dict(tdeck='lilygo t-deck max plus blackberry pager epaper e-ink meck tastatur keyboard',ask='questions beginner cost price fragen anfänger kosten',gps='yacht spoofing jamming navigation störung',power='blackout outage power bank solar stromausfall akku battery',cb='cb radio trucker channel 19 uniden president antenna funkgerät walkie talkie antenne lkw',hdd='kiwix wikipedia hard drive festplatte download offline maps',week='days week wochentage',law='legal fcc license 915 868 amateur ham erlaubt lizenz bundesnetzagentur',mesh='meshtastic lora heltec node knoten',orbit='iss satellite space debris satellit weltraum',rugged='rugged phone smartphone handy outdoor blackview doogee ulefone',clock='decimal time uhr dezimalzeit',core='meshcore meshtastic',manet='openmanet halow wifi wi-fi camera video raspberry drone kamera wlan',cell='wifi wi-fi tower cell phone wlan funkmast router',fido='fidonet bbs mailbox modem binkterm',ret='reticulum nomadnet rnode sideband lxmf',oct='calendar gregorian kalender',battery='battery akku nrf52 esp32 heltec t1000-e',setup='setup flash firmware region preset longfast install einrichten',buy='buy shop price amazon heltec t1000-e t-deck kaufen shop preis',kit='kit configurator builder can dose konfigurator ausrüstung')
+WORDS=dict(tdeck='lilygo t-deck max plus blackberry pager epaper e-ink meck tastatur keyboard',ask='questions beginner cost price fragen anfänger kosten',gps='yacht spoofing jamming navigation störung',power='blackout outage power bank solar stromausfall akku battery',cb='cb radio trucker channel 19 uniden president antenna funkgerät walkie talkie antenne lkw',hdd='kiwix wikipedia hard drive festplatte download offline maps rugged waterproof ssd adata robust wasserdicht',week='days week wochentage',law='legal fcc license 915 868 amateur ham erlaubt lizenz bundesnetzagentur',mesh='meshtastic lora heltec node knoten',orbit='iss satellite space debris satellit weltraum',rugged='rugged phone smartphone handy outdoor blackview doogee ulefone',clock='decimal time uhr dezimalzeit',core='meshcore meshtastic',manet='openmanet halow wifi wi-fi camera video raspberry drone kamera wlan',cell='wifi wi-fi tower cell phone wlan funkmast router',fido='fidonet bbs mailbox modem binkterm',ret='reticulum nomadnet rnode sideband lxmf',oct='calendar gregorian kalender',battery='battery akku nrf52 esp32 heltec t1000-e',setup='setup flash firmware region preset longfast install einrichten',buy='buy shop price amazon heltec t1000-e t-deck kaufen shop preis',kit='kit configurator builder can dose konfigurator ausrüstung')
 def index(l,href):
     m=M[l];o=[dict(t=p['title'],z=TEASE[l].get(k) or p['desc'],x=WORDS.get(k,''),u=href(k),i=f'{p.get("img","can")}-{l}',b=html.unescape(re.sub(r'\s+',' ',re.sub(r'AMZ\w*(\(\w+\))?|<script.*?</script>|<[^>]+>',' ',p.get('lead','')+' '+p['body'],flags=re.S)))) for k,p in m.P.items() if k not in('home','legal')]
     b=GN['bridge'][l];h=re.search(r'id="~bridge">(.*?)<',m.P['buy']['body'])[1]
     o.append(dict(t=h,z=b,x='bridge directional antenna ueevii tp-link barn neighbor brücke richtfunk richtantenne scheune nachbar internet house haus',u=href('buy')+('#' if '#' not in href('buy') else '')+'~bridge',i=f'long-{l}',b=''))
+    h=re.search(r'id="~drive">(.*?)<',m.P['buy']['body'])[1]
+    o.append(dict(t=h,z=GN['rug'][l],x='rugged waterproof hard drive ssd shockproof adata ip68 festplatte robust wasserdicht stoßfest',u=o[-1]['u'].replace('~bridge','~drive'),i=f'hdd-{l}',b=''))
     return f'self.FIND_{l}={json.dumps(o,ensure_ascii=False)}'
 small(S/'assets')
 for l in M:(S/f'assets/find-{l}.js').write_text(index(l,lambda k,l=l:M[l].N['files'][k]))

@@ -9,6 +9,7 @@ ITEMS = {
   'ht': dict(p=60, n='Retevis RT22', u='https://poweroutage.us/storm-prep/best-walkie-talkies-emergency', s='PowerOutage.us', x='pack4'),
   'cb': dict(p=79.99, n='Uniden Pro 510 XL', u='https://www.rightchannelradios.com/products/uniden-bearcat-pro-510xl-cb-radio', s='Right Channel Radios'),
   'whip': dict(p=119.95, n='K40 magnet-mount antenna', u='https://rightchannelradios.com/products/k40-cb-antenna-58-magnet-mount', s='Right Channel Radios'),
+  'rug': dict(p=177.51, n='ADATA HD710 Pro', u='https://www.newegg.com/adata-model-ahd710p-2tu31-cbk-2tb/p/N82E16822211160', s='Newegg', x='mkt'),
   'hdd': dict(p=143.99, n='2 TB external drive', u='https://www.bhphotovideo.com/c/product/1322074-REG/wd_wdbu6y0020bbk_wesn_2tb_elements_portable_hard.html', s='B&H'),
   'halow': dict(p=129, n='HaLowLink 2', u='https://www.mouser.com/ProductDetail/Morse-Micro/MM-HL2-EXT-A-US?qs=6avfeC6zeS5LQxMKRgqmDQ%3D%3D', s='Mouser', first=1, alt=['ameriDroid: Heltec HaLow Dongle V2', 'https://ameridroid.com/products/wi-fi-halow-dongle-v2-802-11ah-long-range-wireless-network-bridge', 81.95]),
  },
@@ -20,14 +21,15 @@ ITEMS = {
   'ht': dict(p=28.99, n='Motorola T42', u='https://preisvergleich.check24.de/ul/pmr-funkgeraete/', s='check24', x='pack2'),
   'cb': dict(p=59.90, n='Albrecht AE 6110', u='https://geizhals.de/albrecht-ae6110-a1377085.html', s='Geizhals'),
   'whip': dict(p=46.99, n='Albrecht ML-145', u='https://geizhals.de/albrecht-ml-145-mit-magnetfuss-6305-a1975686.html', s='Geizhals'),
+  'rug': dict(p=150.04, n='ADATA HD710 Pro', u='https://geizhals.de/adata-hd710-pro-schwarz-2tb-ahd710p-2tu31-cbk-a1702480.html', s='Geizhals', x='slow'),
   'hdd': dict(p=129, n='2 TB', u='https://www.ebay.de/p/22033848358', s='eBay', x='about'),
  }}
 T = {}
 T['en'] = dict(
  step='Question {a} of {b}', back='Take it out again', again='Empty the can', share='Send this can to a friend', copied='Link copied', where='Shops in', us='USA', de='Germany', each='each', free='free', total='Total', ship='before shipping', change='Poured too much in? Change an answer:', serves='Serves', contains='Ingredients', nope='Does not contain', why='Why this', tip='How to serve', read='Read the label closer', done='Your can is packed',
- item=dict(laptop='an old laptop you already have, with BinktermPHP', kiwix='Kiwix and an offline Wikipedia', hdd='2 TB external drive', whip='K40 magnet-mount antenna'),
+ item=dict(laptop='an old laptop you already have, with BinktermPHP', kiwix='Kiwix and an offline Wikipedia', hdd='2 TB external drive', rug='Rugged drive ADATA HD710 Pro, 2 TB', whip='K40 magnet-mount antenna'),
  itemde=dict(whip='Albrecht ML-145 magnet-mount antenna', ht='Motorola T42 walkie-talkies'),
- x=dict(out='sold out when we checked', pre='pre-order when we checked', pack4='pack of four, approximate price', pack2='pair, lowest price', about='typical price', dec13='price from December 13'),
+ x=dict(mkt='from a marketplace seller, ships from Canada', slow='took 10 to 12 days when we checked', out='sold out when we checked', pre='pre-order when we checked', pack4='pack of four, approximate price', pack2='pair, lowest price', about='typical price', dec13='price from December 13'),
  q=dict(
   why=['What are you cooking for?', dict(home=['A blackout','The lights are out, and a few hours later the towers go too.'], hike=['The woods','A few days with friends where the phone shows nothing.'], road=['The road','Two cars, or one car and a lot of highway.'], town=['The neighbors','A street, a farm, a few cabins that want to stay in touch.'], play=['No reason','Nothing is wrong. I just like radios.'])],
   what=['What has to get through?', dict(text=['A few words','“I\'m alive. Where are you?”'], voice=['A voice','Press a button and talk.'], files=['Everything','Books, maps, movies, maybe a camera.'])],
@@ -61,9 +63,9 @@ T['en'] = dict(
   play=dict(mesh='Look up your local group first. Somebody nearby has already made all the mistakes.', voice='Listen for an evening before you press the button.', files='Give yourself more than one evening. You\'ll want it.')))
 T['de'] = dict(
  step='Frage {a} von {b}', back='Wieder rausnehmen', again='Dose ausleeren', share='Dose an Freunde schicken', copied='Link kopiert', where='Shops in', us='USA', de='Deutschland', each='je', free='kostenlos', total='Zusammen', ship='ohne Versand', change='Doch anders? Ändere eine Antwort:', serves='Portionen', contains='Zutaten', nope='Nicht enthalten', why='Warum genau das', tip='Zubereitung', read='Etikett genauer lesen', done='Deine Dose ist gepackt',
- item=dict(laptop='ein alter Laptop, den du schon hast, mit BinktermPHP', kiwix='Kiwix und eine Wikipedia zum Mitnehmen', hdd='Externe Festplatte, 2 TB', whip='K40-Magnetfußantenne'),
+ item=dict(laptop='ein alter Laptop, den du schon hast, mit BinktermPHP', kiwix='Kiwix und eine Wikipedia zum Mitnehmen', hdd='Externe Festplatte, 2 TB', rug='Robuste Festplatte ADATA HD710 Pro, 2 TB', whip='K40-Magnetfußantenne'),
  itemde=dict(whip='Magnetfußantenne Albrecht ML-145', ht='Funkgeräte Motorola T42'),
- x=dict(out='war ausverkauft, als wir nachsahen', pre='zuletzt nur Vorbestellung', pack4='Viererpack, ungefährer Preis', pack2='Zweierset, günstigster Preis', about='üblicher Preis', dec13='Preis vom 13. Dezember'),
+ x=dict(mkt='von einem Marktplatzhändler, Versand aus Kanada', slow='Lieferzeit zuletzt 10 bis 12 Tage', out='war ausverkauft, als wir nachsahen', pre='zuletzt nur Vorbestellung', pack4='Viererpack, ungefährer Preis', pack2='Zweierset, günstigster Preis', about='üblicher Preis', dec13='Preis vom 13. Dezember'),
  q=dict(
   why=['Wofür kochst du?', dict(home=['Stromausfall','Das Licht ist weg, und ein paar Stunden später auch die Funkmasten.'], hike=['Den Wald','Ein paar Tage mit Freunden, und das Handy zeigt nichts an.'], road=['Die Straße','Zwei Autos, oder eins und sehr viel Autobahn.'], town=['Die Nachbarn','Eine Straße, ein Hof, ein paar Wochenendhäuser, die sich erreichen wollen.'], play=['Einfach so','Es ist gar nichts los. Ich mag Funk.'])],
   what=['Was soll ankommen?', dict(text=['Ein paar Worte','„Ich lebe noch. Wo bist du?“'], voice=['Eine Stimme','Knopf drücken und reden.'], files=['Alles','Bücher, Karten, Filme, vielleicht eine Kamera.'])],

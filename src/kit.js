@@ -11,7 +11,8 @@ for(const root of document.querySelectorAll('.kit')){
     if(t==='voice'){if(m==='s')return['ht',{ht:1}];
       if(w==='hike')return m==='m'?['ht_cards',{ht:1,card:2}]:['ht_sun',{ht:1,card:2,solar:1}];
       return m==='m'?['cb',{cb:1,whip:1}]:w==='play'?['cb_boards',{cb:1,whip:1,board:2}]:['cb2',{cb:2,whip:2}]}
-    return m==='s'?['old',{laptop:1,kiwix:1}]:m==='m'?['drive',{hdd:1,laptop:1}]:C==='us'?['halow',{halow:2}]:['drive_boards',{hdd:1,laptop:1,board:2}]};
+    const dr=stay?'hdd':'rug'; // a drive that travels gets the rugged case
+    return m==='s'?['old',{laptop:1,kiwix:1}]:m==='m'?['drive',{[dr]:1,laptop:1}]:C==='us'?['halow',{halow:2}]:['drive_boards',{[dr]:1,laptop:1,board:2}]};
   const NS='http://www.w3.org/2000/svg';let now='';
   const put=list=>{const k=list.join();if(k===now)return;const old=now.split(',');now=k;pile.textContent='';const n=list.length;
     list.forEach((id,i)=>{const g=document.createElementNS(NS,'g'),u=document.createElementNS(NS,'use'),x=n===1?200:200+(i-(n-1)/2)*Math.min(74,196/(n-1||1));
