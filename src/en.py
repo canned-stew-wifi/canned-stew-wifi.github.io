@@ -1,21 +1,17 @@
 D="December 29, 2026"
 N=dict(name="Canned Stew & Wi-Fi",lang="en",other="de",othername="Deutsch",
- files=dict(home="index.html",buy="buy.html",setup="setup.html",cb="cb-or-mesh.html",legal="legal.html"),
- nav=dict(buy="What to buy",setup="Setup",cb="CB or mesh",),
+ files=dict(home='index.html',buy='buy.html',setup='setup.html',cb='cb-or-mesh.html',kit='pack-your-can.html',legal='legal.html'),
+ nav=dict(home='Articles',kit='Pack your can',buy='What to buy',setup='Setup'),
  legaltitle="Legal and privacy",
  foot="No paid placements and no affiliate links here right now. If that changes, it will say so next to the link.",
  rights="Fonts: Russo One and Golos Text, SIL Open Font License.",
- channel=("YouTube channel","https://www.youtube.com/watch?v=nsl851jIYT0"))
-ASK='''<section class="ask"><div class="wrap"><h2>Stuck? Ask here</h2><p>Tell us which board you have, which country you're in, and what the screen says. Someone with the same box has probably hit the same wall.</p><p class="note">Draft: comments will open here once the site is live. They run on GitHub Discussions, so you'll need a free GitHub account to post. Reading works without one.</p></div></section>'''
+ channel=("YouTube","https://www.youtube.com/channel/UCsFHKSCe8_Hw2DI-HvwRMfQ"),
+ next="Read next",watch="Watch the video",src="Sources",
+ topics=dict(radio="Radio without a network",ready="When it all goes down",odd="Odd but true"),all="Everything",h1="The stories behind the videos, with everything that didn't fit in",read="Read it",
+ kit=("What goes in your can?","Four questions, and you get a kit with prices, shops, and an honest list of what it can't do."))
+ASK='''<section class="ask"><div class="wrap"><h2>Your turn</h2><p>Think we got it wrong, or did we leave out the best part? Say so. And if your radio won't talk, write down which board you have, which country you're in and what the screen says.</p><p class="note">Draft: comments will open here once the site is live. They run on GitHub Discussions, so you'll need a free GitHub account to post. Reading works without one.</p></div></section>'''
 P={}
-P['home']=dict(title="Canned Stew & Wi-Fi: guides",desc="Where to buy the radios from the videos and how to get them talking.",body='''
-<div class="top"><div class="wrap hero"><div><h1>You saw the little box. Here's where to get one and make it talk.</h1><p>Off-grid radios from the videos: what to order in the US, what to tap on the first evening, and why your new node hears nobody.</p><a class="btn" href="@buy">What to buy</a><a class="btn b2" href="@setup">Set it up</a></div>
-<div class="can">WAVES<img src="ASSETS/can-en.webp" width="758" height="920" alt="An open can of stew with two radio antennas sticking out"></div></div></div>
-<div class="wrap home">
-<a class="guide" href="@buy"><img src="ASSETS/deck-en.webp" alt="A handheld LoRa messenger with a keyboard"><div><h2>Which box to buy first</h2><p>Three picks: one that works out of the packet, one for about $26 if you like to tinker, and one that doesn't need a phone at all. With shops that ship in the US.</p></div></a>
-<a class="guide" href="@setup"><img src="ASSETS/boards-en.webp" alt="Two radio boards sending each other messages"><div><h2>From the box to the first message</h2><p>Antenna, firmware, region, preset. Miss the last one and your node sits in silence with a hundred others around it. There's a small tester to see why.</p></div></a>
-<a class="guide" href="@cb"><img src="ASSETS/cb-en.webp" alt="A CB radio next to a small mesh board"><div><h2>CB or mesh?</h2><p>The argument that never ends in the comments. A truck, a hill, a cabin and a city block each give a different answer.</p></div></a>
-</div>'''+ASK)
+P['home']=dict(title="Canned Stew & Wi-Fi",desc="Radios that work without a network, what to keep on a hard drive, and stories that are odd but true.")
 P['buy']=dict(title="Which mesh radio to buy first",desc="Three Meshtastic radios for beginners with US prices and shops.",img="deck",alt="A handheld LoRa messenger with a keyboard",
 lead="Short answer: get a T1000-E if you just want it to work, a Heltec V4 if you enjoy flashing things, and a T-Deck Plus if you don't want to depend on a phone.",body=f'''
 <p>One thing before you spend anything. A mesh radio is a walkie-talkie for text: it needs somebody on the other end. If you already know there's a mesh in your town, one box will do. If you don't, buy two and give the second one to the person you'd want to reach first.</p>

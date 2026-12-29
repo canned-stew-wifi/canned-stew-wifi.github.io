@@ -1,22 +1,18 @@
 from en import LAB_EN
 D="29. Dezember 2026"
 N=dict(name="Dosenfleisch & WLAN",lang="de",other="en",othername="English",
- files=dict(home="index.html",buy="kaufen.html",setup="einrichten.html",cb="cb-oder-mesh.html",legal="impressum.html"),
- nav=dict(buy="Was kaufen",setup="Einrichten",cb="CB oder Mesh"),
+ files=dict(home='index.html',buy='kaufen.html',setup='einrichten.html',cb='cb-oder-mesh.html',kit='dose-packen.html',legal='impressum.html'),
+ nav=dict(home='Artikel',kit='Dose packen',buy='Was kaufen',setup='Einrichten'),
  legaltitle="Impressum und Datenschutz",
  foot="Hier gibt es derzeit keine bezahlten Platzierungen und keine Affiliate-Links. Sollte sich das ändern, steht es direkt am Link.",
  rights="Schriften: Russo One und Golos Text, SIL Open Font License.",
- channel=("YouTube-Kanal","https://www.youtube.com/watch?v=sjsfmvMl3FM"))
-ASK='''<section class="ask"><div class="wrap"><h2>Hängst du fest? Frag hier</h2><p>Schreib dazu, welches Gerät du hast, in welchem Land du bist und was auf dem Display steht. Irgendwer mit dem gleichen Kästchen ist bestimmt schon gegen die gleiche Wand gelaufen.</p><p class="note">Entwurf: Die Kommentare öffnen, sobald die Seite online ist. Sie laufen über GitHub Discussions, zum Schreiben brauchst du ein kostenloses GitHub-Konto. Lesen geht ohne.</p></div></section>'''
+ channel=("YouTube","https://www.youtube.com/channel/UCnDgzGyirsyItuSzji0d_sQ"),
+ next="Lies weiter",watch="Zum Video",src="Quellen",
+ topics=dict(radio="Funk ohne Netz",ready="Wenn alles ausfällt",odd="Seltsam, aber wahr"),all="Alles",h1="Die Geschichten hinter den Videos, mit allem, was nicht reingepasst hat",read="Lesen",
+ kit=("Was kommt in deine Dose?","Vier Fragen, und du bekommst eine Ausrüstung mit Preisen, Shops und einer ehrlichen Liste, was sie nicht kann."))
+ASK='''<section class="ask"><div class="wrap"><h2>Jetzt du</h2><p>Siehst du das anders, oder haben wir das Beste vergessen? Schreib es. Und wenn dein Funkgerät schweigt: welches Gerät, welches Land, und was steht auf dem Display?</p><p class="note">Entwurf: Die Kommentare öffnen, sobald die Seite online ist. Sie laufen über GitHub Discussions, zum Schreiben brauchst du ein kostenloses GitHub-Konto. Lesen geht ohne.</p></div></section>'''
 P={}
-P['home']=dict(title="Dosenfleisch & WLAN: Anleitungen",desc="Wo es die Funkgeräte aus den Videos gibt und wie du sie zum Reden bringst.",body='''
-<div class="top"><div class="wrap hero"><div><h1>Du hast das Kästchen gesehen. Hier steht, wo du es kriegst und wie es redet.</h1><p>Funk ohne Netz aus den Videos: was du in Deutschland bestellst, was du am ersten Abend antippst und warum dein neuer Knoten niemanden hört.</p><a class="btn" href="@buy">Was kaufen</a><a class="btn b2" href="@setup">Einrichten</a></div>
-<div class="can">WAVES<img src="ASSETS/can-de.webp" width="758" height="920" alt="Offene Konservendose mit Eintopf, aus der zwei Antennen ragen"></div></div></div>
-<div class="wrap home">
-<a class="guide" href="@buy"><img src="ASSETS/deck-de.webp" alt="LoRa-Messenger mit Tastatur"><div><h2>Welches Kästchen zuerst?</h2><p>Drei Vorschläge: eins, das sofort läuft, eins ab rund 31 Euro zum Basteln und eins, das gar kein Handy braucht. Mit Shops in Deutschland und der EU.</p></div></a>
-<a class="guide" href="@setup"><img src="ASSETS/boards-de.webp" alt="Zwei Funkplatinen schreiben sich Nachrichten"><div><h2>Vom Karton bis zur ersten Nachricht</h2><p>Antenne, Firmware, Region, Preset. Vergisst du das Letzte, sitzt dein Knoten in der Stille, obwohl ringsum hundert andere funken. Warum, zeigt ein kleiner Tester.</p></div></a>
-<a class="guide" href="@cb"><img src="ASSETS/cb-de.webp" alt="CB-Funkgerät neben einer kleinen Mesh-Platine"><div><h2>CB-Funk oder Mesh?</h2><p>Der Streit, der in den Kommentaren nie aufhört. Lkw, Hügel, Wochenendhaus und Häuserblock geben jeweils eine andere Antwort.</p></div></a>
-</div>'''+ASK)
+P['home']=dict(title="Dosenfleisch & WLAN",desc="Funk, der ohne Netz läuft, was auf die Festplatte gehört, und Geschichten, die seltsam sind und stimmen.")
 P['buy']=dict(title="Welches Mesh-Gerät zuerst kaufen?",desc="Drei Meshtastic-Geräte für den Einstieg mit Preisen und Shops in Deutschland.",img="deck",alt="LoRa-Messenger mit Tastatur",
 lead="Kurz gesagt: T1000-E, wenn es einfach laufen soll. Heltec V4, wenn du gern bastelst. T-Deck Plus, wenn du nicht vom Handy abhängen willst.",body=f'''
 <p>Eins vorweg, bevor du Geld ausgibst. Ein Mesh-Gerät ist ein Walkie-Talkie für Text: Am anderen Ende muss jemand sein. Gibt es in deiner Stadt schon ein Mesh, reicht ein Kästchen. Wenn du das nicht weißt, nimm zwei und gib das zweite dem Menschen, den du als Erstes erreichen willst.</p>

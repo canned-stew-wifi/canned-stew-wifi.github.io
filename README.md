@@ -1,11 +1,10 @@
 # Canned Stew & Wi-Fi / Dosenfleisch & WLAN
 
-Guides for off-grid radios in English and German: what to buy, how to set it up, CB or mesh.
+Two-language article website (English at the root, German in `de/`) for GitHub Pages, served from `docs/`.
 
-- `docs/` is the finished site. GitHub Pages serves this folder (branch `main`, folder `/docs`).
-- `src/en.py` and `src/de.py` hold the texts, `src/style.css` the look.
-- After an edit, run `python3 src/build.py`. It rebuilds `docs/`, so never edit `docs/` by hand.
+- `src/stories.py` articles in both languages, `src/en.py` and `src/de.py` site texts plus the buying, setup and CB pages
+- `src/kit.py` prices, shops and texts of "Pack your can", `src/kit.js` its rules, `src/art.py` its drawings
+- `src/settings.py` Amazon partner IDs for the US and Germany. Empty means no Amazon links and no notice
+- `python3 src/build.py` rebuilds `docs/` and a one-page `preview/` (not committed)
 
-Before launch: fill in the legal pages, remove `noindex` in `src/build.py`, connect comments, check prices again.
-
-Fonts: Russo One and Golos Text, SIL Open Font License, see `licenses/`.
+Before launch: fill in the legal page, remove `noindex` in `build.py`, recheck prices, connect the comments.
