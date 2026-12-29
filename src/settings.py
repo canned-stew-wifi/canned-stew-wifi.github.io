@@ -5,14 +5,15 @@ TAG_EU = 'dosenfleischw-21'
 TAG_US = 'cannedstewwif-20'
 EU = {'card': 'B0DJ6KGXKB', 'board': 'B0G6YWJGDR', 'deck': 'B0FBGXS7GL', 'solar': 'B0H45M25CP', 'ht': 'B07DYCXZM6',
       'cb': 'B08MKTDPJC', 'whip': 'B001UAUEAK', 'hdd': 'B06W55K9N6', 'bank': 'B0D4MDHB21'}
-# Stand-ins, because the exact product was not on amazon.com: board = Heltec V3, whip = Wilson Little Wil, halow = the add-on unit.
+# Stand-ins, because the exact product was not on amazon.com: board = Heltec V3, whip = Wilson Little Wil.
+# halow has no Amazon link on purpose: amazon.com only has an add-on unit that needs an existing HaLowLink.
 # The label must always name what the link really opens.
 US = {'card': 'B0DJ6KGXKB', 'deck': 'B0FBGX1VP5', 'solar': 'B0FMDHBWX8', 'ht': 'B00KDZHLNG',
-      'board': 'B0DHGZKCL1', 'whip': 'B001AAT94W', 'halow': 'B0HFZSLCJ4',
+      'board': 'B0DHGZKCL1', 'whip': 'B001AAT94W',
       'cb': 'B00004VXNF', 'bill': 'B0F333H66F', 'hdd': 'B06W55K9N6', 'bank': 'B0D4MDHB21'}
 # What the English pages say after "Amazon Europe" and "Amazon US": the band, or the model where it differs
 NOTE_EU = {'card': ', both bands', 'board': ', 868 MHz', 'deck': ', 868 MHz', 'solar': ', 868 MHz', 'ht': ': Motorola T42', 'cb': ': Albrecht AE 6110', 'whip': ': Albrecht ML-145'}
-NOTE_US = {'board': ': Heltec V3 with case, 915 MHz', 'whip': ': Wilson Little Wil', 'halow': ': HaLowLink 2 Add-On Unit', 'card': ', both bands', 'deck': ', 915 MHz', 'ht': ': Retevis RT22', 'cb': ': Uniden Pro 510 XL'}
+NOTE_US = {'board': ': Heltec V3 with case, 915 MHz', 'whip': ': Wilson Little Wil', 'card': ', both bands', 'deck': ', 915 MHz', 'ht': ': Retevis RT22', 'cb': ': Uniden Pro 510 XL'}
 
 def links(l, k):
     """[(label, address, is it a partner link)] for item k on the pages in language l"""
