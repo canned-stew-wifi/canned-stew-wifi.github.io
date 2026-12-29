@@ -1,15 +1,15 @@
 D="December 29, 2026"
 N=dict(name="Canned Stew & Wi-Fi",lang="en",other="de",othername="Deutsch",
- files=dict(home='index.html',buy='buy.html',setup='setup.html',cb='cb-or-mesh.html',kit='pack-your-can.html',legal='legal.html'),
+ files=dict(home='index.html',buy='buy.html',setup='setup.html',cb='cb-or-mesh.html',kit='pack-your-can.html',legal='privacy.html'),
  nav=dict(home='Articles',kit='Pack your can',buy='What to buy',setup='Setup'),
- legaltitle="Legal and privacy",
+ legaltitle="Privacy",
  foot="No paid placements and no affiliate links here right now. If that changes, it will say so next to the link.",
  rights="Fonts: Russo One and Golos Text, SIL Open Font License.",
  channel=("YouTube","https://www.youtube.com/channel/UCsFHKSCe8_Hw2DI-HvwRMfQ"),
  next="Read next",watch="Watch the video",src="Sources",
  topics=dict(radio="Radio without a network",ready="When it all goes down",odd="Odd but true"),all="Everything",h1="The stories behind the videos, with everything that didn't fit in",read="Read it",
  kit=("What goes in your can?","Four questions, and you get a kit with prices, shops, and an honest list of what it can't do."))
-ASK='''<section class="ask"><div class="wrap"><h2>Your turn</h2><p>Think we got it wrong, or did we leave out the best part? Say so. And if your radio won't talk, write down which board you have, which country you're in and what the screen says.</p><p class="note">Draft: comments will open here once the site is live. They run on GitHub Discussions, so you'll need a free GitHub account to post. Reading works without one.</p></div></section>'''
+ASK='''<section class="ask"><div class="wrap"><h2>Your turn</h2><p>Think we got it wrong, or did we leave out the best part? Say so. And if your radio won't talk, write down which board you have, which country you're in and what the screen says.</p><p><a class="btn" href="https://www.youtube.com/channel/UCsFHKSCe8_Hw2DI-HvwRMfQ">Write a comment on YouTube</a></p></div></section>'''
 P={}
 P['home']=dict(title="Canned Stew & Wi-Fi",desc="Radios that work without a network, what to keep on a hard drive, and stories that are odd but true.")
 P['buy']=dict(title="Which mesh radio to buy first",desc="Three Meshtastic radios for beginners with US prices and shops.",img="deck",alt="A handheld LoRa messenger with a keyboard",
@@ -77,4 +77,4 @@ lead="CB is shouting into the dark: anybody out there? Mesh is slipping a note t
 <p>No license and no fee. You get 40 channels, up to 4 watts on AM or FM and 12 watts on SSB. Amplifiers are off limits. Channel 9 is only for emergencies and helping travelers.</p>
 <p>The short version of all this is <a href="https://www.youtube.com/watch?v=nsl851jIYT0">in the video</a>. And if you've settled on mesh, here's <a href="@buy">what to buy</a>.</p>''',
 src=[("CB rules, 47 CFR Part 95 Subpart D","https://www.ecfr.gov/current/title-47/chapter-I/subchapter-D/part-95/subpart-D"),("CB radio, FCC","https://www.fcc.gov/node/25325"),("How to check SWR, Cobra","https://support.cobra.com/support/solutions/articles/47001184302-cb-swr"),("Hill and forest figures: our calculation with ITU-R P.526 and P.833","https://www.itu.int")])
-P['legal']=dict(title="Legal and privacy",desc="Legal notice and privacy.",body='''<div class="warn"><b>Draft page</b>To be filled in by the site owner before launch.</div><h2>Who runs this site</h2><p>Name:</p><p>Address:</p><p>Email:</p><h2>Privacy</h2><p>The site is planned for GitHub Pages. GitHub logs visitors' IP addresses for security. Fonts and pictures come from this site itself, there are no analytics and we set no cookies. This text has to be checked again when comments or affiliate links are added.</p>''',src=[])
+P['legal']=dict(title="Privacy",desc="What this site stores about you.",body='''<p>This site belongs to the YouTube channel Canned Stew &amp; Wi-Fi. It sets no cookies, has no analytics and loads its fonts and pictures from its own address.</p><p>The pages are hosted on GitHub Pages. When you open one, GitHub logs your IP address for security. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a> says what happens to it.</p><p>Answers you give in “Pack your can” stay in your browser. Links to shops, YouTube and other sites lead away from here, and their own rules apply there.</p>''',src=[])

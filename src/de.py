@@ -1,16 +1,16 @@
 from en import LAB_EN
 D="29. Dezember 2026"
 N=dict(name="Dosenfleisch & WLAN",lang="de",other="en",othername="English",
- files=dict(home='index.html',buy='kaufen.html',setup='einrichten.html',cb='cb-oder-mesh.html',kit='dose-packen.html',legal='impressum.html'),
+ files=dict(home='index.html',buy='kaufen.html',setup='einrichten.html',cb='cb-oder-mesh.html',kit='dose-packen.html',legal='datenschutz.html'),
  nav=dict(home='Artikel',kit='Dose packen',buy='Was kaufen',setup='Einrichten'),
- legaltitle="Impressum und Datenschutz",
+ legaltitle="Datenschutz",
  foot="Hier gibt es derzeit keine bezahlten Platzierungen und keine Affiliate-Links. Sollte sich das ändern, steht es direkt am Link.",
  rights="Schriften: Russo One und Golos Text, SIL Open Font License.",
  channel=("YouTube","https://www.youtube.com/channel/UCnDgzGyirsyItuSzji0d_sQ"),
  next="Lies weiter",watch="Zum Video",src="Quellen",
  topics=dict(radio="Funk ohne Netz",ready="Wenn alles ausfällt",odd="Seltsam, aber wahr"),all="Alles",h1="Die Geschichten hinter den Videos, mit allem, was nicht reingepasst hat",read="Lesen",
  kit=("Was kommt in deine Dose?","Vier Fragen, und du bekommst eine Ausrüstung mit Preisen, Shops und einer ehrlichen Liste, was sie nicht kann."))
-ASK='''<section class="ask"><div class="wrap"><h2>Jetzt du</h2><p>Siehst du das anders, oder haben wir das Beste vergessen? Schreib es. Und wenn dein Funkgerät schweigt: welches Gerät, welches Land, und was steht auf dem Display?</p><p class="note">Entwurf: Die Kommentare öffnen, sobald die Seite online ist. Sie laufen über GitHub Discussions, zum Schreiben brauchst du ein kostenloses GitHub-Konto. Lesen geht ohne.</p></div></section>'''
+ASK='''<section class="ask"><div class="wrap"><h2>Jetzt du</h2><p>Siehst du das anders, oder haben wir das Beste vergessen? Schreib es. Und wenn dein Funkgerät schweigt: welches Gerät, welches Land, und was steht auf dem Display?</p><p><a class="btn" href="https://www.youtube.com/channel/UCnDgzGyirsyItuSzji0d_sQ">Auf YouTube kommentieren</a></p></div></section>'''
 P={}
 P['home']=dict(title="Dosenfleisch & WLAN",desc="Funk, der ohne Netz läuft, was auf die Festplatte gehört, und Geschichten, die seltsam sind und stimmen.")
 P['buy']=dict(title="Welches Mesh-Gerät zuerst kaufen?",desc="Drei Meshtastic-Geräte für den Einstieg mit Preisen und Shops in Deutschland.",img="deck",alt="LoRa-Messenger mit Tastatur",
@@ -90,4 +90,4 @@ lead="CB-Funk ruft in die Dunkelheit: Ist da wer? Mesh steckt den eigenen Leuten
 <ul><li>Auf den Kanälen 41 bis 80 sind feste Stationen in manchen Landkreisen an der Grenze nicht erlaubt. Und ab 10 Watt EIRP braucht eine feste Station eine Standortbescheinigung.</li><li>Am Steuer darfst du das Mikrofon nicht in der Hand halten. Das kostet 100 Euro und einen Punkt. Mit VOX oder fest montiertem Mikrofon geht es.</li></ul>
 <p>Die Kurzfassung gibt es <a href="https://www.youtube.com/watch?v=sjsfmvMl3FM">im Video</a>. Und wenn es Mesh geworden ist: <a href="@buy">Das kannst du kaufen</a>.</p>''',
 src=[("CB-Funk, Bundesnetzagentur","https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Frequenzen/SpezielleAnwendungen/CB-Funk/start.html"),("Vfg. 88/2026 im Amtsblatt 23/2026 (PDF)","https://www.bundesnetzagentur.de/DE/Allgemeines/Presse/Amtsblatt/Einzeldownloads/Amtsblatt_26_23.pdf?__blob=publicationFile&v=2"),("Kanäle und Regeln am Steuer, 12db.de","https://www.12db.de/cb-funk/"),("SWR messen, Cobra (englisch)","https://support.cobra.com/support/solutions/articles/47001184302-cb-swr"),("Werte zu Hügel und Wald: eigene Rechnung nach ITU-R P.526 und P.833","https://www.itu.int")])
-P['legal']=dict(title="Impressum und Datenschutz",desc="Impressum und Datenschutz.",body='''<div class="warn"><b>Entwurf</b>Vor dem Start vom Betreiber der Seite auszufüllen.</div><h2>Impressum</h2><p>Name:</p><p>Anschrift:</p><p>E-Mail:</p><h2>Datenschutz</h2><p>Die Seite soll auf GitHub Pages laufen. GitHub speichert dabei aus Sicherheitsgründen die IP-Adressen der Besucher. Schriften und Bilder kommen von der Seite selbst, es gibt keine Statistik, und wir setzen keine Cookies. Kommen Kommentare oder Affiliate-Links dazu, muss dieser Text noch einmal geprüft werden.</p>''',src=[])
+P['legal']=dict(title="Datenschutz",desc="Was diese Seite über dich speichert.",body='''<p>Diese Seite gehört zum YouTube-Kanal Dosenfleisch &amp; WLAN. Sie setzt keine Cookies, führt keine Statistik und lädt Schriften und Bilder von der eigenen Adresse.</p><p>Die Seiten liegen bei GitHub Pages. Rufst du eine auf, speichert GitHub aus Sicherheitsgründen deine IP-Adresse. Was damit passiert, steht in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p><p>Deine Antworten bei „Dose packen“ bleiben in deinem Browser. Links zu Shops, YouTube und anderen Seiten führen von hier weg, dort gelten deren eigene Regeln.</p>''',src=[])

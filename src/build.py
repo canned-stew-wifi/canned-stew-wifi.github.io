@@ -62,6 +62,8 @@ def page(m,k,link,A,docs):
     if AMAZON[l]: x=re.sub(rf'href="(https://{re.escape(AMAZON_HOST[l])}/[^"]*)"',lambda g:f'rel="sponsored nofollow" href="{g[1]}{"&amp;" if "?" in g[1] else "?"}tag={AMAZON[l]}"',x)
     return x.replace('ASSETS',A)
 # GitHub Pages
+SITE='https://canned-stew-wifi.github.io/'
+url=lambda l,k:SITE+('de/' if l=='de' else '')+('' if k=='home' else M[l].N['files'][k])
 S=R/'docs';shutil.rmtree(S,ignore_errors=True);shutil.copytree('src/assets',S/'assets');(S/'de').mkdir()
 (S/'.nojekyll').write_text('');(S/'assets/style.css').write_text(css.replace('ASSETS/',''));(S/'assets/site.js').write_text('{'+js+'}')
 for l,m in M.items():
@@ -69,7 +71,7 @@ for l,m in M.items():
     def link(L,k,l=l,up=up): return (up if L=='en' else ('de/' if l=='en' else ''))+M[L].N['files'][k]
     for k,p in m.P.items():
         t=p['title'] if k=='home' else p['title']+' | '+m.N['name']
-        d=f'<!DOCTYPE html><html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(t)}</title><meta name="description" content="{E(p["desc"])}"><meta name="robots" content="noindex"><link rel="alternate" hreflang="{m.N["other"]}" href="{link(m.N["other"],k)}"><link rel="icon" href="{up}assets/can-{l}.webp"><link rel="stylesheet" href="{up}assets/style.css"></head><body>{SPRITE if k=="kit" else ""}{page(m,k,link,up+"assets",True)}<script src="{up}assets/site.js"></script></body></html>'
+        d=f'<!DOCTYPE html><html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(t)}</title><meta name="description" content="{E(p["desc"])}"><link rel="canonical" href="{url(l,k)}"><link rel="alternate" hreflang="en" href="{url("en",k)}"><link rel="alternate" hreflang="de" href="{url("de",k)}"><meta property="og:title" content="{E(p["title"])}"><meta property="og:description" content="{E(p["desc"])}"><meta property="og:image" content="{SITE}assets/{p.get("img","can")}-{l}.webp"><link rel="icon" href="{up}assets/can-{l}.webp"><link rel="stylesheet" href="{up}assets/style.css"></head><body>{SPRITE if k=="kit" else ""}{page(m,k,link,up+"assets",True)}<script src="{up}assets/site.js"></script></body></html>'
         ((S/'de' if l=='de' else S)/m.N['files'][k]).write_text(d)
 # preview: one page, views by hash (#en-kit~home = kit with the first answer given)
 V=R/'preview';shutil.rmtree(V,ignore_errors=True);shutil.copytree('src/assets',V/'assets')

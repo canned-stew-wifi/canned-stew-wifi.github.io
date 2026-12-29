@@ -7,4 +7,4 @@ Two-language article website (English at the root, German in `de/`) for GitHub P
 - `src/settings.py` Amazon partner IDs for the US and Germany. Empty means no Amazon links and no notice
 - `python3 src/build.py` rebuilds `docs/` and a one-page `preview/` (not committed)
 
-Before launch: fill in the legal page, remove `noindex` in `build.py`, recheck prices, connect the comments.
+The German Impressum still has to be added by the site owner.
