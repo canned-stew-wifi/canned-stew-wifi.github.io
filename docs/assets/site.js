@@ -36,9 +36,8 @@ for(const d of document.querySelectorAll('dialog.find')){
 const seek=()=>{const d=[...document.querySelectorAll('dialog.find')].find(x=>!x.closest('[hidden]'));if(d&&d.showModal&&!d.open){d.showModal();const q=d.querySelector('input');q.focus();q.select()}};
 document.addEventListener('click',e=>{if(e.target.closest('[data-find]'))seek()});
 addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();seek()}});
-for(const f of document.querySelectorAll('.filters'))f.onclick=e=>{const b=e.target.closest('button');if(!b)return;
-  const go=()=>{f.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));f.parentNode.querySelectorAll('.card').forEach(c=>c.hidden=!!b.value&&c.dataset.t!==b.value)};
-  b.scrollIntoView({block:'nearest',inline:'center'});go()};
+// shop: the list of shelves follows you
+if(self.IntersectionObserver)for(const n of document.querySelectorAll('.aisle')){const L=[...n.querySelectorAll('a')],o=new IntersectionObserver(E=>{for(const e of E)if(e.isIntersecting)for(const a of L){const on=a.hash.endsWith(e.target.id);if(on){a.setAttribute('aria-current','true');if(n.scrollWidth>n.clientWidth)n.scrollTo({left:a.offsetLeft-20,behavior:'smooth'})}else a.removeAttribute('aria-current')}},{rootMargin:'-25% 0px -65%'});n.parentNode.querySelectorAll('.shelf').forEach(s=>o.observe(s))}
 for(const root of document.querySelectorAll('.kit')){
   const D=JSON.parse(root.querySelector('script').textContent),T=D.t,A={};let C=D.country;
   const panel=root.querySelector('.kpanel'),pile=root.querySelector('.pile'),label=root.querySelector('.klabel');

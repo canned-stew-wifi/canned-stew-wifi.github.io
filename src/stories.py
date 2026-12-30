@@ -3,7 +3,7 @@
 S = {}
 def add(k, topic, img, vid, en, de, src): S[k] = dict(topic=topic, img=img, vid=vid, en=en, de=de, src=src)
 
-add('tdeck','radio','deck',('',''),
+add('tdeck','radio','deck',('5qT7yMYWVho','N9ZneUXWr88'),
 en=('t-deck-max.html','“And where will you find a phone in the apocalypse?”',
 "A viewer caught us out with one question. The answer has real keys and an e-paper screen, and it doesn't need a phone.",
 "That was a comment under a video of ours about mesh radio. And he had us, because most of those little boxes can't send a word without a phone.",'''

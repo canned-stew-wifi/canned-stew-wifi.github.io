@@ -1,14 +1,15 @@
 D="December 29, 2026"
 N=dict(name="Canned Stew & Wi-Fi",lang="en",other="de",othername="Deutsch",
- files=dict(home='index.html',buy='buy.html',setup='setup.html',cb='cb-or-mesh.html',kit='pack-your-can.html',legal='contact.html'),
- nav=dict(home='Articles',kit='Pack your can',buy='What to buy',setup='Setup'),
+ files=dict(home='index.html',buy='buy.html',setup='setup.html',cb='cb-or-mesh.html',kit='pack-your-can.html',legal='contact.html',shop='shop.html'),
+ nav=dict(home='Articles',kit='Pack your can',shop='Shop',setup='Setup'),
  legaltitle="Contact and privacy",
  rights="Fonts: Russo One and Golos Text, SIL Open Font License.",
  channel=("YouTube","https://www.youtube.com/channel/UCsFHKSCe8_Hw2DI-HvwRMfQ"),
  next="Read next",watch="Watch the video",src="Sources",
  topics=dict(radio="Radio without a network",ready="When it all goes down",odd="Odd but true"),all="Everything",h1="The stories behind the videos, with everything that didn't fit in",read="Read it",
- tabs=dict(home='Stories',buy='Buy',find='Search',kit='Kit',setup='Setup'),find='What was the video about?',hint='T-Deck, OpenMANET, CB, battery',recent='Straight from the videos:',popular='People look for',none="Nothing on that yet. Maybe one of these helps:",err="The search didn't load. Try again when the connection is back.",close='Close',
- short=dict(manet='Video in the woods',cb='CB or mesh',cell='Wi-Fi and the tower',rugged='Rugged phone',tdeck='T-Deck Max',buy='Which radio to buy',setup='First setup',kit='Pack your can',hdd='What to download'),
+ tabs=dict(home='Stories',shop='Shop',find='Search',kit='Kit',setup='Setup'),find='What was the video about?',hint='T-Deck, OpenMANET, CB, battery',recent='Straight from the videos:',popular='People look for',none="Nothing on that yet. Maybe one of these helps:",err="The search didn't load. Try again when the connection is back.",close='Close',
+ tree=dict(tech='Electronics',live='Survival',odd='Odd but true'),twig=dict(first='Your first radio',mesh='Mesh networks',cb='CB and the rules',dev='Things with a screen',net='Networks without the internet',power='Power',load='Packed and downloaded',nav='Finding your way',time='Time',sky='Up there and on the air'),alltree='All articles, by branch',shopband=('The shop','Radios, power, water, food, boots, tools and first aid. Every shelf says what the things on it can\'t do.','Go to the shop'),
+ short=dict(shop='The shop',manet='Video in the woods',cb='CB or mesh',cell='Wi-Fi and the tower',rugged='Rugged phone',tdeck='T-Deck Max',buy='Which radio to buy',setup='First setup',kit='Pack your can',hdd='What to download'),
  gear='The gear from this story',tobuy='Where to buy',mins='{} min read',jump='Jump to',
  kit=("What goes in your can?","Four questions, and you get a kit with prices, shops, and an honest list of what it can't do."))
 ASK='''<section class="ask"><div class="wrap"><h2>Your turn</h2><p>Think we got it wrong, or did we leave out the best part? Say so. And if your radio won't talk, write down which board you have, which country you're in and what the screen says.</p><p><a class="btn" href="https://www.youtube.com/channel/UCsFHKSCe8_Hw2DI-HvwRMfQ">Write a comment on YouTube</a></p></div></section>'''

@@ -1,15 +1,16 @@
 from en import LAB_EN
 D="29. Dezember 2026"
 N=dict(name="Dosenfleisch & WLAN",lang="de",other="en",othername="English",
- files=dict(home='index.html',buy='kaufen.html',setup='einrichten.html',cb='cb-oder-mesh.html',kit='dose-packen.html',legal='kontakt.html'),
- nav=dict(home='Artikel',kit='Dose packen',buy='Was kaufen',setup='Einrichten'),
+ files=dict(home='index.html',buy='kaufen.html',setup='einrichten.html',cb='cb-oder-mesh.html',kit='dose-packen.html',legal='kontakt.html',shop='shop.html'),
+ nav=dict(home='Artikel',kit='Dose packen',shop='Laden',setup='Einrichten'),
  legaltitle="Kontakt und Datenschutz",
  rights="Schriften: Russo One und Golos Text, SIL Open Font License.",
  channel=("YouTube","https://www.youtube.com/channel/UCnDgzGyirsyItuSzji0d_sQ"),
  next="Lies weiter",watch="Zum Video",src="Quellen",
  topics=dict(radio="Funk ohne Netz",ready="Wenn alles ausfällt",odd="Seltsam, aber wahr"),all="Alles",h1="Die Geschichten hinter den Videos, mit allem, was nicht reingepasst hat",read="Lesen",
- tabs=dict(home='Artikel',buy='Kaufen',find='Suche',kit='Dose',setup='Einrichten'),find='Worum ging es im Video?',hint='T-Deck, OpenMANET, CB, Akku',recent='Direkt aus den Videos:',popular='Oft gesucht',none="Dazu gibt es noch nichts. Vielleicht hilft dir das hier:",err="Die Suche lädt gerade nicht. Versuch es noch mal, wenn du wieder Netz hast.",close='Schließen',
- short=dict(manet='Video im Wald',cb='CB oder Mesh',cell='WLAN und Funkmast',rugged='Outdoor-Handy',tdeck='T-Deck Max',buy='Welches Gerät kaufen',setup='Erste Einrichtung',kit='Dose packen',hdd='Was runterladen'),
+ tabs=dict(home='Artikel',shop='Laden',find='Suche',kit='Dose',setup='Einrichten'),find='Worum ging es im Video?',hint='T-Deck, OpenMANET, CB, Akku',recent='Direkt aus den Videos:',popular='Oft gesucht',none="Dazu gibt es noch nichts. Vielleicht hilft dir das hier:",err="Die Suche lädt gerade nicht. Versuch es noch mal, wenn du wieder Netz hast.",close='Schließen',
+ tree=dict(tech='Elektronik',live='Überleben',odd='Seltsam, aber wahr'),twig=dict(first='Dein erstes Funkgerät',mesh='Mesh-Netze',cb='CB und die Regeln',dev='Geräte mit Display',net='Netze ohne Internet',power='Strom',load='Gepackt und runtergeladen',nav='Den Weg finden',time='Zeit',sky='Da oben und im Äther'),alltree='Alle Artikel, nach Ästen sortiert',shopband=('Der Laden','Funk, Strom, Wasser, Essen, Schuhe, Werkzeug und Erste Hilfe. An jedem Regal steht auch, was die Sachen nicht können.','Zum Laden'),
+ short=dict(shop='Der Laden',manet='Video im Wald',cb='CB oder Mesh',cell='WLAN und Funkmast',rugged='Outdoor-Handy',tdeck='T-Deck Max',buy='Welches Gerät kaufen',setup='Erste Einrichtung',kit='Dose packen',hdd='Was runterladen'),
  gear='Die Technik aus dieser Geschichte',tobuy='Wo kaufen',mins='{} Min. Lesezeit',jump='Direkt zu',
  kit=("Was kommt in deine Dose?","Vier Fragen, und du bekommst eine Ausrüstung mit Preisen, Shops und einer ehrlichen Liste, was sie nicht kann."))
 ASK='''<section class="ask"><div class="wrap"><h2>Jetzt du</h2><p>Siehst du das anders, oder haben wir das Beste vergessen? Schreib es. Und wenn dein Funkgerät schweigt: welches Gerät, welches Land, und was steht auf dem Display?</p><p><a class="btn" href="https://www.youtube.com/channel/UCnDgzGyirsyItuSzji0d_sQ">Auf YouTube kommentieren</a></p></div></section>'''
