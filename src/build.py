@@ -14,7 +14,7 @@ FEED=['tdeck','ask','gps','power','cb','hdd','week','law','mesh','orbit','rugged
 TOPIC=dict(cb='radio',setup='radio',buy='radio')
 TEASE=dict(en=dict(cb='A truck, a hill, a cabin and a city block each give a different answer.',setup='Antenna, firmware, region, preset. Miss the last one and your node sits in silence.',buy='One that works out of the packet, one for people who like to tinker, and one that needs no phone.'),
  de=dict(cb='Lkw, Hügel, Wochenendhaus und Häuserblock geben jeweils eine andere Antwort.',setup='Antenne, Firmware, Region, Preset. Vergisst du das Letzte, sitzt dein Knoten in der Stille.',buy='Eins, das sofort läuft, eins zum Basteln und eins, das gar kein Handy braucht.'))
-VID=dict(cb=('nsl851jIYT0','sjsfmvMl3FM'))
+VID=dict(cb=('nsl851jIYT0','G0GwdYttKcw'))
 for k,v in ST.items():
     TOPIC[k]=v['topic'];VID[k]=v['vid']
     for i,l in enumerate(M):
@@ -43,8 +43,8 @@ def shop(g):
     o='. '.join(y[0].upper()+y[1:] for y in (z.strip(' ,.') for z in ([t[:p.start()],t[p.end():]] if p else [t])) if y)
     return f'<li>{a.replace("<a ","<a class=az ") if "amazon." in a else a}<span>{n}</span>{f"<b>{p[0]}</b>" if p else ""}</a>{f"<small>{o}</small>" if o else ""}</li>'
 # gear box under an article, from the same shops and prices as the kit
-GEAR=dict(tdeck=['deck'],mesh=['card','board'],core=['board'],ret=['board'],manet=['halow'],battery=['card','solar'],hdd=['rug','hdd'],cb=['cb','whip'],ask=['card'],power=['card','solar','bank'],setup=['card','board'],fido=['bridge'])
-GN=dict(bank=dict(en='Power bank',de='Powerbank'),bridge=dict(en='Wi-Fi bridge, two boxes',de='WLAN-Brücke, zwei Kästen'),ht={},hdd=dict(en='2 TB external drive',de='Externe Festplatte, 2 TB'),rug=dict(en='Rugged: ADATA HD710 Pro, 2 TB',de='Robust: ADATA HD710 Pro, 2 TB'))
+GEAR=dict(tdeck=['max','pro','deck'],mesh=['card','board'],core=['board'],ret=['board'],manet=['halow'],battery=['card','solar'],hdd=['rug','hdd'],cb=['cb','whip'],ask=['card'],power=['card','solar','bank'],setup=['card','board'],fido=['bridge'])
+GN=dict(max=dict(en='LilyGO T-Deck Max',de='LilyGO T-Deck Max'),pro=dict(en='LilyGO T-Deck Pro, with Meshtastic, no 4G',de='LilyGO T-Deck Pro, mit Meshtastic, ohne 4G'),bank=dict(en='Power bank',de='Powerbank'),bridge=dict(en='Wi-Fi bridge, two boxes',de='WLAN-Brücke, zwei Kästen'),ht={},hdd=dict(en='2 TB external drive',de='Externe Festplatte, 2 TB'),rug=dict(en='Rugged: ADATA HD710 Pro, 2 TB',de='Robust: ADATA HD710 Pro, 2 TB'))
 def gear(m,k):
     N=m.N;l=N['lang'];T=kit.T[l];c='us' if l=='en' else 'de';o=''
     pr=lambda p:f'${p:,.2f}'.replace('.00','') if c=='us' else (f'{p:.2f}'.replace('.',',')+' €').replace(',00','')

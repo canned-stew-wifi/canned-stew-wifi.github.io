@@ -9,6 +9,7 @@ ITEMS = {
   'ht': dict(p=60, n='Retevis RT22', u='https://poweroutage.us/storm-prep/best-walkie-talkies-emergency', s='PowerOutage.us', x='pack4'),
   'cb': dict(p=79.99, n='Uniden Pro 510 XL', u='https://www.rightchannelradios.com/products/uniden-bearcat-pro-510xl-cb-radio', s='Right Channel Radios'),
   'whip': dict(p=119.95, n='K40 magnet-mount antenna', u='https://rightchannelradios.com/products/k40-cb-antenna-58-magnet-mount', s='Right Channel Radios'),
+  'max': dict(p=109.87, n='LilyGO T-Deck Max', u='https://lilygo.cc/en-us/products/t-deck-max', s='LilyGO', x='out'),
   'rug': dict(p=177.51, n='ADATA HD710 Pro', u='https://www.newegg.com/adata-model-ahd710p-2tu31-cbk-2tb/p/N82E16822211160', s='Newegg', x='mkt'),
   'hdd': dict(p=143.99, n='2 TB external drive', u='https://www.bhphotovideo.com/c/product/1322074-REG/wd_wdbu6y0020bbk_wesn_2tb_elements_portable_hard.html', s='B&H'),
   'halow': dict(p=129, n='HaLowLink 2', u='https://www.mouser.com/ProductDetail/Morse-Micro/MM-HL2-EXT-A-US?qs=6avfeC6zeS5LQxMKRgqmDQ%3D%3D', s='Mouser', first=1, alt=['ameriDroid: Heltec HaLow Dongle V2', 'https://ameridroid.com/products/wi-fi-halow-dongle-v2-802-11ah-long-range-wireless-network-bridge', 81.95]),

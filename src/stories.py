@@ -8,22 +8,30 @@ en=('t-deck-max.html','“And where will you find a phone in the apocalypse?”'
 "A viewer caught us out with one question. The answer has real keys and an e-paper screen, and it doesn't need a phone.",
 "That was a comment under a video of ours about mesh radio. And he had us, because most of those little boxes can't send a word without a phone.",'''
 <p>So here's the one that can. The LilyGO T-Deck Max has a keyboard like an old BlackBerry and a screen like an e-reader, with a LoRa radio inside. You type “I'm alive”, press send, and it goes out over the air by itself. No SIM card and no phone.</p>
+<p>What goes out sounds like a whistle sliding up the scale. That's LoRa. The radio listens for the slide, not for loudness, so it can still pick your message out when it's quieter than the hiss around it. If your friend is too far off, somebody else's box on a roof or a hill picks it up and passes it on, and the next one does the same. How far that gets you depends on who has put up what near you. We haven't found a proper range test of the Max yet, so we won't promise you miles.</p>
 <p>The e-paper is the best part. It only uses power while the picture changes, so a finished page just sits there, readable in full sun. The price for that is speed: a new screen takes almost a second.</p>
 <h2>Now the letdowns</h2>
 <p>The battery is small, 1,400 mAh. There's a 4G modem in there too, and as long as it's on, the processor never properly sleeps, so in the woods you turn it off first. In the US you won't miss it much anyway: it doesn't work on T-Mobile and barely works on AT&amp;T.</p>
 <p>Then there's the antenna. You can screw on a big one, but out of the box the radio uses the small one inside. Until you switch it in the settings, the big one is decoration.</p>
-<p>And it speaks MeshCore, through a firmware called Meck. Meshtastic for the Max is still being worked on, so if your friends are on Meshtastic, look at the T-Deck Pro or the <a href="@buy">T-Deck Plus</a>.</p>
+<p>And it speaks MeshCore, through a firmware called Meck. Meshtastic for the Max is still being worked on, so if your friends are on Meshtastic, look at the T-Deck Pro, which looks almost the same, or the <a href="@buy~deck">T-Deck Plus</a>. The two networks can't hear each other, and <a href="@core">that's a story of its own</a>.</p>
+<h2>So do you buy one?</h2>
+<p>LilyGO asks $109.87, and on December 30 it was sold out there in every version. In the US get the 915 MHz one. The band is built into the hardware, no update changes it later, and a cheaper listing for 868 is no bargain.</p>
+<p>If this is your first radio and you just want it to work, take something simpler and keep the Max for when you know you like this. <a href="@buy">These three</a> are easier to live with.</p>
 <p>“It's a pager!” people write. Well, yes. Except there's no phone company behind it, and you can write back.</p>'''),
 de=('t-deck-max.html','„Und wo kriegst du in der Apokalypse ein Handy her?“',
 "Ein Zuschauer hat uns mit einer Frage erwischt. Die Antwort hat echte Tasten und ein Display aus E-Paper, und ein Handy braucht sie nicht.",
 "Das stand unter einem unserer Videos über Mesh-Funk. Und er hatte recht, denn die meisten dieser Kästchen kriegen ohne Handy kein Wort raus.",'''
 <p>Also, hier ist eins, das es kann. Der LilyGO T-Deck Max hat eine Tastatur wie ein alter BlackBerry, ein Display wie ein E-Reader und innen LoRa-Funk. Du tippst „Ich lebe noch“, drückst auf Senden, und das geht ganz allein in die Luft. Ohne SIM-Karte und ohne Handy.</p>
+<p>Was da rausgeht, klingt wie ein Pfiff, der die Tonleiter hochrutscht. Das ist LoRa. Der Empfänger achtet auf das Rutschen und nicht auf die Lautstärke, deshalb fischt er deine Nachricht noch heraus, wenn sie leiser ist als das Rauschen ringsum. Ist dein Freund zu weit weg, fängt ein fremdes Kästchen auf einem Dach oder Hügel sie auf und gibt sie weiter, und das nächste macht dasselbe. Wie weit du damit kommst, hängt davon ab, was bei dir in der Gegend steht. Einen ordentlichen Reichweitentest vom Max haben wir noch nicht gefunden, also versprechen wir dir keine Kilometer.</p>
 <p>Das E-Paper ist das Schönste daran. Strom braucht es nur, solange sich das Bild ändert. Eine fertige Seite steht einfach da, auch in der prallen Sonne lesbar. Dafür ist es langsam: Ein neues Bild dauert fast eine Sekunde.</p>
 <h2>Und jetzt der Ärger</h2>
 <p>Der Akku ist klein, 1400 mAh. Drin steckt auch ein 4G-Modem, und solange das läuft, kommt der Prozessor nie richtig zur Ruhe. Im Wald schaltest du es also als Erstes aus.</p>
 <p>Dann die Antenne. Eine große kannst du anschrauben, aber ab Werk funkt das Gerät über die kleine innen. Bis du das in den Einstellungen umstellst, ist die große nur Deko.</p>
 <p>Ä, Ö und Ü fehlen auf den Tasten. Aus der „Hütte“ macht das Display je nach Schrift eine „Hutte“. Mit Noto Sans werden Umlaute richtig angezeigt, beim Tippen bleibt dir das gute alte „ue“ aus SMS-Zeiten.</p>
-<p>Und er spricht MeshCore, über die Firmware Meck. An Meshtastic für den Max wird noch gebaut. Sind deine Freunde dort, schau dir den T-Deck Pro oder den <a href="@buy">T-Deck Plus</a> an.</p>
+<p>Und er spricht MeshCore, über die Firmware Meck. An Meshtastic für den Max wird noch gebaut. Sind deine Freunde dort, schau dir den T-Deck Pro an, der fast genauso aussieht, oder den <a href="@buy~deck">T-Deck Plus</a>. Die beiden Netze hören sich nämlich nicht, und <a href="@core">das ist eine eigene Geschichte</a>.</p>
+<h2>Kaufen oder nicht?</h2>
+<p>LilyGO verlangt 109,87 Dollar, und am 30. Dezember war er dort in jeder Ausführung ausverkauft, auch im deutschen Lager. Nimm hier die Version mit 868 MHz. Das Band steckt in der Hardware, kein Update ändert es später, und ein billigeres Angebot mit 915 ist kein Schnäppchen.</p>
+<p>Ist es dein erstes Funkgerät und soll es einfach laufen, nimm etwas Leichteres und heb dir den Max auf, bis du weißt, dass dir das Spaß macht. <a href="@buy">Diese drei</a> sind unkomplizierter.</p>
 <p>„Das ist doch ein Pager!“, schreiben die Leute. Ja, stimmt. Nur ohne Anbieter dahinter, und du kannst zurückschreiben.</p>'''),
 src=[('LilyGO T-Deck Max, maker\'s page','LilyGO T-Deck Max, Seite des Herstellers (englisch)','https://lilygo.cc/en-us/products/t-deck-max'),('Meck firmware','Firmware Meck (englisch)','https://github.com/pelgraine/Meck'),('Meshtastic for the Max, work in progress','Meshtastic für den Max, in Arbeit (englisch)','https://github.com/meshtastic/firmware/pull/12632')])
 
@@ -92,7 +100,7 @@ de=('reticulum.html','Das Netz, dem egal ist, worüber es läuft',
 <p>Ohne Handy oder Computer macht die Platine gar nichts. Mit dem Meshtastic nebenan redet sie nicht. In der Stadt schafft LoRa ein paar Kilometer. Und auf Amateurfunkfrequenzen brauchst du in Deutschland eine Zulassung mit Rufzeichen, und Verschlüsseln ist dort verboten. Genau das macht Reticulum aber von Haus aus. Fang also mit LoRa an, da hast du beide Probleme nicht.</p>'''),
 src=[('Reticulum manual','Handbuch von Reticulum (englisch)','https://reticulum.network/manual/'),('AIOC cable','AIOC-Kabel (englisch)','https://na6d.com/products/aioc-ham-radio-all-in-one-cable'),('Ham rules on encryption, 47 CFR 97.113','Verschlüsselung im Amateurfunk, AFuV § 16',{'en':'https://www.law.cornell.edu/cfr/text/47/97.113','de':'https://www.gesetze-im-internet.de/afuv_2005/__16.html'})])
 
-add('manet','radio','manet',('','hRRF2EsFZKU'),
+add('manet','radio','manet',('Kzj_-uXLfRc','hRRF2EsFZKU'),
 en=('openmanet.html','Live video in the woods, and no tower for miles',
 "Wi-Fi HaLow carries a camera picture 2,000 feet through the trees. Here's what it takes, and where it ends.",
 "Somebody is lost in the woods and twenty people are looking. A text every few minutes won't cut it. They need a map with everyone on it, a voice, and a picture from the camera on the other side of the hill.",'''
