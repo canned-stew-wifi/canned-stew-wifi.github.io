@@ -68,7 +68,7 @@ def gear(m,k):
         az=''.join(row(t,u,'',' class="az"'+(' rel="sponsored nofollow"' if ad else ''))+'</li>' for t,u,ad in z)
         n=GN.get(i,{}).get(l) or T['item'].get(i) or store.T[l]['item'].get(i,[''])[0] if not(c=='de' and i in T['itemde']) else T['itemde'][i]
         o+=f'<div><h3>{n or d["n"]}</h3><ul class="shops">{s+az if d and d.get("first") else az+s}</ul></div>'
-    return o and f'<section class="gear" id="~shop"><h2>{N["gear"]}</h2><div class="gl">{o}</div><p class="note">{f'{T["ship"][0].upper()+T["ship"][1:]}, {m.D}. {PRICE[l]}' if '<b>' in o else ''}{BANDS[l] if set(GEAR[k])-{'rug','hdd','bank'} else ''}</p></section>'
+    return o and f'<section class="gear" id="~shop"><h2>{N["gear"]}</h2><div class="gl">{o}</div><p class="note">{f'{T["ship"][0].upper()+T["ship"][1:]}, {m.D.replace('29','30') if 'max' in GEAR[k] and l=='en' else m.D}. {PRICE[l]}' if '<b>' in o else ''}{BANDS[l] if set(GEAR[k])-{'rug','hdd','bank'} else ''}</p></section>'
 DIM=lambda i:Image.open(f'src/assets/{i}.webp').size
 def pic(i,l,sizes,x='loading="lazy"'):
     w,h=DIM(f'{i}-{l}');return f'<img src="ASSETS/{i}-{l}.webp" srcset="ASSETS/{i}-{l}-s.webp 480w, ASSETS/{i}-{l}.webp {w}w" sizes="{sizes}" width="{w}" height="{h}" alt="" {x}>'
