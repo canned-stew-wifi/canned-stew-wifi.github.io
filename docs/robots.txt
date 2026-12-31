@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://canned-stew-wifi.github.io/sitemap.xml

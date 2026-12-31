@@ -1,15 +1,15 @@
-# "Pack your can": items, prices, texts. Rules live in kit.js. Prices checked 29.12.2026.
+# "Pack your can": items, prices, texts. Rules live in kit.js. Prices checked 29.-31.12.2026.
 # Amazon links come from settings.py.
 ITEMS = {
  'us': {
   'board': dict(p=25.95, n='Heltec V4', u='https://ameridroid.com/products/heltec-wifi-lora-32-v4-3-esp32-s3-sx1262-lora-node-oled-915-mhz', s='ameriDroid'),
   'card': dict(p=39.90, n='SenseCAP T1000-E', u='https://www.seeedstudio.com/SenseCAP-Card-Tracker-T1000-E-for-Meshtastic-p-5913.html', s='Seeed Studio'),
-  'deck': dict(p=77.16, n='LilyGO T-Deck Plus, 915 MHz', u='https://lilygo.cc/en-us/products/t-deck-plus-meshtastic', s='LilyGO', x='out'),
+  'deck': dict(p=114.95, n='LilyGO T-Deck Plus, 915 MHz', u='https://ameridroid.com/products/lilygo-t-deck-plus', s='ameriDroid', x='pre'),
   'solar': dict(p=94.78, n='SenseCAP Solar Node P1-Pro', u='https://www.robotshop.com/products/sensecap-solar-node-p1-pro-for-meshtastic-w-gps-battery', s='RobotShop'),
   'ht': dict(p=60, n='Retevis RT22', u='https://poweroutage.us/storm-prep/best-walkie-talkies-emergency', s='PowerOutage.us', x='pack4'),
   'cb': dict(p=79.99, n='Uniden Pro 510 XL', u='https://www.rightchannelradios.com/products/uniden-bearcat-pro-510xl-cb-radio', s='Right Channel Radios'),
-  'whip': dict(p=119.95, n='K40 magnet-mount antenna', u='https://rightchannelradios.com/products/k40-cb-antenna-58-magnet-mount', s='Right Channel Radios'),
-  'max': dict(p=109.87, n='LilyGO T-Deck Max', u='https://lilygo.cc/en-us/products/t-deck-max', s='LilyGO', x='out'),
+  'whip': dict(p=36.95, n='K30 magnet-mount antenna', u='https://www.walcottradio.com/k30-magnet-mount-cb-antenna-p-769.html', s='Walcott Radio: K30'),
+  'max': dict(p=149.95, n='LilyGO T-Deck Max', u='https://ameridroid.com/products/t-deck-max', s='ameriDroid', x='low'),
   'rug': dict(p=177.51, n='ADATA HD710 Pro', u='https://www.newegg.com/adata-model-ahd710p-2tu31-cbk-2tb/p/N82E16822211160', s='Newegg', x='mkt'),
   'hdd': dict(p=143.99, n='2 TB external drive', u='https://www.bhphotovideo.com/c/product/1322074-REG/wd_wdbu6y0020bbk_wesn_2tb_elements_portable_hard.html', s='B&H'),
   'halow': dict(p=129, n='HaLowLink 2', u='https://www.mouser.com/ProductDetail/Morse-Micro/MM-HL2-EXT-A-US?qs=6avfeC6zeS5LQxMKRgqmDQ%3D%3D', s='Mouser', first=1, alt=['ameriDroid: Heltec HaLow Dongle V2', 'https://ameridroid.com/products/wi-fi-halow-dongle-v2-802-11ah-long-range-wireless-network-bridge', 81.95]),
@@ -18,11 +18,11 @@ ITEMS = {
   'board': dict(p=30.90, n='Heltec V4', u='https://hexaspot.com/products/heltec-wifi-lora-32-v4', s='Hexaspot'),
   'card': dict(p=49.90, n='SenseCAP T1000-E', u='https://www.berrybase.de/seeed-sensecap-card-tracker-t1000-e-fuer-meshtastic-lora-863-928-mhz-bluetooth-v5.1-ip65-700-mah', s='BerryBase'),
   'deck': dict(p=98.95, n='LilyGO T-Deck Plus, 868 MHz', u='https://openelab.de/products/lilygo-t-deck-plus', s='OpenELAB', x='pre'),
-  'solar': dict(p=129.90, n='SenseCAP Solar Node P1-Pro', u='https://preisvergleich.heise.de/seeed-technology-sensecap-solar-node-p1-pro-for-meshtastic-a3584689.html', s='BerryBase, heise', x='dec13'),
+  'solar': dict(p=129.90, n='SenseCAP Solar Node P1-Pro', u='https://www.berrybase.de/es/seeed-solar-node-p1-pro-lora-outdoor-repeater-gps-akku-868-930mhz-xiao-nrf52840-5w-solar', s='BerryBase'),
   'ht': dict(p=28.99, n='Motorola T42', u='https://preisvergleich.check24.de/ul/pmr-funkgeraete/', s='check24', x='pack2'),
-  'cb': dict(p=59.90, n='Albrecht AE 6110', u='https://geizhals.de/albrecht-ae6110-a1377085.html', s='Geizhals'),
+  'cb': dict(p=64.63, n='Albrecht AE 6110', u='https://geizhals.de/albrecht-ae6110-a1377085.html', s='Geizhals'),
   'whip': dict(p=46.99, n='Albrecht ML-145', u='https://geizhals.de/albrecht-ml-145-mit-magnetfuss-6305-a1975686.html', s='Geizhals'),
-  'rug': dict(p=150.04, n='ADATA HD710 Pro', u='https://geizhals.de/adata-hd710-pro-schwarz-2tb-ahd710p-2tu31-cbk-a1702480.html', s='Geizhals', x='slow'),
+  'rug': dict(p=147.15, n='ADATA HD710 Pro', u='https://geizhals.de/adata-hd710-pro-schwarz-2tb-ahd710p-2tu31-cbk-a1702480.html', s='Geizhals', x='slow'),
   'hdd': dict(p=129, n='2 TB', u='https://www.ebay.de/p/22033848358', s='eBay', x='about'),
  }}
 T = {}
@@ -30,7 +30,7 @@ T['en'] = dict(
  step='Question {a} of {b}', back='Take it out again', again='Empty the can', share='Send this can to a friend', copied='Link copied', where='Shops in', us='USA', de='Germany', each='each', free='free', total='Total', ship='before shipping', change='Poured too much in? Change an answer:', serves='Serves', contains='Ingredients', nope='Does not contain', why='Why this', tip='How to serve', read='Read the label closer', done='Your can is packed',
  item=dict(laptop='an old laptop you already have, with BinktermPHP', kiwix='Kiwix and an offline Wikipedia', hdd='2 TB external drive', rug='Rugged drive ADATA HD710 Pro, 2 TB', whip='K40 magnet-mount antenna'),
  itemde=dict(whip='Albrecht ML-145 magnet-mount antenna', ht='Motorola T42 walkie-talkies'),
- x=dict(mkt='from a marketplace seller, ships from Canada', slow='took 10 to 12 days when we checked', out='sold out when we checked', pre='pre-order when we checked', pack4='pack of four, approximate price', pack2='pair, lowest price', about='typical price', dec13='price from December 13'),
+ x=dict(mkt='from a marketplace seller, ships from Canada', slow='took 6 to 8 working days when we checked', out='sold out when we checked', pre='pre-order when we checked', pack4='pack of four, approximate price', pack2='pair, lowest price', about='typical price', low='only a few left when we checked'),
  q=dict(
   why=['What are you cooking for?', dict(home=['A blackout','The lights are out, and a few hours later the towers go too.'], hike=['The woods','A few days with friends where the phone shows nothing.'], road=['The road','Two cars, or one car and a lot of highway.'], town=['The neighbors','A street, a farm, a few cabins that want to stay in touch.'], play=['No reason','Nothing is wrong. I just like radios.'])],
   what=['What has to get through?', dict(text=['A few words','“I\'m alive. Where are you?”'], voice=['A voice','Press a button and talk.'], files=['Everything','Books, maps, movies, maybe a camera.'])],
@@ -66,7 +66,7 @@ T['de'] = dict(
  step='Frage {a} von {b}', back='Wieder rausnehmen', again='Dose ausleeren', share='Dose an Freunde schicken', copied='Link kopiert', where='Shops in', us='USA', de='Deutschland', each='je', free='kostenlos', total='Zusammen', ship='ohne Versand', change='Doch anders? Ändere eine Antwort:', serves='Portionen', contains='Zutaten', nope='Nicht enthalten', why='Warum genau das', tip='Zubereitung', read='Etikett genauer lesen', done='Deine Dose ist gepackt',
  item=dict(laptop='ein alter Laptop, den du schon hast, mit BinktermPHP', kiwix='Kiwix und eine Wikipedia zum Mitnehmen', hdd='Externe Festplatte, 2 TB', rug='Robuste Festplatte ADATA HD710 Pro, 2 TB', whip='K40-Magnetfußantenne'),
  itemde=dict(whip='Magnetfußantenne Albrecht ML-145', ht='Funkgeräte Motorola T42'),
- x=dict(mkt='von einem Marktplatzhändler, Versand aus Kanada', slow='Lieferzeit zuletzt 10 bis 12 Tage', out='war ausverkauft, als wir nachsahen', pre='zuletzt nur Vorbestellung', pack4='Viererpack, ungefährer Preis', pack2='Zweierset, günstigster Preis', about='üblicher Preis', dec13='Preis vom 13. Dezember'),
+ x=dict(mkt='von einem Marktplatzhändler, Versand aus Kanada', slow='Lieferzeit zuletzt 6 bis 8 Werktage', out='war ausverkauft, als wir nachsahen', pre='zuletzt nur Vorbestellung', pack4='Viererpack, ungefährer Preis', pack2='Zweierset, günstigster Preis', about='üblicher Preis', low='zuletzt nur noch wenige da'),
  q=dict(
   why=['Wofür kochst du?', dict(home=['Stromausfall','Das Licht ist weg, und ein paar Stunden später auch die Funkmasten.'], hike=['Den Wald','Ein paar Tage mit Freunden, und das Handy zeigt nichts an.'], road=['Die Straße','Zwei Autos, oder eins und sehr viel Autobahn.'], town=['Die Nachbarn','Eine Straße, ein Hof, ein paar Wochenendhäuser, die sich erreichen wollen.'], play=['Einfach so','Es ist gar nichts los. Ich mag Funk.'])],
   what=['Was soll ankommen?', dict(text=['Ein paar Worte','„Ich lebe noch. Wo bist du?“'], voice=['Eine Stimme','Knopf drücken und reden.'], files=['Alles','Bücher, Karten, Filme, vielleicht eine Kamera.'])],

@@ -1,4 +1,6 @@
-# Amazon. Rules: link straight to the product page, never type in Amazon prices or stock by hand, mark partner links as ads.
+# Amazon. Rules: link straight to the product page, never type in Amazon prices or stock by hand, tell people about the commission.
+# No "(ad)" on the buttons (the owner's call, December 31, 2026). Instead: DISC right above the links, always in view on the shop page.
+# German law wants the word Anzeige at the link or an asterisk with the explanation in plain sight, so German labels keep a "*".
 # EU links carry the German partner ID. German pages show only these.
 # US links carry the American one: an ID only counts in the program of its own store.
 TAG_EU = 'dosenfleischw-21'
@@ -30,16 +32,23 @@ def links(l, k):
     """[(label, address, is it a partner link)] for item k on the pages in language l"""
     eu = [(EU[k], TAG_EU)] if k in EU else []
     if l == 'de':
-        return [('Amazon (Anzeige)', f'https://www.amazon.de/dp/{a}?tag={t}', 1) for a, t in eu]
-    o = [(f'Amazon Europe{NOTE_EU.get(k, "")} (ad)', f'https://www.amazon.de/dp/{a}?tag={t}', 1) for a, t in eu]
+        return [('Amazon*', f'https://www.amazon.de/dp/{a}?tag={t}', 1) for a, t in eu]
+    o = [(f'Amazon Europe{NOTE_EU.get(k, "")}', f'https://www.amazon.de/dp/{a}?tag={t}', 1) for a, t in eu]
     if k in US:
-        o.insert(0, (f'Amazon US{NOTE_US.get(k, "")}' + (' (ad)' if TAG_US else ''), f'https://www.amazon.com/dp/{US[k]}' + (f'?tag={TAG_US}' if TAG_US else ''), 1 if TAG_US else 0))
+        o.insert(0, (f'Amazon US{NOTE_US.get(k, "")}', f'https://www.amazon.com/dp/{US[k]}' + (f'?tag={TAG_US}' if TAG_US else ''), 1 if TAG_US else 0))
     return o
 
 NOTICE = {
-    'en': 'As an Amazon Associate I earn from qualifying purchases. Links marked “ad” are affiliate links: if you buy something through one, I get a commission, and the price stays the same for you.',
-    'de': 'Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Links mit dem Zusatz „Anzeige“ sind Partnerlinks: Kaufst du darüber etwas, bekomme ich eine Provision, und für dich bleibt der Preis gleich.',
+    'en': 'As an Amazon Associate I earn from qualifying purchases. The links to Amazon are affiliate links: if you buy something through one, I get a commission, and the price stays the same for you.',
+    'de': 'Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Links mit Sternchen sind Anzeigen, also Partnerlinks: Kaufst du darüber etwas, bekomme ich eine Provision, und für dich bleibt der Preis gleich.',
 }
+# The line above the Amazon links. Never without it.
+DISC = {
+    'en': 'If you buy through our Amazon links, we get a commission. You pay the same price.',
+    'de': '* Anzeige. Kaufst du über unsere Amazon-Links, bekommen wir eine Provision. Du zahlst denselben Preis.',
+}
+# The short one that stays on screen in the shop
+DISCS = {'en': 'We get a commission from Amazon', 'de': '* Anzeige: Amazon zahlt uns Provision'}
 PRICE = {
     'en': 'The prices are from the shops named here, not from Amazon.',
     'de': 'Die Preise stammen von den genannten Shops, nicht von Amazon.',

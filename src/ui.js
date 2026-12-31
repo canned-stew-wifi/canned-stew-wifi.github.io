@@ -25,3 +25,9 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-find]'))seek()}
 addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();seek()}});
 // shop: the list of shelves follows you
 if(self.IntersectionObserver)for(const n of document.querySelectorAll('.aisle')){const L=[...n.querySelectorAll('a')],o=new IntersectionObserver(E=>{for(const e of E)if(e.isIntersecting)for(const a of L){const on=a.hash.endsWith(e.target.id);if(on){a.setAttribute('aria-current','true');if(n.scrollWidth>n.clientWidth)n.scrollTo({left:a.offsetLeft-20,behavior:'smooth'})}else a.removeAttribute('aria-current')}},{rootMargin:'-25% 0px -65%'});n.parentNode.querySelectorAll('.shelf').forEach(s=>o.observe(s))}
+
+// goods walking past: stops under a finger, a mouse or the keyboard, and can be swiped
+for(const b of document.querySelectorAll('.belt')){if(matchMedia('(prefers-reduced-motion:reduce)').matches){b.lastElementChild.remove();continue}
+  let x=0,last=0,rest=0,hold=false;const h=v=>()=>{hold=v;if(!v)rest=performance.now()+1500};
+  b.addEventListener('pointerenter',h(true));b.addEventListener('pointerleave',h(false));b.addEventListener('focusin',h(true));b.addEventListener('focusout',h(false));b.addEventListener('touchstart',h(true),{passive:true});b.addEventListener('touchend',h(false));b.addEventListener('touchcancel',h(false));
+  const f=t=>{const w=b.firstElementChild.offsetWidth,d=Math.min(60,t-last);last=t;if(Math.abs(b.scrollLeft-x)>2)x=b.scrollLeft;if(w&&!hold&&t>rest)x+=d*.035;if(w&&x>=w)x-=w;if(Math.abs(b.scrollLeft-x)>=.5)b.scrollLeft=x;requestAnimationFrame(f)};requestAnimationFrame(f)}

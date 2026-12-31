@@ -37,6 +37,7 @@ for(const root of document.querySelectorAll('.kit')){
     put([prop[A.why],...Object.keys(items)]);
     const L=el('div','klist'),h=el('h2','',T.name[A.why]);h.tabIndex=-1;L.append(h,el('p','kserve',`${T.serves}: ${serves}`));
     L.append(el('h3','',T.contains));const ul=el('ul','king');
+    const di=el('p','disc',D.disc);di.hidden=true;L.append(di);
     for(const it in items){const n=items[it],d=D.items[C][it],li=el('li'),l=el('div'),nm=(C==='de'&&T.itemde[it])||T.item[it]||d.n;
       l.append(el('b','',(n>1?n+' × ':'')+nm));
       if(d){sum+=d.p*n;const a=el('a','',d.s),z=(D.amz[C]||{})[it]||[];a.href=d.u;
@@ -52,7 +53,7 @@ for(const root of document.querySelectorAll('.kit')){
     L.append(el('h3','',T.why),el('p','',fill(why)),el('h3','',T.tip),el('p','',T.tip_[A.why][A.what==='files'?'files':A.what==='voice'||id==='ht_instead'?'voice':'mesh']),el('h3','',T.nope));
     const no=el('ul','knope');nope.forEach(x=>no.append(el('li','',fill(x))));L.append(no,el('h3','',T.read));
     const rd=el('ul','kread');links.forEach(k=>{const li=el('li'),a=el('a','',D.links[k][0]);a.href=D.links[k][1];li.append(a);rd.append(li)});L.append(rd);panel.append(L);
-    if(ad)L.append(el('p','note',D.notice));
+    di.hidden=!ad;if(ad)L.append(el('p','note',D.notice));
     panel.append(el('p','kchg',T.change));const ch=el('div','kchips');
     S.forEach(k=>{const b=el('button','',fill(T.q[k][1][A[k]][0]));b.type='button';b.setAttribute('aria-label',T.q[k][0]+' '+b.textContent);b.onclick=()=>{delete A[k];draw(true)};ch.append(b)});
     const sh=el('button','btn kshare',T.share);sh.type='button';sh.onclick=async()=>{const u=location.href;try{if(navigator.share)await navigator.share({title:T.name[A.why],url:u});else{await navigator.clipboard.writeText(u);sh.textContent=T.copied}}catch(e){if(e.name!=='AbortError')sh.textContent=u}};

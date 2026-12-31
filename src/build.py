@@ -1,7 +1,7 @@
 import sys,re,html,json,shutil,pathlib
 sys.path.insert(0,'src'); import en,de,kit,shop as store
 from stories import S as ST
-from settings import links as amz,EU,US,NOTICE,PRICE,BANDS
+from settings import links as amz,EU,US,NOTICE,PRICE,BANDS,DISC,DISCS
 from art import SPRITE,CAN,SYM,SHOP
 from PIL import Image
 R=pathlib.Path('.');css=open('src/style.css').read();js=open('src/lab.js').read()+open('src/ui.js').read()+open('src/kit.js').read()
@@ -9,7 +9,7 @@ E=html.escape
 M={'en':en,'de':de}
 # feed order; buy, setup and cb live in en.py/de.py, the rest in stories.py
 # the videos people are coming from right now, first in line under the search field
-RECENT=['manet','cb','cell','tdeck','rugged']
+RECENT=['ret','tdeck','manet','cb','core','cell']
 FEED=['tdeck','ask','gps','power','cb','hdd','week','law','mesh','orbit','rugged','clock','core','manet','cell','fido','ret','oct','battery','setup','buy']
 TOPIC=dict(cb='radio',setup='radio',buy='radio')
 TEASE=dict(en=dict(cb='A truck, a hill, a cabin and a city block each give a different answer.',setup='Antenna, firmware, region, preset. Miss the last one and your node sits in silence.',buy='One that works out of the packet, one for people who like to tinker, and one that needs no phone.'),
@@ -44,6 +44,18 @@ def ads(l,x):
     x=re.sub(r'AMZ\((\w+)\)',lambda g:''.join(y+', ' for y in a(g[1])),x)
     x=re.sub(r'(?s)(<ul class="shops">)(.*?)</ul>',lambda g:g[1]+re.sub(r'(?s)<li>(<a [^>]*>)(.*?)</a>(.*?)</li>',shop,g[2])+'</ul>',x)
     return x.replace('AMZBANDS',PRICE[l]+BANDS[l]).replace('AMZNOTE',PRICE[l])
+# the line about the commission, right above the Amazon links of every section that has any
+def tell(l,x):
+    o=[]
+    for y in re.split(r'(?=<h2|<section class="gear")',x):
+        i=y.find('href="https://www.amazon.')
+        if i>0:
+            c=max(y.rfind(t,0,i) for t in('<p>','<ul','<div class="picks">','<div class="gl">','<div class="warn">'))
+            for t in('<div class="picks">','<div class="gl">'):
+                if t in y[:i]: c=y.find(t)
+            y=y[:c]+f'<p class="disc">{DISC[l]}</p>'+y[c:]
+        o.append(y)
+    return ''.join(o)
 # a shop list item becomes a row: name, price, and what's left as a small line under it
 def shop(g):
     a,n,t=g.groups()
@@ -68,7 +80,7 @@ def gear(m,k):
         az=''.join(row(t,u,'',' class="az"'+(' rel="sponsored nofollow"' if ad else ''))+'</li>' for t,u,ad in z)
         n=GN.get(i,{}).get(l) or T['item'].get(i) or store.T[l]['item'].get(i,[''])[0] if not(c=='de' and i in T['itemde']) else T['itemde'][i]
         o+=f'<div><h3>{n or d["n"]}</h3><ul class="shops">{s+az if d and d.get("first") else az+s}</ul></div>'
-    return o and f'<section class="gear" id="~shop"><h2>{N["gear"]}</h2><div class="gl">{o}</div><p class="note">{f'{T["ship"][0].upper()+T["ship"][1:]}, {m.D.replace('29','30') if 'max' in GEAR[k] and l=='en' else m.D}. {PRICE[l]}' if '<b>' in o else ''}{BANDS[l] if set(GEAR[k])-{'rug','hdd','bank'} else ''}</p></section>'
+    return o and f'<section class="gear" id="~shop"><h2>{N["gear"]}</h2><div class="gl">{o}</div><p class="note">{f'{T["ship"][0].upper()+T["ship"][1:]}, {m.D}. {PRICE[l]}' if '<b>' in o else ''}{BANDS[l] if set(GEAR[k])-{'rug','hdd','bank'} else ''}</p></section>'
 DIM=lambda i:Image.open(f'src/assets/{i}.webp').size
 def pic(i,l,sizes,x='loading="lazy"'):
     w,h=DIM(f'{i}-{l}');return f'<img src="ASSETS/{i}-{l}.webp" srcset="ASSETS/{i}-{l}-s.webp 480w, ASSETS/{i}-{l}.webp {w}w" sizes="{sizes}" width="{w}" height="{h}" alt="" {x}>'
@@ -94,6 +106,11 @@ def tree(m,link):
             tw+=f'<details open><summary>{N["twig"][t]}<i>{len(L)}</i></summary><ul>{lv}</ul></details>'
         o+=f'<section class="branch" id="~{b}"><h3>{N["tree"][b]}</h3>{tw}</section>'
     return f'<section class="tree" id="~tree"><h2>{N["alltree"]}</h2><div class="boughs">{o}</div></section>'
+# real photos: src/photos.json says who took each one and under which license. No photo, then the drawing.
+PH=json.load(open('src/photos.json')) if pathlib.Path('src/photos.json').exists() else {}
+def ware(i,l,w):
+    if i in PH: return f'<img src="ASSETS/ware-{i}.webp" alt="" width="{w}" height="{w}" loading="lazy">'
+    return f'<svg viewBox="-20 -70 160 230" aria-hidden="true">{SHOP.get(i) or SYM[i]}</svg>'
 def shoppage(m,link):
     N=m.N;l=N['lang'];S=store.T[l];c='us' if l=='en' else 'de';o='';nav='';last=''
     pr=lambda p:f'${p:,.2f}' if c=='us' else f'{p:.2f}'.replace('.',',')+' €'
@@ -112,9 +129,15 @@ def shoppage(m,link):
                 w=kit.T[l]['x'][d['x']] if 'x' in d else ''
                 sh=f'<li><a href="{E(d["u"])}"><span>{E(d["s"])}</span><b>{pr(d["p"])}</b></a>{f"<small>{w}</small>" if w else ""}</li>'
                 if 'alt' in d: a,u,p=d['alt'];sh+=f'<li><a href="{E(u)}"><span>{E(a)}</span><b>{pr(p)}</b></a></li>'
-            q+=f'<div class="ware" id="~{i}"><svg viewBox="-20 -70 160 230" aria-hidden="true">{SHOP.get(i) or SYM[i]}</svg><div><h3>{n}</h3><p>{z}</p><ul class="shops">{sh+az if d and d.get("first") else az+sh}</ul></div></div>'
+            q+=f'<div class="ware" id="~{i}">{ware(i,l,400)}<div><h3>{n}</h3><p>{z}</p><ul class="shops">{sh+az if d and d.get("first") else az+sh}</ul></div></div>'
         o+=f'<section class="shelf" id="~{s}"><h2>{t}</h2><p>{x.format(a=f'<a href="@{to}">',b="</a>") if to else x}</p><div class="wares">{q}</div></section>'
-    return f'<div class="top"><div class="wrap shophead"><h1>{S["title"]}</h1><p>{S["lead"]}</p><p>{S["pick"].format(a='<a href="@kit">',b="</a>")}</p></div></div><div class="wrap store"><nav class="aisle" aria-label="{S["title"]}">{nav}</nav><div>{o}<p class="note">{S["honest"]}</p></div></div>'
+    return f'<div class="top"><div class="wrap shophead"><h1>{S["title"]}</h1><p>{S["lead"]}</p><p>{S["pick"].format(a='<a href="@kit">',b="</a>")}</p></div></div><div class="wrap store"><nav class="aisle" aria-label="{S["title"]}">{nav}</nav><div><p class="disc stay">{DISCS[l]}</p>{o}<p class="note">{S["honest"]}</p></div></div>'
+# goods that walk past at the top of the home page; every one opens its place in our own shop
+WALK=['card','max','news','multi','solar','filter','rug','station','stove','knife','lamp','boots','compass']
+def walk(m):
+    l=m.N['lang'];I=store.T[l]['item'];W=[i for i in WALK if i in I]
+    row=lambda h:''.join(f'<a href="@shop~{i}"{h}>{ware(i,l,64)}<span>{I[i][0]}</span></a>' for i in W)
+    return f'<div class="walk"><b><a href="@shop">{m.N["walk"]}</a></b><div class="belt"><div>{row("")}</div><div aria-hidden="true">{row(" tabindex=-1")}</div></div></div>'
 def home(m,link):
     N=m.N;l=N['lang'];k=FEED[0];p=m.P[k]
     w=kit.T[l]['q']['why'][1]
@@ -122,10 +145,10 @@ def home(m,link):
     band=f'<section class="band"><div class="bits" aria-hidden="true">{''.join(f'<svg viewBox="-20 -70 160 300">{SYM[i]}</svg>' for i in('board','ht','deck','solar','hdd'))}</div><div><h2>{N["kit"][0]}</h2><p>{N["kit"][1]}</p><p class="bq">{kit.T[l]["q"]["why"][0]}</p><div class="chips">{chips}</div></div></section>'
     cs=[card(m,x,link) for x in FEED[1:]]
     sb=N['shopband'];band+=f'<section class="shopband"><div><h2>{sb[0]}</h2><p>{sb[1]}</p><a class="btn" href="@shop">{sb[2]}</a></div><div class="goods" aria-hidden="true">{''.join(f'<svg viewBox="-20 -70 160 230">{SHOP[i]}</svg>' for i in('filter','news','boots','station','multi'))}</div></section>'
-    return f'<div class="top"><div class="wrap hero"><div><h1>{N["h1"]}</h1><button type="button" class="seek" data-find>{ic("find")}<span>{N["find"]}</span></button><p class="rec">{N["recent"]}</p><div class="chips">{"".join(f'<a href="{link(l,i)}">{N["short"][i]}</a>' for i in RECENT)}</div></div><div class="cann">{WAVES}{pic("can",l,"(max-width:700px) 150px, 400px",'fetchpriority="high"')}</div></div></div><div class="wrap home"><a class="lead" href="{link(l,k)}">{pic(p["img"],l,"(max-width:700px) 92vw, 640px","").replace("<img ",f'<img style="view-transition-name:p-{k}" ',1)}<div><h2>{p["title"]}</h2><p>{TEASE[l][k]}</p><span class="btn">{N["read"]}</span></div></a><div class="feed">{"".join(cs[:3])}</div>{tree(m,link)}<div class="feed">{band}</div></div>'+m.ASK
+    return walk(m)+f'<div class="top"><div class="wrap hero"><div><h1>{N["h1"]}</h1><button type="button" class="seek" data-find>{ic("find")}<span>{N["find"]}</span></button><p class="rec">{N["recent"]}</p><div class="chips">{"".join(f'<a href="{link(l,i)}">{N["short"][i]}</a>' for i in RECENT)}</div></div><div class="cann">{WAVES}{pic("can",l,"(max-width:700px) 150px, 400px",'fetchpriority="high"')}</div></div></div><div class="wrap home"><a class="lead" href="{link(l,k)}">{pic(p["img"],l,"(max-width:700px) 92vw, 640px","").replace("<img ",f'<img style="view-transition-name:p-{k}" ',1)}<div><h2>{p["title"]}</h2><p>{TEASE[l][k]}</p><span class="btn">{N["read"]}</span></div></a><div class="feed">{"".join(cs[:3])}</div>{tree(m,link)}<div class="feed">{band}</div></div>'+m.ASK
 def kitpage(m,link):
     N=m.N;l=N['lang'];T=kit.T[l];used={x for r in T['r'].values() for x in r[2]}
-    d=dict(lang=l,country='us' if l=='en' else 'de',t=T,items=kit.ITEMS,date=m.D,amz={c:{i:amz(l,i) for i in {**EU,**US} if i in kit.ITEMS[c] or i in kit.ITEMS['us']} for c in(['us','de'] if l=='en' else ['de'])},notice=PRICE[l]+BANDS[l]+' '+NOTICE[l],links={x:[m.P[x]['title'],link(l,x)] for x in used})
+    d=dict(lang=l,country='us' if l=='en' else 'de',t=T,items=kit.ITEMS,date=m.D,amz={c:{i:amz(l,i) for i in {**EU,**US} if i in kit.ITEMS[c] or i in kit.ITEMS['us']} for c in(['us','de'] if l=='en' else ['de'])},notice=PRICE[l]+BANDS[l],disc=DISC[l],links={x:[m.P[x]['title'],link(l,x)] for x in used})
     return f'<div class="top kit"><div class="wrap"><div class="kleft">{CAN}<div class="klabel" aria-hidden="true"><b></b><span></span></div></div><div class="kpanel" aria-live="polite"></div><script type="application/json">{json.dumps(d,ensure_ascii=False).replace("</","<\\/")}</script></div></div>'
 def page(m,k,link,A,docs):
     global DOCS;DOCS=docs
@@ -156,7 +179,8 @@ def page(m,k,link,A,docs):
         nx=''
         if k in FEED:
             same=[x for x in FEED if TOPIC[x]==TOPIC[k]];i=same.index(k);o=[x for x in FEED if TOPIC[x]!=TOPIC[k]]
-            nx=f'<section class="wrap more"><h2>{N["next"]}</h2><div class="feed">'+''.join(card(m,x,link,'h3') for x in[same[(i+1)%len(same)],same[(i+2)%len(same)],o[FEED.index(k)%len(o)]])+'</div></section>'
+            J2=[same[(i+1)%len(same)],same[(i+2)%len(same)],o[FEED.index(k)%len(o)]] if k!='cell' else ['manet','mesh','cb']
+            nx=f'<section class="wrap more"><h2>{N["next"]}</h2><div class="feed">'+''.join(card(m,x,link,'h3') for x in J2)+'</div></section>'
         b=f'<div class="top"><div class="wrap head"><div>{crumb}<h1>{p["title"]}</h1>{lead}</div>{im}</div></div><article class="wrap">{p["body"].replace("DCLOCK",DC[l])}{vid}{gr}{src}</article>'+(nx+m.ASK if k!='legal' else '<div style="height:50px"></div>')
     foot=NOTICE[l]
     f=f'<footer><div class="wrap"><p>{foot}</p><p><a href="{link(l,"legal")}">{N["legaltitle"]}</a> &nbsp; <a href="{N["channel"][1]}">{N["channel"][0]}</a></p><p>{N["rights"]}</p></div></footer>'
@@ -164,6 +188,7 @@ def page(m,k,link,A,docs):
     keys='|'.join(sorted(m.N['files'],key=len,reverse=True))
     x=re.sub(rf'@({keys})(~\w+)?(?=")',lambda g:link(l,g[1])+(('#' if docs and g[2] else '')+(g[2] or '')),x)
     x=ads(l,x)
+    if k not in('shop','kit','home','legal'): x=re.sub(r'(?s)(<article.*</article>)',lambda g:tell(l,g[1]),x)
     return x.replace('ASSETS',A)
 # GitHub Pages
 SITE='https://canned-stew-wifi.github.io/'
@@ -186,7 +211,8 @@ def index(l,href):
     return f'self.FIND_{l}={json.dumps(o,ensure_ascii=False)}'
 small(S/'assets')
 for l in M:(S/f'assets/find-{l}.js').write_text(index(l,lambda k,l=l:M[l].N['files'][k]))
-(S/'.nojekyll').write_text('');(S/'assets/style.css').write_text(css.replace('ASSETS/',''));(S/'assets/site.js').write_text('{'+js+'}')
+(S/'.nojekyll').write_text('');(S/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
+(S/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{url(l,k)}</loc></url>\n' for l in M for k in M[l].P)+'</urlset>\n');(S/'assets/style.css').write_text(css.replace('ASSETS/',''));(S/'assets/site.js').write_text('{'+js+'}')
 for l,m in M.items():
     up='' if l=='en' else '../'
     def link(L,k,l=l,up=up): return (up if L=='en' else ('de/' if l=='en' else ''))+M[L].N['files'][k]

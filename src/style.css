@@ -156,3 +156,10 @@ html{scroll-behavior:smooth}@view-transition{navigation:auto}
 article::before{content:"";position:fixed;z-index:6;inset:0 0 auto;height:4px;background:var(--dark);transform-origin:0 0;animation:read linear;animation-timeline:scroll()}@keyframes read{from{transform:scaleX(0)}}}
 }
 .hero>div:first-child{padding-bottom:26px}@media(max-width:700px){.hero>div:first-child{padding-bottom:0}}
+
+/* the line about the commission, and the goods walking past on the home page */
+.disc{font-size:15px;line-height:1.4;color:var(--ink);margin:0 0 12px}.disc.stay{position:sticky;top:0;z-index:3;background:var(--bg);margin:0;padding:8px 0;font-weight:600}.klist .disc{color:var(--dark);margin:12px 0 4px}
+.walk{display:flex;align-items:center;background:var(--dark);overflow:hidden}.walk>b{flex:none;padding:0 16px 0 max(16px,calc(50vw - 529px))}.walk>b a{color:#fff;font-weight:600;line-height:44px}
+.belt{display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.belt::-webkit-scrollbar{display:none}.belt>div{display:flex;flex:none}
+.belt a{display:flex;align-items:center;gap:10px;flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:8px 24px 8px 0}.belt a:hover span{text-decoration:underline}.belt img,.belt svg{width:52px;height:52px;border-radius:12px;background:#fff;object-fit:cover}
+@media(max-width:780px){.disc.stay{top:64px;margin-inline:-16px;padding:6px 16px;border-bottom:1px solid var(--line);font-size:14px}.shelf{scroll-margin-top:106px}.ware{scroll-margin-top:112px}}
