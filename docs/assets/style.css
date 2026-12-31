@@ -176,5 +176,5 @@ html:not([data-land=eu]) .pic .eu,html[data-land=eu] .pic .us{display:none}
 .belt .pic{flex:none;width:52px;height:52px;border-radius:12px}.belt .pic span{display:none}
 @media(min-width:781px){.ware>.pic,.ware>svg{aspect-ratio:4/3;height:auto}}
 @media(min-width:781px) and (max-width:1000px){.ware{grid-template-columns:240px minmax(0,1fr)}.ware>.pic{aspect-ratio:auto}.ware>svg{height:100%}}
-@media(min-width:1001px){.ware:last-child:nth-child(odd)>.pic{aspect-ratio:auto;min-height:100%}.ware:last-child:nth-child(odd)>.pic img{position:absolute;inset:0}}
+@media(min-width:1001px){.ware:last-child:nth-child(odd)>.pic{aspect-ratio:4/3;height:auto}}
 @media(max-width:780px){.ware>.pic{aspect-ratio:4/3}.ware:has(>.pic) h3{padding-left:0;min-height:0}}
