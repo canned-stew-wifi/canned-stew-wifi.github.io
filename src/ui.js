@@ -31,3 +31,8 @@ for(const b of document.querySelectorAll('.belt')){if(matchMedia('(prefers-reduc
   let x=0,last=0,rest=0,hold=false;const h=v=>()=>{hold=v;if(!v)rest=performance.now()+1500};
   b.addEventListener('pointerenter',h(true));b.addEventListener('pointerleave',h(false));b.addEventListener('focusin',h(true));b.addEventListener('focusout',h(false));b.addEventListener('touchstart',h(true),{passive:true});b.addEventListener('touchend',h(false));b.addEventListener('touchcancel',h(false));
   const f=t=>{const w=b.firstElementChild.offsetWidth,d=Math.min(60,t-last);last=t;if(Math.abs(b.scrollLeft-x)>2)x=b.scrollLeft;if(w&&!hold&&t>rest)x+=d*.035;if(w&&x>=w)x-=w;if(Math.abs(b.scrollLeft-x)>=.5)b.scrollLeft=x;requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+// US or European stores
+self.setLand=v=>{const h=document.documentElement;if(!h.dataset.land)return;h.dataset.land=v;try{localStorage.setItem('land',v)}catch(e){}mark()};
+const mark=()=>document.querySelectorAll('[data-land] [data-land]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.land===document.documentElement.dataset.land));
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-land]');if(!b)return;const a=b.closest('.stay')?[...document.querySelectorAll('.ware')].find(w=>w.getBoundingClientRect().bottom>130):b,y=a.getBoundingClientRect().top;setLand(b.dataset.land);scrollBy(0,a.getBoundingClientRect().top-y)});mark();

@@ -1,5 +1,5 @@
 for(const root of document.querySelectorAll('.kit')){
-  const D=JSON.parse(root.querySelector('script').textContent),T=D.t,A={};let C=D.country;
+  const D=JSON.parse(root.querySelector('script').textContent),T=D.t,A={};let C=D.lang==='en'&&document.documentElement.dataset.land==='eu'?'de':D.country;
   const panel=root.querySelector('.kpanel'),pile=root.querySelector('.pile'),label=root.querySelector('.klabel');
   const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
   const money=n=>new Intl.NumberFormat(D.lang==='en'?'en-US':'de-DE',{style:'currency',currency:C==='us'?'USD':'EUR',minimumFractionDigits:n%1?2:0}).format(n);
@@ -18,7 +18,7 @@ for(const root of document.querySelectorAll('.kit')){
     list.forEach((id,i)=>{const g=document.createElementNS(NS,'g'),u=document.createElementNS(NS,'use'),x=n===1?200:200+(i-(n-1)/2)*Math.min(74,196/(n-1||1));
       g.setAttribute('transform',`translate(${x-60} ${i%2?62:40}) rotate(${n===1?6:(i-(n-1)/2)*9} 60 170)`);u.setAttribute('href','#i-'+id);if(!old.includes(id)){u.setAttribute('class','drop');u.style.animationDelay=i*.09+'s'}g.append(u);pile.append(g)})};
   const text=(a,b)=>{label.children[0].textContent=a;label.children[1].textContent=b};
-  const flags=()=>{const f=el('p','kflag',T.where+' ');for(const c of['us','de']){const b=el('button','',T[c]);b.type='button';b.setAttribute('aria-pressed',c===C);b.onclick=()=>{C=c;draw()};f.append(b)}return f};
+  const flags=()=>{const f=el('p','kflag',T.where+' ');for(const c of['us','de']){const b=el('button','',T[c]);b.type='button';b.setAttribute('aria-pressed',c===C);b.onclick=()=>{C=c;if(self.setLand)setLand(c==='us'?'us':'eu');draw()};f.append(b)}return f};
   const prop={home:'lamp',hike:'tree',road:'wheel',town:'house',play:'tool'},hint={text:'board',voice:'ht',files:'hdd'};
   const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,base=()=>location.hash.split('~')[0]||'#';
   // answers live in the address: the phone's back button takes one answer back, and a packed can can be shared
@@ -40,7 +40,7 @@ for(const root of document.querySelectorAll('.kit')){
     const di=el('p','disc',D.disc);di.hidden=true;L.append(di);
     for(const it in items){const n=items[it],d=D.items[C][it],li=el('li'),l=el('div'),nm=(C==='de'&&T.itemde[it])||T.item[it]||d.n;
       l.append(el('b','',(n>1?n+' × ':'')+nm));
-      if(d){sum+=d.p*n;const a=el('a','',d.s),z=(D.amz[C]||{})[it]||[];a.href=d.u;
+      if(d){sum+=d.p*n;const a=el('a','',d.s),Z=(D.amz[C]||{})[it]||[],near=Z.filter(x=>x[1].includes(C==='us'?'amazon.com/':'amazon.de/')),z=near.length?near:Z;a.href=d.u;
         const box=el('div','shops'),row=(e,t,p)=>{e.textContent='';e.append(el('span','',t));if(p)e.append(el('b','',money(p)));box.append(e)};
         const shop=()=>{row(a,d.s,d.p);if(d.x)box.append(el('small','',T.x[d.x]));if(d.alt){const b=el('a');b.href=d.alt[1];row(b,d.alt[0],d.alt[2])}};
         if(d.first)shop();

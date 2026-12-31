@@ -53,4 +53,4 @@ PRICE = {
     'en': 'The prices are from the shops named here, not from Amazon.',
     'de': 'Die Preise stammen von den genannten Shops, nicht von Amazon.',
 }
-BANDS = {'en': ' Take the Amazon link for the place where you live, because radios for Europe and for the US are different.', 'de': ''}
+BANDS = {'en': ' Pick the stores for the place where you live, because radios for Europe and for the US are different.', 'de': ''}

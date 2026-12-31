@@ -162,4 +162,10 @@ article::before{content:"";position:fixed;z-index:6;inset:0 0 auto;height:4px;ba
 .walk{display:flex;align-items:center;background:var(--dark);overflow:hidden}.walk>b{flex:none;padding:0 16px 0 max(16px,calc(50vw - 529px))}.walk>b a{color:#fff;font-weight:600;line-height:44px}
 .belt{display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.belt::-webkit-scrollbar{display:none}.belt>div{display:flex;flex:none}
 .belt a{display:flex;align-items:center;gap:10px;flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:8px 24px 8px 0}.belt a:hover span{text-decoration:underline}.belt img,.belt svg{width:52px;height:52px;border-radius:12px;background:#fff;object-fit:cover}
-@media(max-width:780px){.disc.stay{top:64px;margin-inline:-16px;padding:6px 16px;border-bottom:1px solid var(--line);font-size:14px}.shelf{scroll-margin-top:106px}.ware{scroll-margin-top:112px}}
+@media(max-width:780px){.disc.stay{top:64px;margin-inline:-16px;padding:6px 16px;border-bottom:1px solid var(--line);font-size:14px}.shelf{scroll-margin-top:122px}.ware{scroll-margin-top:128px}}
+
+/* only the stores for the visitor's side of the ocean; if there are none, all of them */
+html[data-land=us] .shops:has(a[href*="amazon.com/"]) li:has(a[href*="amazon.de/"]),html[data-land=eu] :is(article,.store) .shops:has(a[href*="amazon.de/"]) li:not(:has(a[href*="amazon.de/"])){display:none}
+.land{display:none}html[data-land] .land{display:inline-flex;vertical-align:middle;border:2px solid var(--ink);border-radius:10px;overflow:hidden}.land button{border:0;background:none;color:var(--ink);font:600 15px Golos,system-ui,sans-serif;min-height:40px;padding:4px 13px;cursor:pointer}.land [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.disc:not(.stay) .land{display:none}html[data-land] .disc:not(.stay) .land{display:flex;width:max-content;margin-top:8px}.disc.stay{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.land{flex:none}.land button{white-space:nowrap}

@@ -44,6 +44,9 @@ def ads(l,x):
     x=re.sub(r'AMZ\((\w+)\)',lambda g:''.join(y+', ' for y in a(g[1])),x)
     x=re.sub(r'(?s)(<ul class="shops">)(.*?)</ul>',lambda g:g[1]+re.sub(r'(?s)<li>(<a [^>]*>)(.*?)</a>(.*?)</li>',shop,g[2])+'</ul>',x)
     return x.replace('AMZBANDS',PRICE[l]+BANDS[l]).replace('AMZNOTE',PRICE[l])
+# English pages: which stores to show, US or Europe. Guessed from the time zone, switched by hand, kept in the browser. German pages have one store.
+LAND='<span class="land" role="group" aria-label="Stores for"><button type="button" data-land="us">US</button><button type="button" data-land="eu">Europe</button></span>'
+GUESS="<script>{let v;try{v=localStorage.getItem('land')}catch(e){}document.documentElement.dataset.land=v==='us'||v==='eu'?v:/^(Europe|Arctic)\\/|^Atlantic\\/(Canary|Madeira|Azores|Reykjavik|Faroe)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||'')?'eu':'us'}</script>"
 # the line about the commission, right above the Amazon links of every section that has any
 def tell(l,x):
     o=[]
@@ -53,7 +56,7 @@ def tell(l,x):
             c=max(y.rfind(t,0,i) for t in('<p>','<ul','<div class="picks">','<div class="gl">','<div class="warn">'))
             for t in('<div class="picks">','<div class="gl">'):
                 if t in y[:i]: c=y.find(t)
-            y=y[:c]+f'<p class="disc">{DISC[l]}</p>'+y[c:]
+            y=y[:c]+f'<p class="disc">{DISC[l]}{LAND if l=="en" and "amazon.com" in y and "class=\"shops\"" in y else ""}</p>'+y[c:]
         o.append(y)
     return ''.join(o)
 # a shop list item becomes a row: name, price, and what's left as a small line under it
@@ -131,7 +134,7 @@ def shoppage(m,link):
                 if 'alt' in d: a,u,p=d['alt'];sh+=f'<li><a href="{E(u)}"><span>{E(a)}</span><b>{pr(p)}</b></a></li>'
             q+=f'<div class="ware" id="~{i}">{ware(i,l,400)}<div><h3>{n}</h3><p>{z}</p><ul class="shops">{sh+az if d and d.get("first") else az+sh}</ul></div></div>'
         o+=f'<section class="shelf" id="~{s}"><h2>{t}</h2><p>{x.format(a=f'<a href="@{to}">',b="</a>") if to else x}</p><div class="wares">{q}</div></section>'
-    return f'<div class="top"><div class="wrap shophead"><h1>{S["title"]}</h1><p>{S["lead"]}</p><p>{S["pick"].format(a='<a href="@kit">',b="</a>")}</p></div></div><div class="wrap store"><nav class="aisle" aria-label="{S["title"]}">{nav}</nav><div><p class="disc stay">{DISCS[l]}</p>{o}<p class="note">{S["honest"]}</p></div></div>'
+    return f'<div class="top"><div class="wrap shophead"><h1>{S["title"]}</h1><p>{S["lead"]}</p><p>{S["pick"].format(a='<a href="@kit">',b="</a>")}</p></div></div><div class="wrap store"><nav class="aisle" aria-label="{S["title"]}">{nav}</nav><div><p class="disc stay">{DISCS[l]}{LAND if l=="en" else ""}</p>{o}<p class="note">{S["honest"]}</p></div></div>'
 # goods that walk past at the top of the home page; every one opens its place in our own shop
 WALK=['card','max','news','multi','solar','filter','rug','station','stove','knife','lamp','boots','compass']
 def walk(m):
@@ -218,7 +221,7 @@ for l,m in M.items():
     def link(L,k,l=l,up=up): return (up if L=='en' else ('de/' if l=='en' else ''))+M[L].N['files'][k]
     for k,p in m.P.items():
         t=p['title'] if k=='home' else p['title']+' | '+m.N['name']
-        d=f'<!DOCTYPE html><html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(t)}</title><meta name="description" content="{E(p["desc"])}"><link rel="canonical" href="{url(l,k)}"><link rel="alternate" hreflang="en" href="{url("en",k)}"><link rel="alternate" hreflang="de" href="{url("de",k)}"><meta property="og:title" content="{E(p["title"])}"><meta property="og:description" content="{E(p["desc"])}"><meta property="og:image" content="{SITE}assets/{p.get("img","can")}-{l}.webp"><link rel="icon" href="{up}assets/icon.png"><meta name="theme-color" content="#ff5000"><link rel="stylesheet" href="{up}assets/style.css"></head><body>{SPRITE if k=="kit" else ""}{page(m,k,link,up+"assets",True)}<script src="{up}assets/site.js"></script></body></html>'
+        d=f'<!DOCTYPE html><html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(t)}</title><meta name="description" content="{E(p["desc"])}"><link rel="canonical" href="{url(l,k)}"><link rel="alternate" hreflang="en" href="{url("en",k)}"><link rel="alternate" hreflang="de" href="{url("de",k)}"><meta property="og:title" content="{E(p["title"])}"><meta property="og:description" content="{E(p["desc"])}"><meta property="og:image" content="{SITE}assets/{p.get("img","can")}-{l}.webp"><link rel="icon" href="{up}assets/icon.png"><meta name="theme-color" content="#ff5000">{GUESS if l=="en" else ""}<link rel="stylesheet" href="{up}assets/style.css"></head><body>{SPRITE if k=="kit" else ""}{page(m,k,link,up+"assets",True)}<script src="{up}assets/site.js"></script></body></html>'
         ((S/'de' if l=='de' else S)/m.N['files'][k]).write_text(d)
 # preview: one page, views by hash (#en-kit~home = kit with the first answer given)
 V=R/'preview';shutil.rmtree(V,ignore_errors=True);shutil.copytree(S/'assets',V/'assets')

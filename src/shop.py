@@ -16,7 +16,7 @@ T=dict(
 en=dict(
  title='The shop',desc='Radios, power, water, food, warm things, tools and first aid, sorted by shelf, with what each one can\'t do.',
  lead='Everything from the videos, plus what you\'d miss after a day without power. We don\'t sell or ship anything ourselves. The buttons take you to the store, and most of them go to Amazon, where we get a commission.',
- honest='We picked these from makers\' data and other people\'s tests, and we haven\'t used every one of them ourselves. We can\'t show you Amazon\'s prices or stock here. Where there\'s a price, it\'s from the shop on the button, checked December 31, 2026. On the English site the first button is for the US, the second for Europe, and sometimes they open different models. The button says which.',
+ honest='We picked these from makers\' data and other people\'s tests, and we haven\'t used every one of them ourselves. We can\'t show you Amazon\'s prices or stock here. Where there\'s a price, it\'s from the shop on the button, checked December 31, 2026. The switch at the top picks stores in the US or in Europe, and sometimes they carry different models. The button says which.',
  pick='Not sure where to start? {a}Answer four questions{b} and we\'ll pack a kit for you.',
  branch=dict(tech='Electronics',live='Survival'),
  shelf=dict(
