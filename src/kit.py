@@ -2,7 +2,7 @@
 # Amazon links come from settings.py.
 ITEMS = {
  'us': {
-  'board': dict(p=25.95, n='Heltec V4', u='https://ameridroid.com/products/heltec-wifi-lora-32-v4-3-esp32-s3-sx1262-lora-node-oled-915-mhz', s='ameriDroid'),
+  'board': dict(p=25.95, n='Heltec V4', u='https://ameridroid.com/products/heltec-wifi-lora-32-v4-3-esp32-s3-sx1262-lora-node-oled-915-mhz', s='ameriDroid: V4'),
   'card': dict(p=39.90, n='SenseCAP T1000-E', u='https://www.seeedstudio.com/SenseCAP-Card-Tracker-T1000-E-for-Meshtastic-p-5913.html', s='Seeed Studio'),
   'deck': dict(p=114.95, n='LilyGO T-Deck Plus, 915 MHz', u='https://ameridroid.com/products/lilygo-t-deck-plus', s='ameriDroid', x='pre'),
   'solar': dict(p=94.78, n='SenseCAP Solar Node P1-Pro', u='https://www.robotshop.com/products/sensecap-solar-node-p1-pro-for-meshtastic-w-gps-battery', s='RobotShop'),
