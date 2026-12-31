@@ -90,5 +90,23 @@
  ],
  "tq": [
   "tq"
+ ],
+ "bivvy": [
+  "bivvy-us",
+  "bivvy-eu"
+ ],
+ "bridge": [
+  "bridge-us",
+  "bridge-eu"
+ ],
+ "bank": [
+  "bank"
+ ],
+ "tabs": [
+  "tabs-us",
+  "tabs-eu"
+ ],
+ "boots": [
+  "boots"
  ]
 }
