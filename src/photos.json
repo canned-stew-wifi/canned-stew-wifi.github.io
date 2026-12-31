@@ -1,1 +1,22 @@
-{"max": ["max"], "board": ["board-us", "board-eu"], "multi": ["multi-us", "multi-eu"]}
+{
+ "max": [
+  "max"
+ ],
+ "board": [
+  "board-us",
+  "board-eu"
+ ],
+ "multi": [
+  "multi-us",
+  "multi-eu"
+ ],
+ "deck": [
+  "deck"
+ ],
+ "card": [
+  "card"
+ ],
+ "pro": [
+  "pro"
+ ]
+}
