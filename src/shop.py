@@ -16,7 +16,7 @@ T=dict(
 en=dict(
  title='The shop',desc='Radios, power, water, food, warm things, tools and first aid, sorted by shelf, with what each one can\'t do.',
  lead='Everything from the videos, plus what you\'d miss after a day without power. We don\'t sell or ship anything ourselves. The buttons take you to the store, and most of them go to Amazon. Buy there and you support the channel.',
- honest='We picked these from makers\' data and other people\'s tests, and we haven\'t used every one of them ourselves. We can\'t show you Amazon\'s prices or stock here. Where there\'s a price, it\'s from the shop on the button, checked December 31, 2026. The switch at the top picks stores in the US or in Europe, and sometimes they carry different models. The button says which.',
+ honest='We picked these from makers\' data and other people\'s tests, and we haven\'t used every one of them ourselves. We can\'t show you Amazon\'s prices or stock here. Where there\'s a price, it\'s from the shop on the button, checked December 31, 2026. The switch at the top picks stores in the US or in Europe, and sometimes they carry different models. The button says which. The product pictures are our own 3D images, drawn after the real thing. Small details can differ.',
  pick='Not sure where to start? {a}Answer four questions{b} and we\'ll pack a kit for you.',
  branch=dict(tech='Electronics',live='Survival'),
  shelf=dict(
@@ -32,7 +32,7 @@ en=dict(
   aid=['First aid and air','You hope this shelf turns out to be wasted money.','']),
  item=dict(
   card=['SenseCAP T1000-E','The size of a credit card, with Meshtastic already on it. No screen, so your chats live on the phone.'],
-  board=['Heltec V4','A bare board for people who like to build. It gets hungry, so give it a power bank.'],
+  board=['Heltec V3 or V4','A bare board for people who like to build. It gets hungry, so give it a power bank.'],
   deck=['LilyGO T-Deck Plus','Its own screen and keys, so it needs no phone. One hobbyist got 18 hours out of a T-Deck.'],
   max=['LilyGO T-Deck Max','The one from the video, with e-paper you can read in full sun. It speaks MeshCore, not Meshtastic.'],
   pro=['LilyGO T-Deck Pro','Looks almost like the Max and comes with Meshtastic. This version has no 4G modem.'],
@@ -66,7 +66,7 @@ en=dict(
 de=dict(
  title='Der Laden',desc='Funk, Strom, Wasser, Essen, Warmes, Werkzeug und Erste Hilfe, nach Regalen sortiert und mit dem, was die Sachen nicht können.',
  lead='Alles aus den Videos und dazu das, was dir nach einem Tag ohne Strom fehlt. Wir verkaufen und verschicken selbst nichts. Die Knöpfe führen zum Händler, die meisten zu Amazon. Mit einem Kauf dort unterstützt du den Kanal.',
- honest='Ausgesucht haben wir nach Herstellerangaben und Tests von anderen, und nicht alles hier hatten wir selbst in der Hand. Preise und Bestand von Amazon können wir dir nicht anzeigen. Steht ein Preis da, stammt er vom Shop auf dem Knopf, geprüft am 31. Dezember 2026.',
+ honest='Ausgesucht haben wir nach Herstellerangaben und Tests von anderen, und nicht alles hier hatten wir selbst in der Hand. Preise und Bestand von Amazon können wir dir nicht anzeigen. Steht ein Preis da, stammt er vom Shop auf dem Knopf, geprüft am 31. Dezember 2026. Die Produktbilder sind unsere eigenen 3D-Bilder, dem Original nachgebaut. Kleinigkeiten können abweichen.',
  pick='Keine Ahnung, wo du anfangen sollst? {a}Beantworte vier Fragen{b}, und wir packen dir etwas zusammen.',
  branch=dict(tech='Elektronik',live='Überleben'),
  shelf=dict(

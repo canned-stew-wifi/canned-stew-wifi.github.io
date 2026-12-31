@@ -102,7 +102,7 @@ svg[viewBox="0 0 24 24"]{width:24px;height:24px;flex:none;fill:none;stroke:curre
 .shelf{scroll-margin-top:16px;margin-bottom:58px}.shelf h2{margin:0 0 8px}.shelf>p{max-width:38em}
 .wares{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .ware{display:grid;grid-template-rows:auto 1fr;background:var(--soft);border-radius:18px;overflow:hidden;scroll-margin-top:16px}.ware>svg{width:100%;height:168px;background:#ffd2b8;padding-top:10px;overflow:hidden}.ware:nth-child(3n+2)>svg{background:#bfe6da}.ware:nth-child(3n)>svg{background:#c9e2f5}
-.ware>div{display:flex;flex-direction:column;padding:18px 20px 14px}.ware p{font-size:16px;line-height:1.5}.ware .shops{margin-top:auto}.ware:target{outline:4px solid var(--or)}
+.ware>div:last-child{display:flex;flex-direction:column;padding:18px 20px 14px}.ware p{font-size:16px;line-height:1.5}.ware .shops{margin-top:auto}.ware:target{outline:4px solid var(--or)}
 .shopband{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--soft);border-radius:20px;overflow:hidden}.shopband>div:first-child{padding:32px clamp(20px,4vw,48px)}.shopband h2{margin:0 0 10px;font-size:clamp(28px,3.6vw,42px)}.shopband .btn{background:var(--or);color:var(--dark);margin:0}
 .goods{display:flex;align-items:end;align-self:end;height:170px;padding-right:20px}.goods svg{flex:1;min-width:0;height:auto;display:block}
 @media(min-width:1001px){.ware:last-child:nth-child(odd){grid-column:1/-1;grid-template:auto/minmax(0,1fr) minmax(0,1fr);gap:0 16px}.ware:last-child:nth-child(odd)>svg{height:0;min-height:100%}}
@@ -137,7 +137,7 @@ body{padding-bottom:64px}html{scroll-padding-bottom:72px}
 .shelf{scroll-margin-top:76px;padding-top:28px;margin-bottom:22px}.ware{scroll-margin-top:80px}.shophead{padding-block:8px 24px}.shophead p{font-size:17px}
 .shopband{grid-template-columns:minmax(0,1fr);gap:0}.shopband>div:first-child{padding-bottom:10px}.goods{height:auto;padding:0 10px}
 .branch details{margin-left:14px;padding-left:22px}.branch details::before{width:19px}.branch li a{grid-template-columns:84px minmax(0,1fr);gap:12px}.branch li img{width:84px;height:64px}.branch li b{font-size:16px}}
-@media(max-width:780px){.ware{display:block;position:relative}.ware>svg{position:absolute;left:14px;top:14px;width:76px;height:76px;min-height:0;padding:5px 0 0;border-radius:14px}.ware>div{padding:14px 16px 10px}.ware h3{display:flex;align-items:center;min-height:76px;padding-left:90px;margin-bottom:10px}.ware p{margin-bottom:12px}
+@media(max-width:780px){.ware{display:block;position:relative}.ware>svg{position:absolute;left:14px;top:14px;width:76px;height:76px;min-height:0;padding:5px 0 0;border-radius:14px}.ware>div:last-child{padding:14px 16px 10px}.ware h3{display:flex;align-items:center;min-height:76px;padding-left:90px;margin-bottom:10px}.ware p{margin-bottom:12px}
 .top nav{gap:0 9px;flex-wrap:nowrap}.top nav .logo{font-size:clamp(12px,3.5vw,20px)}.top nav .toshop{padding:7px 10px;gap:5px}.top nav .sw b{display:none}.top nav .yt{padding:0}}
 @media(max-width:560px){.feed{grid-template-columns:minmax(0,1fr);gap:20px}.feed .card{display:grid;grid-template-columns:116px minmax(0,1fr);gap:14px;align-items:center}.card img{margin:0;aspect-ratio:1}.card h2,.card h3{font-size:18px;margin-bottom:5px;text-wrap:pretty}.card p{font-size:15px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.band{margin-top:72px}.bits svg{height:140px;margin-bottom:-42px}.bits{height:98px;margin-top:-80px}}
 /* motion: small, and none of it for people who asked for less */
@@ -169,3 +169,12 @@ html[data-land=us] .shops:has(a[href*="amazon.com/"]) li:has(a[href*="amazon.de/
 .land{display:none}html[data-land] .land{display:inline-flex;vertical-align:middle;border:2px solid var(--ink);border-radius:10px;overflow:hidden}.land button{border:0;background:none;color:var(--ink);font:600 15px Golos,system-ui,sans-serif;min-height:40px;padding:4px 13px;cursor:pointer}.land [aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .disc:not(.stay) .land{display:none}html[data-land] .disc:not(.stay) .land{display:flex;width:max-content;margin-top:8px}.disc.stay{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .land{flex:none}.land button{white-space:nowrap}
+
+/* our own 3D pictures of the goods */
+.pic{position:relative;background:#2f6460;overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover}.pic span{position:absolute;right:10px;bottom:10px;background:#1a1720d9;color:#fff;font-size:13px;line-height:1.3;font-weight:600;padding:3px 9px;border-radius:8px}
+html:not([data-land=eu]) .pic .eu,html[data-land=eu] .pic .us{display:none}
+.belt .pic{flex:none;width:52px;height:52px;border-radius:12px}.belt .pic span{display:none}
+@media(min-width:781px){.ware>.pic,.ware>svg{aspect-ratio:4/3;height:auto}}
+@media(min-width:781px) and (max-width:1000px){.ware{grid-template-columns:240px minmax(0,1fr)}.ware>.pic{aspect-ratio:auto}.ware>svg{height:100%}}
+@media(min-width:1001px){.ware:last-child:nth-child(odd)>.pic{aspect-ratio:auto;min-height:100%}.ware:last-child:nth-child(odd)>.pic img{position:absolute;inset:0}}
+@media(max-width:780px){.ware>.pic{aspect-ratio:4/3}.ware:has(>.pic) h3{padding-left:0;min-height:0}}

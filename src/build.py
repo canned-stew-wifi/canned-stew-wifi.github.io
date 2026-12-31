@@ -109,10 +109,13 @@ def tree(m,link):
             tw+=f'<details open><summary>{N["twig"][t]}<i>{len(L)}</i></summary><ul>{lv}</ul></details>'
         o+=f'<section class="branch" id="~{b}"><h3>{N["tree"][b]}</h3>{tw}</section>'
     return f'<section class="tree" id="~tree"><h2>{N["alltree"]}</h2><div class="boughs">{o}</div></section>'
-# real photos: src/photos.json says who took each one and under which license. No photo, then the drawing.
+# our own 3D pictures: src/photos.json lists item -> [picture] or [US picture, European picture] where the two links open different versions.
+# Files: src/assets/ware-NAME.webp, 1000x750. No picture yet, then the drawing. Every big one carries the "3D" label.
 PH=json.load(open('src/photos.json')) if pathlib.Path('src/photos.json').exists() else {}
 def ware(i,l,w):
-    if i in PH: return f'<img src="ASSETS/ware-{i}.webp" alt="" width="{w}" height="{w}" loading="lazy">'
+    if i in PH:
+        F=PH[i];F=F if len(F)==1 or l=='en' else F[1:];o=''.join(f'<img{f" class={c}" if len(F)>1 else ""} src="ASSETS/ware-{x}.webp" alt="" width="{w}" height="{w*3//4}" loading="lazy">' for x,c in zip(F,('us','eu')))
+        return f'<div class="pic">{o}<span>{"3D image" if l=="en" else "3D-Bild"}</span></div>'
     return f'<svg viewBox="-20 -70 160 230" aria-hidden="true">{SHOP.get(i) or SYM[i]}</svg>'
 def shoppage(m,link):
     N=m.N;l=N['lang'];S=store.T[l];c='us' if l=='en' else 'de';o='';nav='';last=''
