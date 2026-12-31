@@ -44,5 +44,23 @@
  "news": [
   "news-us",
   "news-eu"
+ ],
+ "rug": [
+  "rug"
+ ],
+ "ht": [
+  "ht-us",
+  "ht-eu"
+ ],
+ "cb": [
+  "cb-us",
+  "cb-eu"
+ ],
+ "whip": [
+  "whip-us",
+  "whip-eu"
+ ],
+ "halow": [
+  "halow"
  ]
 }
