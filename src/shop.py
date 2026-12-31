@@ -15,7 +15,7 @@ SHELVES=[
 T=dict(
 en=dict(
  title='The shop',desc='Radios, power, water, food, warm things, tools and first aid, sorted by shelf, with what each one can\'t do.',
- lead='Everything from the videos, plus what you\'d miss after a day without power. We don\'t sell or ship anything ourselves. The buttons take you to the store, and most of them go to Amazon, where we get a commission.',
+ lead='Everything from the videos, plus what you\'d miss after a day without power. We don\'t sell or ship anything ourselves. The buttons take you to the store, and most of them go to Amazon. Buy there and you support the channel.',
  honest='We picked these from makers\' data and other people\'s tests, and we haven\'t used every one of them ourselves. We can\'t show you Amazon\'s prices or stock here. Where there\'s a price, it\'s from the shop on the button, checked December 31, 2026. The switch at the top picks stores in the US or in Europe, and sometimes they carry different models. The button says which.',
  pick='Not sure where to start? {a}Answer four questions{b} and we\'ll pack a kit for you.',
  branch=dict(tech='Electronics',live='Survival'),
@@ -65,7 +65,7 @@ en=dict(
   co=['Carbon monoxide alarm','You can\'t smell the stuff, and blackouts are when people bring grills and generators inside. The battery lasts ten years, so it works without the grid.'])),
 de=dict(
  title='Der Laden',desc='Funk, Strom, Wasser, Essen, Warmes, Werkzeug und Erste Hilfe, nach Regalen sortiert und mit dem, was die Sachen nicht können.',
- lead='Alles aus den Videos und dazu das, was dir nach einem Tag ohne Strom fehlt. Wir verkaufen und verschicken selbst nichts. Die Knöpfe führen zum Händler, die meisten zu Amazon, und dort bekommen wir eine Provision.',
+ lead='Alles aus den Videos und dazu das, was dir nach einem Tag ohne Strom fehlt. Wir verkaufen und verschicken selbst nichts. Die Knöpfe führen zum Händler, die meisten zu Amazon. Mit einem Kauf dort unterstützt du den Kanal.',
  honest='Ausgesucht haben wir nach Herstellerangaben und Tests von anderen, und nicht alles hier hatten wir selbst in der Hand. Preise und Bestand von Amazon können wir dir nicht anzeigen. Steht ein Preis da, stammt er vom Shop auf dem Knopf, geprüft am 31. Dezember 2026.',
  pick='Keine Ahnung, wo du anfangen sollst? {a}Beantworte vier Fragen{b}, und wir packen dir etwas zusammen.',
  branch=dict(tech='Elektronik',live='Überleben'),

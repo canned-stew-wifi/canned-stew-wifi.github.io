@@ -39,16 +39,16 @@ def links(l, k):
     return o
 
 NOTICE = {
-    'en': 'As an Amazon Associate I earn from qualifying purchases. The links to Amazon are affiliate links: if you buy something through one, I get a commission, and the price stays the same for you.',
-    'de': 'Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Links mit Sternchen sind Anzeigen, also Partnerlinks: Kaufst du darüber etwas, bekomme ich eine Provision, und für dich bleibt der Preis gleich.',
+    'en': 'As an Amazon Associate I earn from qualifying purchases. The links to Amazon are affiliate links. Buying through them supports the channel, and the price stays the same for you.',
+    'de': 'Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. Links mit Sternchen sind Anzeigen, also Partnerlinks: Mit einem Kauf darüber unterstützt du den Kanal, und für dich bleibt der Preis gleich.',
 }
 # The line above the Amazon links. Never without it.
 DISC = {
-    'en': 'If you buy through our Amazon links, we get a commission. You pay the same price.',
-    'de': '* Anzeige. Kaufst du über unsere Amazon-Links, bekommen wir eine Provision. Du zahlst denselben Preis.',
+    'en': 'Amazon links here are affiliate links. Buying through them supports the channel: we get a small cut, and your price stays the same.',
+    'de': '* Anzeige: Das sind Partnerlinks. Mit einem Kauf darüber unterstützt du den Kanal: Wir bekommen einen kleinen Anteil, und dein Preis bleibt gleich.',
 }
 # The short one that stays on screen in the shop
-DISCS = {'en': 'We get a commission from Amazon', 'de': '* Anzeige: Amazon zahlt uns Provision'}
+DISCS = {'en': 'Amazon links support the channel: we get a small cut', 'de': '* Anzeige: Mit Partnerlinks unterstützt du den Kanal'}
 PRICE = {
     'en': 'The prices are from the shops named here, not from Amazon.',
     'de': 'Die Preise stammen von den genannten Shops, nicht von Amazon.',
