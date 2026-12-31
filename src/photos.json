@@ -27,5 +27,22 @@
  ],
  "lamp": [
   "lamp"
+ ],
+ "knife": [
+  "knife"
+ ],
+ "compass": [
+  "compass"
+ ],
+ "stove": [
+  "stove"
+ ],
+ "station": [
+  "station-us",
+  "station-eu"
+ ],
+ "news": [
+  "news-us",
+  "news-eu"
  ]
 }
