@@ -62,5 +62,33 @@
  ],
  "halow": [
   "halow"
+ ],
+ "panel": [
+  "panel"
+ ],
+ "co": [
+  "co-us",
+  "co-eu"
+ ],
+ "aidkit": [
+  "aidkit-us",
+  "aidkit-eu"
+ ],
+ "jug": [
+  "jug-us",
+  "jug-eu"
+ ],
+ "meal": [
+  "meal-us",
+  "meal-eu"
+ ],
+ "proof": [
+  "proof"
+ ],
+ "hdd": [
+  "hdd"
+ ],
+ "tq": [
+  "tq"
  ]
 }
