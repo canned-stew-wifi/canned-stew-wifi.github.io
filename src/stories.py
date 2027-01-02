@@ -191,7 +191,7 @@ de=('gps-spoofing.html','Die 80-Millionen-Jacht, die abbog und nichts merkte',
 <p>Jeden einzelnen davon kann man täuschen, oder er wird müde. Alle zusammen kaum. Hast du Android, geh mal mit der App GPSTest raus und zähl, wie viele Satelliten dein Handy hört. Es ist ein seltsames Gefühl, wenn man weiß, wie leise sie sind.</p>'''),
 src=[('Spoofing a superyacht at sea, University of Texas','Der Versuch mit der Jacht, University of Texas (englisch)','https://news.utexas.edu/2013/07/30/spoofing-a-superyacht-at-sea/'),('Signed Galileo signal, European Commission','Signiertes Signal von Galileo, EU-Kommission (englisch)','https://defence-industry-space.ec.europa.eu/observer-how-galileo-osnma-helps-counter-gnss-spoofing-2025-09-08_en'),('Organic Maps','Organic Maps','https://organicmaps.app/'),('GPSTest for Android','GPSTest für Android (englisch)','https://github.com/barbeau/gpstest')])
 
-add('rugged','ready','rugged',('',''),
+add('rugged','ready','rugged',('gIqN4Wh6pGg','zY0S2Aq8n3k'),
 en=('rugged-phone.html','“Waiting for the model with shoulder straps”',
 "Everybody laughs at the brick phone. Five men sitting on an upturned boat had one phone between them that still worked.",
 "We went reading the comments under a review of a rugged phone. People want the next one with shoulder straps, a built-in scooter and a bottle opener. Somebody plans to build a cabin out of them.",'''
@@ -237,7 +237,7 @@ de=('fidonet.html','Das Netz, das ohne Internet lief',
 <p>An einem Abend ist das nicht erledigt. Du musst alles laden, solange es ein Internet zum Laden gibt. Und wer den Knoten betreibt, kann die Post lesen, die durchläuft. Such dir deinen Sysop also gut aus.</p>'''),
 src=[('FidoNet, Wikipedia','FidoNet, Wikipedia (englisch)','https://en.wikipedia.org/wiki/FidoNet'),('BinktermPHP','BinktermPHP (englisch)','https://github.com/awehttam/binkterm-php'),('How to install it','Installation (englisch)','https://github.com/awehttam/binkterm-php/blob/main/docs/INSTALL.md'),('FidoNet policy: the sysop may read mail','Regeln des FidoNet: Der Sysop darf mitlesen (englisch)','https://realitycheckbbs.org/policy4.txt')])
 
-add('cell','odd','cell',('','IeRmdNY78iU'),
+add('cell','odd','cell',('WSU49XeQkLg','IeRmdNY78iU'),
 en=('wifi-vs-tower.html','Wi-Fi dies behind a wall. The tower hears you from 20 miles',
 "Your phone answers that tower with about as much power as your router. So who's doing the work?",
 "Your Wi-Fi gives up two rooms away. The same phone, in the same hand, holds on to a tower 20 miles off, and answers it with 200 milliwatts. Your router has around a hundred.",'''
